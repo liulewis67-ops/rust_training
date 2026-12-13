@@ -17,6 +17,7 @@ import { lessonTitle, moduleText } from '../data/courseText'
 import { locateContinuity, continuityLabel } from '../data/learningContinuity'
 import knowledgeMap from '../../content/curriculum/knowledge-map.json'
 import { useLanguage } from '../features/preferences'
+import { KnowledgeRelations } from './KnowledgeRelations'
 
 /**
  * Deep links may target a heading in a collapsed supplementary section.
@@ -257,6 +258,7 @@ export function CourseLessonPage({
           </p>
         </section>
       )}
+      <KnowledgeRelations moduleId={module.id} lessonId={lesson.id} />
       <div className="course-reading-guide">
         <div className="course-reading-guide-intro">
           <strong>{t('本节学习路线', 'Learning path')}</strong>

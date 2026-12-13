@@ -47,6 +47,23 @@ describe('Knowledge-first curriculum', () => {
     )
   })
 
+  it('keeps canonical theory order valid and preview links forward-only', () => {
+    expect(order).toEqual(nodes.map((node) => node.id))
+    const previewIds = knowledgeMap.knownGaps.map((gap) => gap.lessonId)
+    expect(new Set(previewIds).size).toBe(previewIds.length)
+    for (const gap of knowledgeMap.knownGaps) {
+      const node = nodes.find((entry) => entry.lessonId === gap.lessonId)
+      expect(node).toBeDefined()
+      expect(['bounded-preview', 'optional-advanced']).toContain(gap.kind)
+      for (const target of gap.reviewAfter) {
+        expect(order).toContain(target)
+        expect(order.indexOf(target)).toBeGreaterThan(
+          order.indexOf(node!.id),
+        )
+      }
+    }
+  })
+
   it('introduces Result before fallible conversion', () => {
     const zh = chinese['../../content/releases/m03-l03.md']
     const en = english['../../content/releases/en/m03-l03.md']

@@ -134,3 +134,22 @@ it('reads migrated ownership theory as knowledge rather than an engineering jour
     screen.getByRole('heading', { name: '赋值：从源绑定移到新绑定' }),
   ).toBeDefined()
 })
+
+it('exposes semantic prerequisite and practice links in the reader', async () => {
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+  render(
+    <CourseLessonPage
+      moduleId="M07"
+      lessonId="L04"
+      completed={false}
+      onComplete={vi.fn()}
+      onNavigate={vi.fn()}
+    />,
+  )
+  await screen.findByText('知识关联')
+  const navigation = screen.getByLabelText('知识关联导航')
+  const links = Array.from(navigation.querySelectorAll('a'))
+  expect(links.some((link) => link.hash === '#/courses/m03/l03')).toBe(true)
+  expect(links.some((link) => link.hash === '#/courses/m09/l01')).toBe(true)
+  expect(links.some((link) => link.hash === '#/courses/m07/l05')).toBe(true)
+})
