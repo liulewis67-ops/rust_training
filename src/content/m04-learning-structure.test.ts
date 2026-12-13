@@ -18,11 +18,12 @@ describe('M04 ownership module', () => {
     })
   })
 
-  it('introduces ownership concepts and prediction checkpoints', () => {
+  it('presents ownership concepts before independent practice', () => {
     lessons.slice(0, 4).forEach((lesson) => {
       expect(lesson).toMatch(/^## 学习目标$/m)
-      expect(lesson).toMatch(/^## 场景：/m)
-      expect(lesson).toMatch(/^## 原理推导与反例辨析/m)
+      expect(lesson).not.toMatch(/^## (工程推进|场景)：/m)
+      expect(lesson).not.toMatch(/^## 原理推导与反例辨析/m)
+      expect(lesson).toMatch(/^## 本节小结$/m)
       expect(lesson).toMatch(/^## 检验理解$/m)
     })
   })

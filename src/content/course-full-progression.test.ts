@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
+import knowledgeMap from '../../content/curriculum/knowledge-map.json'
 import curriculum from '../../content/course-continuity.json'
 import { organizeLessonMarkdown } from '../features/reading/lessonStructure'
+
+const migratedIds = new Set(
+  knowledgeMap.nodes
+    .filter((node) => node.status === 'knowledge-first')
+    .map((node) => node.lessonId.toLowerCase()),
+)
 
 const zhPages = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
   query: '?raw',
@@ -20,7 +27,7 @@ describe('54 bilingual lessons form a continuous engineering curriculum', () => 
     expect(Object.keys(enPages)).toHaveLength(54)
   })
 
-  it.each(steps)(
+  it.each(steps.filter((step) => !migratedIds.has(step.id.toLowerCase())))(
     '$id explains its dependency, decision, evidence and the next problem',
     (step) => {
       const key = step.id.toLowerCase()

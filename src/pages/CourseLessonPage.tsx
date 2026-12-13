@@ -15,6 +15,7 @@ import {
 } from '../features/reading/lessonStructure'
 import { lessonTitle, moduleText } from '../data/courseText'
 import { locateContinuity, continuityLabel } from '../data/learningContinuity'
+import knowledgeMap from '../../content/curriculum/knowledge-map.json'
 import { useLanguage } from '../features/preferences'
 
 /**
@@ -122,7 +123,13 @@ export function CourseLessonPage({
     )
   }
 
-  const progress = locateContinuity(moduleId, lessonId)
+  const knowledge = knowledgeMap.nodes.find(
+    (node) => node.lessonId === `${module.id}-${lesson.id}`,
+  )
+  const knowledgeFirst = knowledge?.status === 'knowledge-first'
+  const progress = knowledgeFirst
+    ? undefined
+    : locateContinuity(moduleId, lessonId)
   const body = lesson.content.replace(/^#\s+[^\r\n]*(?:\r?\n|$)\s*/, '')
   const sourceHeading = /^#\s+([^\r\n]+)/.exec(lesson.content)?.[1]
   const sections = organizeLessonMarkdown(body)
@@ -148,9 +155,16 @@ export function CourseLessonPage({
   const readingPhases = [
     {
       kind: 'prepare',
-      title: t('01 · 建立上下文', '01 · Establish the context'),
+      title: knowledgeFirst
+        ? t('01 · 学习目标', '01 · Learning objectives')
+        : t('01 · 建立上下文', '01 · Establish the context'),
     },
-    { kind: 'concept', title: t('02 · 推导与决策', '02 · Reason and decide') },
+    {
+      kind: 'concept',
+      title: knowledgeFirst
+        ? t('02 · 知识与原理', '02 · Concepts and principles')
+        : t('02 · 推导与决策', '02 · Reason and decide'),
+    },
     { kind: 'apply', title: t('03 · 实践与验收', '03 · Practice and verify') },
   ]
 
@@ -249,10 +263,15 @@ export function CourseLessonPage({
         <div className="course-reading-guide-intro">
           <strong>{t('本节学习路线', 'Learning path')}</strong>
           <p>
-            {t(
-              '沿着真实问题阅读推理与代码，完成实践后再按需展开验收、提示和参考实现。',
-              'Follow the engineering problem, reasoning and code. Open detailed checks, hints and solutions only when needed.',
-            )}
+            {knowledgeFirst
+              ? t(
+                  '按知识顺序阅读概念、规则与示例，学完正文后再进行独立练习。',
+                  'Read the concepts, rules and examples in order, then complete independent practice.',
+                )
+              : t(
+                  '沿着真实问题阅读推理与代码，完成实践后再按需展开验收、提示和参考实现。',
+                  'Follow the engineering problem, reasoning and code. Open detailed checks, hints and solutions only when needed.',
+                )}
           </p>
         </div>
         <nav
@@ -268,7 +287,7 @@ export function CourseLessonPage({
               <div className="course-reading-toc-group" key={phase.kind}>
                 <h3>{phase.title}</h3>
                 <div className="course-reading-toc-links">
-                  {items.slice(0, 5).map((section) => (
+                  {(knowledgeFirst ? items : items.slice(0, 5)).map((section) => (
                     <a
                       key={section.id}
                       href={`#${section.id}`}

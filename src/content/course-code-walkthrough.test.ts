@@ -1,4 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import knowledgeMap from '../../content/curriculum/knowledge-map.json'
+
+const migratedIds = new Set(
+  knowledgeMap.nodes
+    .filter((node) => node.status === 'knowledge-first')
+    .map((node) => node.lessonId.toLowerCase()),
+)
 
 const chinese = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
   query: '?raw',
@@ -34,14 +41,17 @@ function checkExample(page: string, first: string, last: string): void {
 }
 
 describe('bilingual Rust examples explain predictions and observations', () => {
-  it.each(reviewed)('%s annotates its first code example', (id) => {
-    const zh = chinese[`../../content/releases/${id}.md`]
-    const en = english[`../../content/releases/en/${id}.md`]
-    checkExample(zh, '**阅读代码前先预测：**', '**运行或编译后观察：**')
-    checkExample(
-      en,
-      '**Before reading this snippet:**',
-      '**After running or inspecting it:**',
-    )
-  })
+  it.each(reviewed.filter((id) => !migratedIds.has(id)))(
+    '%s annotates its first code example',
+    (id) => {
+      const zh = chinese[`../../content/releases/${id}.md`]
+      const en = english[`../../content/releases/en/${id}.md`]
+      checkExample(zh, '**阅读代码前先预测：**', '**运行或编译后观察：**')
+      checkExample(
+        en,
+        '**Before reading this snippet:**',
+        '**After running or inspecting it:**',
+      )
+    },
+  )
 })

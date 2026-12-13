@@ -116,3 +116,21 @@ it('keeps supplementary answers behind accessible disclosure controls', async ()
   expect(disclosure?.open).toBe(false)
   expect(document.getElementById('参考实现')).not.toBeNull()
 })
+
+it('reads migrated ownership theory as knowledge rather than an engineering journey', async () => {
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+  render(
+    <CourseLessonPage
+      moduleId="M04"
+      lessonId="L02"
+      completed={false}
+      onComplete={vi.fn()}
+      onNavigate={vi.fn()}
+    />,
+  )
+  await screen.findByText('02 · 知识与原理')
+  expect(screen.queryByLabelText('本模块工程推进路线')).toBeNull()
+  expect(
+    screen.getByRole('heading', { name: '赋值：从源绑定移到新绑定' }),
+  ).toBeDefined()
+})

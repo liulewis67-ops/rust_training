@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest'
+import knowledgeMap from '../../content/curriculum/knowledge-map.json'
+
+const chinese = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+const english = import.meta.glob<string>(
+  '../../content/releases/en/m0?-l0?.md',
+  { query: '?raw', import: 'default', eager: true },
+)
+const nodes = knowledgeMap.nodes
+const order = knowledgeMap.topologicalOrder
+const migrated = nodes.filter((node) => node.status === 'knowledge-first')
+
+describe('Knowledge-first curriculum', () => {
+  it('covers all published IDs and orders semantic prerequisites without cycles', () => {
+    const ids = [
+      ...nodes.map((node) => node.lessonId),
+      ...knowledgeMap.practices.map((practice) => practice.lessonId),
+    ]
+    expect(nodes).toHaveLength(36)
+    expect(knowledgeMap.practices).toHaveLength(18)
+    expect(new Set(ids).size).toBe(54)
+    expect(new Set(order).size).toBe(nodes.length)
+    expect([...order].sort()).toEqual(nodes.map((node) => node.id).sort())
+    for (const node of nodes) {
+      const id = node.lessonId.toLowerCase()
+      expect(chinese[`../../content/releases/${id}.md`]).toBeDefined()
+      expect(english[`../../content/releases/en/${id}.md`]).toBeDefined()
+      for (const prerequisite of node.prerequisites) {
+        expect(order.indexOf(prerequisite)).toBeGreaterThanOrEqual(0)
+        expect(order.indexOf(prerequisite)).toBeLessThan(order.indexOf(node.id))
+      }
+    }
+    for (const practice of knowledgeMap.practices) {
+      const id = practice.lessonId.toLowerCase()
+      expect(chinese[`../../content/releases/${id}.md`]).toBeDefined()
+      expect(english[`../../content/releases/en/${id}.md`]).toBeDefined()
+      for (const prerequisite of practice.prerequisites) {
+        expect(order).toContain(prerequisite)
+      }
+    }
+    expect(order.indexOf('result-propagation')).toBeLessThan(
+      order.indexOf('conversion-invariants'),
+    )
+  })
+
+  it('migrates the four ownership theory lessons without discarding evidence', () => {
+    expect(migrated.map((node) => node.lessonId)).toEqual([
+      'M04-L01',
+      'M04-L02',
+      'M04-L03',
+      'M04-L04',
+    ])
+    for (const node of migrated) {
+      const id = node.lessonId.toLowerCase()
+      const zh = chinese[`../../content/releases/${id}.md`]
+      const en = english[`../../content/releases/en/${id}.md`]
+      expect(zh).not.toMatch(/^## (工程推进|场景)：/m)
+      expect(en).not.toMatch(/^## (Engineering thread|Scenario):/m)
+      expect(en).not.toMatch(/^### Example \d+/m)
+      expect(zh).toMatch(/^## 本节小结$/m)
+      expect(en).toMatch(/^## Summary$/m)
+      expect(zh).toContain('verified-lesson-drills/src/')
+      expect(en).toContain('verified-lesson-drills/src/')
+      expect(zh).toMatch(/^## 实践迁移：/m)
+      expect(en).toMatch(/^## Practice transfer:/m)
+    }
+  })
+})
