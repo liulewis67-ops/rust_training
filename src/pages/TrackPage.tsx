@@ -4,7 +4,9 @@ import { courseModules, coursePhases } from '../data/courseCatalog'
 import { learningTrack } from '../data/learningTrack'
 import { getPublicCourse, listPublicCourseLessons } from '../data/publicCourse'
 import type { Route } from '../app/router'
-import { lessonTitle, moduleText, phaseText } from '../data/courseText'
+import { moduleText, phaseText } from '../data/courseText'
+import { catalogLessonGroups } from '../data/courseCatalogGroups'
+import { CourseModuleLessons } from './CourseModuleLessons'
 import { useLanguage } from '../features/preferences'
 
 /** Browse every phase, module, and lesson in the authored Rust learning track. */
@@ -16,6 +18,9 @@ export function TrackPage({
   const { language, t } = useLanguage()
   const publishedCourse = getPublicCourse(language)
   const publishedLessons = listPublicCourseLessons(language)
+  const groups = catalogLessonGroups(
+    courseModules.flatMap((module) => module.lessons),
+  )
 
   /** Return to the platform home page. */
   function goHome(): void {
@@ -32,8 +37,8 @@ export function TrackPage({
         <h1>{t(learningTrack.title, 'Rust Backend Engineer Path')}</h1>
         <p>
           {t(
-            '按阶段浏览 24 个模块和规划中的 144 节课程。已经准备好的课件可以直接阅读；其余课程会标明准备状态。',
-            'Explore 24 modules and 144 planned lessons by phase. Available lessons can be opened directly; the rest show their preparation status.',
+            '按知识领域浏览已发布理论与综合实践；尚未发布的进阶课节只作为路线规划展示。',
+            'Browse published theory and integrated practice by knowledge area. Unpublished advanced lessons are shown only as roadmap plans.',
           )}
         </p>
         <div className="track-meta">
@@ -41,7 +46,18 @@ export function TrackPage({
             <BookOpen size={14} /> {t('8 个学习阶段', '8 learning phases')}
           </span>
           <span>{t('24 个模块', '24 modules')}</span>
-          <span>{t('144 节课程', '144 lessons')}</span>
+          <span>
+            {t(
+              `${groups.theory.length} 节理论`,
+              `${groups.theory.length} theory lessons`,
+            )}
+          </span>
+          <span>
+            {t(
+              `${groups.practice.length} 节实践`,
+              `${groups.practice.length} practice lessons`,
+            )}
+          </span>
         </div>
       </header>
 
@@ -140,57 +156,16 @@ export function TrackPage({
                           </small>
                         </span>
                         <span className="course-module-count">
-                          {t('6 节', '6 lessons')}
+                          {t(
+                            `${module.lessons.length} 节`,
+                            `${module.lessons.length} lessons`,
+                          )}
                         </span>
                       </summary>
-                      <ol className="course-lesson-list">
-                        {module.lessons.map((lesson) => (
-                          <li key={lesson.id}>
-                            {lesson.published ? (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  onNavigate({
-                                    page: 'course-lesson',
-                                    moduleId: module.id,
-                                    lessonId: lesson.id,
-                                  })
-                                }
-                              >
-                                <span>
-                                  {module.id}-{lesson.id}
-                                </span>
-                                <strong>
-                                  {lessonTitle(
-                                    module.id,
-                                    lesson.id,
-                                    language,
-                                    lesson.title,
-                                  )}
-                                </strong>
-                                <ArrowRight size={13} aria-hidden="true" />
-                              </button>
-                            ) : (
-                              <span className="course-lesson-unavailable">
-                                <span>
-                                  {module.id}-{lesson.id}
-                                </span>
-                                <strong>
-                                  {lessonTitle(
-                                    module.id,
-                                    lesson.id,
-                                    language,
-                                    lesson.title,
-                                  )}
-                                </strong>
-                                <small>
-                                  {t('课程准备中', 'In preparation')}
-                                </small>
-                              </span>
-                            )}
-                          </li>
-                        ))}
-                      </ol>
+                      <CourseModuleLessons
+                        module={module}
+                        onNavigate={onNavigate}
+                      />
                     </details>
                   ))}
                 </div>
