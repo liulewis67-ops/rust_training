@@ -212,7 +212,7 @@
         "structs-methods",
         "enums-patterns"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "traits-associated-types",
@@ -220,7 +220,7 @@
       "prerequisites": [
         "generics-bounds"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "dispatch",
@@ -229,7 +229,7 @@
         "traits-associated-types",
         "shared-exclusive-borrow"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "conversion-invariants",
@@ -239,7 +239,7 @@
         "option",
         "modules-visibility"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "collections",
@@ -538,17 +538,6 @@
   ],
   "knownGaps": [
     {
-      "lessonId": "M07-L03",
-      "topics": [
-        "Box",
-        "collections",
-        "closures",
-        "iterators",
-        "async trait"
-      ],
-      "action": "Use &dyn Trait and direct calls for the primary explanation; move advanced examples to later chapters or label optional previews."
-    },
-    {
       "lessonId": "M04-L01",
       "topics": [
         "Drop trait syntax"
@@ -653,6 +642,17 @@
         "error conversion"
       ],
       "action": "Explain Option and Result as enum types and preview ?; full generic, closure and error-propagation mechanisms remain in M07-M09."
+    },
+    {
+      "lessonId": "M07-L03",
+      "topics": [
+        "Box",
+        "Vec",
+        "closures",
+        "iterators",
+        "native async methods"
+      ],
+      "action": "Main explanation uses &dyn Trait and direct calls only. Existing heterogeneous owning-container and native async fences remain explicitly optional previews; revisit after M08 and advanced ownership/async lessons."
     }
   ]
 }

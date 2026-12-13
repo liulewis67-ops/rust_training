@@ -61,6 +61,19 @@ describe('Knowledge-first curriculum', () => {
     expect(conversion?.prerequisites).toContain('option')
   })
 
+  it('introduces dynamic dispatch independently of optional owning containers', () => {
+    const zh = chinese['../../content/releases/m07-l03.md']
+    const en = english['../../content/releases/en/m07-l03.md']
+    for (const page of [zh, en]) {
+      const simple = page.indexOf('render_dynamic(&item)')
+      const complex = page.indexOf('let values: Vec<Box<dyn Label>>')
+      expect(simple).toBeGreaterThan(0)
+      expect(complex).toBeGreaterThan(simple)
+    }
+    expect(zh).toContain('进阶预览：异构拥有型容器')
+    expect(en).toContain('Optional preview: heterogeneous owning collections')
+  })
+
   it('migrates theory lessons without discarding evidence', () => {
     expect(migrated.map((node) => node.lessonId)).toEqual([
       'M01-L01',
@@ -87,6 +100,10 @@ describe('Knowledge-first curriculum', () => {
       'M06-L02',
       'M06-L03',
       'M06-L04',
+      'M07-L01',
+      'M07-L02',
+      'M07-L03',
+      'M07-L04',
     ])
     for (const node of migrated) {
       const id = node.lessonId.toLowerCase()
