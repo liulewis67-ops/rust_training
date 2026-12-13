@@ -43,8 +43,9 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 4. 第四批（已完成）：M01-L01—L04 重写语言模型、工具链与 Edition、构建诊断、工程质量基础；M02-L01—L04 重写绑定与标量类型、运算/溢出、表达式与函数、控制流、元组/数组及模式匹配。
 5. 第五批（已完成）：M03-L01—L04 重写结构体、枚举、模式、Option/Result 基础与模块可见性。M03-L03 先建立 Result 及 ? 的最小语义，TryFrom 不再依赖完整 M09 错误传播章节；M09 仍保留系统讲解。
 6. 第六批（已完成）：M07-L01—L04 重写类型参数与约束、Trait 与关联类型、静态/动态分发、dyn compatibility 及转换契约。动态分发先用 &dyn Trait 与直接调用讲清机制，原有 Box/Vec/闭包/迭代器和 async 反例改为明确可跳过的进阶预览；From/TryFrom 衔接 M03 的 Result 基础。
-7. 后续批次：按目标架构迁移目录、索引、关联章节和草稿；建立旧 URL 与标题锚点的兼容映射，再考虑发布新章节。
-8. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
+7. 第七批 A（已完成）：M08-L01—L04 重写集合表示与访问、闭包捕获与 Fn 能力、Iterator/IntoIterator 协议和所有权、适配器/消费者及惰性。M09 将在 Option/Result 基础上完善错误处理体系。
+8. 后续批次：按目标架构迁移目录、索引、关联章节和草稿；建立旧 URL 与标题锚点的兼容映射，再考虑发布新章节。
+9. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
 
 ## English editorial contract
 
