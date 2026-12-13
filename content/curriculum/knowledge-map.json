@@ -71,7 +71,7 @@
         "compound-values",
         "functions-expressions"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "enums-patterns",
@@ -80,7 +80,7 @@
         "structs-methods",
         "control-flow"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "option",
@@ -88,7 +88,12 @@
       "prerequisites": [
         "enums-patterns"
       ],
-      "status": "legacy"
+      "status": "knowledge-first",
+      "covers": [
+        "Option",
+        "Result basics",
+        "? operator preview"
+      ]
     },
     {
       "id": "modules-visibility",
@@ -96,7 +101,7 @@
       "prerequisites": [
         "structs-methods"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "ownership-drop",
@@ -231,7 +236,7 @@
       "lessonId": "M07-L04",
       "prerequisites": [
         "traits-associated-types",
-        "result-propagation",
+        "option",
         "modules-visibility"
       ],
       "status": "legacy"
@@ -544,13 +549,6 @@
       "action": "Use &dyn Trait and direct calls for the primary explanation; move advanced examples to later chapters or label optional previews."
     },
     {
-      "lessonId": "M07-L04",
-      "topics": [
-        "Result"
-      ],
-      "action": "Teach Result before fallible conversion; current legacy catalog order is intentionally unchanged during pilot."
-    },
-    {
       "lessonId": "M04-L01",
       "topics": [
         "Drop trait syntax"
@@ -638,6 +636,23 @@
         "references"
       ],
       "action": "Explain continued usability of Copy tuples and safe indexing return shape as previews; ownership and references later."
+    },
+    {
+      "lessonId": "M03-L01",
+      "topics": [
+        "self receivers",
+        "Copy and move"
+      ],
+      "action": "Explicit minimal previews; ownership and borrowing are systematic in M04-M05."
+    },
+    {
+      "lessonId": "M03-L03",
+      "topics": [
+        "generic parameters",
+        "closures",
+        "error conversion"
+      ],
+      "action": "Explain Option and Result as enum types and preview ?; full generic, closure and error-propagation mechanisms remain in M07-M09."
     }
   ]
 }

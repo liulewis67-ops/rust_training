@@ -42,9 +42,23 @@ describe('Knowledge-first curriculum', () => {
         expect(order).toContain(prerequisite)
       }
     }
-    expect(order.indexOf('result-propagation')).toBeLessThan(
+    expect(order.indexOf('option')).toBeLessThan(
       order.indexOf('conversion-invariants'),
     )
+  })
+
+  it('introduces Result before fallible conversion', () => {
+    const zh = chinese['../../content/releases/m03-l03.md']
+    const en = english['../../content/releases/en/m03-l03.md']
+    for (const page of [zh, en]) {
+      expect(page).toContain('Result<T, E>')
+      expect(page).toContain('Ok(T)')
+      expect(page).toContain('Err(E)')
+      expect(page).toContain('m09_propagation.rs')
+      expect(page).toContain('parse_success_and_failure_are_result_variants')
+    }
+    const conversion = nodes.find((node) => node.id === 'conversion-invariants')
+    expect(conversion?.prerequisites).toContain('option')
   })
 
   it('migrates theory lessons without discarding evidence', () => {
@@ -57,6 +71,10 @@ describe('Knowledge-first curriculum', () => {
       'M02-L02',
       'M02-L03',
       'M02-L04',
+      'M03-L01',
+      'M03-L02',
+      'M03-L03',
+      'M03-L04',
       'M04-L01',
       'M04-L02',
       'M04-L03',
