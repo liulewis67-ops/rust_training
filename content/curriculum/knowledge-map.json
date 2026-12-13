@@ -38,7 +38,7 @@
       "prerequisites": [
         "toolchain"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "functions-expressions",
@@ -46,7 +46,7 @@
       "prerequisites": [
         "bindings-types"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "control-flow",
@@ -54,7 +54,7 @@
       "prerequisites": [
         "functions-expressions"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "compound-values",
@@ -62,7 +62,7 @@
       "prerequisites": [
         "bindings-types"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "structs-methods",
@@ -612,6 +612,32 @@
         "String and str"
       ],
       "action": "Explain minimal testing syntax and mark borrowed/owned strings as previews."
+    },
+    {
+      "lessonId": "M02-L01",
+      "topics": [
+        "Result",
+        "Option",
+        "From/TryFrom"
+      ],
+      "action": "Explicit minimal previews of parse, checked arithmetic and checked conversions; systematic types and propagation later."
+    },
+    {
+      "lessonId": "M02-L03",
+      "topics": [
+        "IntoIterator",
+        "static string literals"
+      ],
+      "action": "Preview the iteration protocol and literal reference type; teach them systematically in M06/M08."
+    },
+    {
+      "lessonId": "M02-L04",
+      "topics": [
+        "Copy",
+        "Option",
+        "references"
+      ],
+      "action": "Explain continued usability of Copy tuples and safe indexing return shape as previews; ownership and references later."
     }
   ]
 }
