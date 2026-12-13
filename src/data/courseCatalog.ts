@@ -2,6 +2,7 @@ import { learningTrack } from './learningTrack'
 import publicManifest from '../../content/public-course-manifest.json'
 import { markdownHeadingSlug } from '../lib/markdownAnchor'
 import type { Language } from '../lib/language'
+import { catalogLessonIds } from './courseCatalogGroups'
 
 interface ModuleDefinition {
   id: string
@@ -156,17 +157,20 @@ function learnerFileLoaders(moduleId: string, lessonId: string, language: Langua
   })
 }
 
-/** Turn the authored lesson files into a stable six-lesson catalog for every module. */
+/** Published modules follow the manifest; unaudited modules retain roadmap slots. */
 export const courseModules: CourseModule[] = moduleDefinitions.map((module) => ({
   ...module,
-  lessons: Array.from({ length: 6 }, (_, index) => {
-    const id = `L${String(index + 1).padStart(2, '0')}`
+  lessons: catalogLessonIds(
+    module.id,
+    publicManifest.markdown_lessons,
+    Array.from({ length: 6 }, (_, index) => `L${String(index + 1).padStart(2, '0')}`),
+  ).map((id) => {
     const lessonKey = `${module.id}-${id}`
     const released = releasedMarkdownLessons.has(lessonKey)
     return {
       moduleId: module.id,
       id,
-      title: releasedLessonTitles[lessonKey] ?? `第 ${index + 1} 节`,
+      title: releasedLessonTitles[lessonKey] ?? `第 ${Number(id.slice(1))} 节`,
       published: released,
       content: '',
       exercises: [],
