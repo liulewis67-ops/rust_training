@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Published M01–M09 theory and practice; audited direct prerequisites, optional previews and planned coverage gaps; canonical lesson IDs unchanged",
+  "scope": "Published M01–M09 theory and practice; audited prerequisites, optional previews and planned coverage gaps; stable lesson IDs, explicit reading order",
   "nodes": [
     {
       "id": "rust-intro",
@@ -41,10 +41,27 @@
       "status": "knowledge-first"
     },
     {
+      "id": "numeric-operations",
+      "lessonId": "M02-L07",
+      "prerequisites": [
+        "bindings-types"
+      ],
+      "status": "knowledge-first"
+    },
+    {
+      "id": "numeric-conversions",
+      "lessonId": "M02-L08",
+      "prerequisites": [
+        "numeric-operations"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "functions-expressions",
       "lessonId": "M02-L02",
       "prerequisites": [
-        "bindings-types"
+        "bindings-types",
+        "numeric-conversions"
       ],
       "status": "knowledge-first"
     },
@@ -248,7 +265,8 @@
         "option",
         "modules-visibility",
         "strings-slices",
-        "partial-move"
+        "partial-move",
+        "numeric-conversions"
       ],
       "status": "knowledge-first"
     },
@@ -361,6 +379,8 @@
       "kind": "lab",
       "prerequisites": [
         "bindings-types",
+        "numeric-operations",
+        "numeric-conversions",
         "functions-expressions",
         "control-flow",
         "compound-values"
@@ -371,6 +391,8 @@
       "kind": "independent-check",
       "prerequisites": [
         "bindings-types",
+        "numeric-operations",
+        "numeric-conversions",
         "functions-expressions",
         "control-flow",
         "compound-values"
@@ -523,6 +545,8 @@
     "diagnostics",
     "quality",
     "bindings-types",
+    "numeric-operations",
+    "numeric-conversions",
     "functions-expressions",
     "control-flow",
     "compound-values",
@@ -606,15 +630,13 @@
     {
       "lessonId": "M02-L01",
       "topics": [
-        "Result",
-        "Option",
-        "From/TryFrom"
+        "numeric operations and conversions"
       ],
-      "action": "Explicit minimal previews of parse, checked arithmetic and checked conversions; systematic types and propagation later.",
+      "action": "Old operation and conversion headings remain as links to dedicated lessons; original binding examples and exercises stay available.",
       "kind": "bounded-preview",
       "reviewAfter": [
-        "option",
-        "conversion-invariants"
+        "numeric-operations",
+        "numeric-conversions"
       ],
       "plannedTopics": []
     },
@@ -645,6 +667,36 @@
         "copy-clone",
         "option",
         "shared-exclusive-borrow"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M02-L07",
+      "topics": [
+        "Option",
+        "PartialOrd"
+      ],
+      "action": "Preview Some/None and floating comparison outcomes before M03 and M07.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "option",
+        "generics-bounds"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M02-L08",
+      "topics": [
+        "Result",
+        "From/TryFrom",
+        "FromStr"
+      ],
+      "action": "Preview fallible values and conversion calls before systematic enum and trait lessons.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "option",
+        "conversion-invariants",
+        "result-propagation"
       ],
       "plannedTopics": []
     },

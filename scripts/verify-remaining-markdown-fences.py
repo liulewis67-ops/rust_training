@@ -7,6 +7,7 @@ several fences. Never silently patch a broken user-facing example.
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 import subprocess
@@ -258,14 +259,12 @@ def compile_snippet(source: str, mode: str, directory: Path, file_label: str):
 
 
 def main() -> None:
-    all_lessons = {
-        "m" + str(m).zfill(2) + "-l" + str(l).zfill(2)
-        for m in range(1, 10) for l in range(1, 7)
-    }
+    manifest = json.loads((ROOT / "content" / "public-course-manifest.json").read_text(encoding="utf8"))
+    all_lessons = {lesson.lower() for lesson in manifest["markdown_lessons"]}
     prior = (ROOT / "scripts" / "verify-markdown-rust-fences.mjs").read_text(encoding="utf8")
     previously_audited = set(re.findall(r"'(m\d\d-l\d\d)': \[", prior.split("const stdoutContracts")[0]))
     if set(CASES) & previously_audited or set(CASES) | previously_audited != all_lessons:
-        raise AssertionError("Markdown coverage mapping must partition all 54 published lessons")
+        raise AssertionError("Markdown coverage mapping must partition all manifest-published lessons")
     total, compiled, failures, placeholders, zero = 0, 0, 0, 0, 0
     with tempfile.TemporaryDirectory(prefix="rust-remaining-fences-") as temp:
         for lesson, modes in CASES.items():
