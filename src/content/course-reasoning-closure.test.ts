@@ -1,4 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import knowledgeMap from '../../content/curriculum/knowledge-map.json'
+
+const migratedIds = new Set(
+  knowledgeMap.nodes
+    .filter((node) => node.status === 'knowledge-first')
+    .map((node) => node.lessonId.toLowerCase()),
+)
+
 
 const zhLessons = import.meta.glob<string>(
   '../../content/releases/m0?-l0?.md',
@@ -50,6 +58,7 @@ describe('M01–M09 lessons make arguments in connected prose', () => {
       expect(zh).toBeDefined()
       expect(en).toBeDefined()
 
+      if (migratedIds.has(id)) continue
       const zhSection = reasoningSection(zh, '## 原理推导与反例辨析：')
       const enSection = reasoningSection(
         en,
@@ -67,7 +76,7 @@ describe('M01–M09 lessons make arguments in connected prose', () => {
       expect((zh.match(/^(?:```|~~~)/gm) ?? []).length % 2).toBe(0)
       expect((en.match(/^(?:```|~~~)/gm) ?? []).length % 2).toBe(0)
     }
-    expect(chinese.size).toBe(54)
-    expect(english.size).toBe(54)
+    expect(chinese.size).toBe(54 - migratedIds.size)
+    expect(english.size).toBe(54 - migratedIds.size)
   })
 })

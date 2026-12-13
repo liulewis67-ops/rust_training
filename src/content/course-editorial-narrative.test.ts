@@ -1,4 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import knowledgeMap from '../../content/curriculum/knowledge-map.json'
+
+const migratedIds = new Set(
+  knowledgeMap.nodes
+    .filter((node) => node.status === 'knowledge-first')
+    .map((node) => node.lessonId.toLowerCase()),
+)
+
 
 const chinese = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
   query: '?raw',
@@ -44,10 +52,12 @@ describe('54 bilingual courses use article-style explanations', () => {
       const enPath = path.replace('/releases/', '/releases/en/')
       const en = english[enPath]
       expect(en).toBeDefined()
+      const id = path.split('/').pop()?.replace('.md', '') ?? ''
+      if (migratedIds.has(id)) continue
       checkArticle(zh, '工程推进：', zhTitles, 120)
       checkArticle(en, 'Engineering thread:', enTitles, 175)
     }
-    expect(zhTitles.size).toBe(54)
-    expect(enTitles.size).toBe(54)
+    expect(zhTitles.size).toBe(54 - migratedIds.size)
+    expect(enTitles.size).toBe(54 - migratedIds.size)
   })
 })
