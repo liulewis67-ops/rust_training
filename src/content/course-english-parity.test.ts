@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import publicManifest from '../../content/public-course-manifest.json'
+import knowledgeMap from '../../content/curriculum/knowledge-map.json'
 import { organizeLessonMarkdown } from '../features/reading/lessonStructure'
 import { loadAllPublishedCourseLessons } from '../data/courseCatalog'
 
@@ -43,16 +45,17 @@ function codeBlocks(markdown: string): string[] {
   return blocks
 }
 
-const ids = Array.from(
-  { length: 48 },
-  (_, i) =>
-    `m${String(Math.floor(i / 6) + 1).padStart(2, '0')}-l${String((i % 6) + 1).padStart(2, '0')}`,
-)
+const ids = publicManifest.markdown_lessons
+  .filter((id) => /^M0[1-8]-/.test(id))
+  .map((id) => id.toLowerCase())
+const theoryIds = new Set(knowledgeMap.nodes.map((node) => node.lessonId))
 
 describe('M01–M09 bilingual published course parity', () => {
-  it('has 54 English lesson files and 36 matching English practice sheets', () => {
-    expect(Object.keys(english)).toHaveLength(54)
-    expect(Object.keys(englishExercises)).toHaveLength(36)
+  it('covers released English lessons and practice sheets', () => {
+    expect(Object.keys(english)).toHaveLength(
+      publicManifest.markdown_lessons.length,
+    )
+    expect(Object.keys(englishExercises)).toHaveLength(theoryIds.size)
   })
 
   it.each(ids)(
@@ -92,11 +95,11 @@ describe('M01–M09 bilingual published course parity', () => {
       expect(transfer[0].kind).toBe('apply')
       expect(transfer[0].step).toBeNull()
 
-      const lessonNo = Number(id.slice(-2))
-      if (lessonNo <= 4) {
+      if (theoryIds.has(id.toUpperCase())) {
         const exercise =
           englishExercises[`../../content/releases/en/${id}-exercises.md`]
-        expect(exercise).toMatch(/^# M0[1-8]-L0[1-4] Exercises:/)
+        const heading = new RegExp(`^# ${id.toUpperCase()} Exercises:`)
+        expect(exercise).toMatch(heading)
         expect(exercise).toContain('## Exercise 1: Predict')
         expect(exercise).toContain('## Exercise 2:')
         expect(exercise).toContain('## Exercise 3:')
@@ -105,15 +108,16 @@ describe('M01–M09 bilingual published course parity', () => {
     },
   )
 
-  it('loads all 48 M01–M08 courses and all six M09 courses in English', async () => {
+  it('loads all released M01–M09 courses in English', async () => {
     const lessons = await loadAllPublishedCourseLessons('en')
     expect(
       lessons.filter(
         (l) => /^M0[1-8]$/.test(l.moduleId) && l.translationComplete,
       ),
-    ).toHaveLength(48)
-    expect(
-      lessons.filter((l) => l.moduleId === 'M09' && l.translationComplete),
-    ).toHaveLength(6)
+    ).toHaveLength(ids.length)
+    const m09 = lessons.filter(
+      (lesson) => lesson.moduleId === 'M09' && lesson.translationComplete,
+    )
+    expect(m09).toHaveLength(publicManifest.markdown_lessons.length - ids.length)
   })
 })

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import knowledgeMap from '../../content/curriculum/knowledge-map.json'
+import publicManifest from '../../content/public-course-manifest.json'
 
 const chinese = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
   query: '?raw',
@@ -20,9 +21,9 @@ describe('Knowledge-first curriculum', () => {
       ...nodes.map((node) => node.lessonId),
       ...knowledgeMap.practices.map((practice) => practice.lessonId),
     ]
-    expect(nodes).toHaveLength(36)
-    expect(knowledgeMap.practices).toHaveLength(18)
-    expect(new Set(ids).size).toBe(54)
+    expect(new Set(ids).size).toBe(ids.length)
+    const released = [...publicManifest.markdown_lessons].sort()
+    expect([...ids].sort()).toEqual(released)
     expect(new Set(order).size).toBe(nodes.length)
     expect([...order].sort()).toEqual(nodes.map((node) => node.id).sort())
     for (const node of nodes) {
@@ -47,8 +48,12 @@ describe('Knowledge-first curriculum', () => {
     )
   })
 
-  it('keeps canonical theory order valid and preview links forward-only', () => {
+  it('validates theory order and forward preview links', () => {
     expect(order).toEqual(nodes.map((node) => node.id))
+    const theoryIds = new Set(nodes.map((node) => node.lessonId))
+    expect(
+      publicManifest.markdown_lessons.filter((id) => theoryIds.has(id)),
+    ).toEqual(nodes.map((node) => node.lessonId))
     const previewIds = knowledgeMap.knownGaps.map((gap) => gap.lessonId)
     expect(new Set(previewIds).size).toBe(previewIds.length)
     for (const gap of knowledgeMap.knownGaps) {
@@ -90,7 +95,7 @@ describe('Knowledge-first curriculum', () => {
   })
 
   it('migrates theory lessons without discarding evidence', () => {
-    expect(migrated).toHaveLength(36)
+    expect(migrated).toHaveLength(nodes.length)
     expect(migrated.map((node) => node.lessonId)).toEqual(
       nodes.map((node) => node.lessonId),
     )

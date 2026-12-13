@@ -82,8 +82,8 @@ export function HomePage({
           <h2>{t(learningTrack.title, 'Rust Backend Engineer Path')}</h2>
           <span>
             {t(
-              '8 个学习阶段 · 24 个模块 · 144 节课程',
-              '8 phases · 24 modules · 144 lessons',
+              `8 个学习阶段 · 24 个模块 · ${publishedLessons.length} 节已发布课程`,
+              `8 phases · 24 modules · ${publishedLessons.length} published lessons`,
             )}
           </span>
           <span className="planned-badge">

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import knowledgeMap from '../../content/curriculum/knowledge-map.json'
+import publicManifest from '../../content/public-course-manifest.json'
 
 const migratedIds = new Set(
   knowledgeMap.nodes
@@ -42,16 +43,18 @@ function checkProse(section: string, minimumLength: number): void {
 }
 
 describe('M01–M09 lessons make arguments in connected prose', () => {
-  it('checks all 54 bilingual explanations and retained source links', () => {
-    expect(Object.keys(zhLessons)).toHaveLength(54)
-    expect(Object.keys(enLessons)).toHaveLength(54)
+  it('checks all released bilingual explanations and retained source links', () => {
+    expect(Object.keys(zhLessons)).toHaveLength(
+      publicManifest.markdown_lessons.length,
+    )
+    expect(Object.keys(enLessons)).toHaveLength(
+      publicManifest.markdown_lessons.length,
+    )
     const chinese = new Set<string>()
     const english = new Set<string>()
 
-    for (let index = 0; index < 54; index += 1) {
-      const module = String(Math.floor(index / 6) + 1).padStart(2, '0')
-      const lesson = String((index % 6) + 1).padStart(2, '0')
-      const id = `m${module}-l${lesson}`
+    for (const lessonId of publicManifest.markdown_lessons) {
+      const id = lessonId.toLowerCase()
       const zh = zhLessons[`../../content/releases/${id}.md`]
       const en = enLessons[`../../content/releases/en/${id}.md`]
       expect(zh).toBeDefined()
@@ -75,7 +78,11 @@ describe('M01–M09 lessons make arguments in connected prose', () => {
       expect((zh.match(/^(?:```|~~~)/gm) ?? []).length % 2).toBe(0)
       expect((en.match(/^(?:```|~~~)/gm) ?? []).length % 2).toBe(0)
     }
-    expect(chinese.size).toBe(54 - migratedIds.size)
-    expect(english.size).toBe(54 - migratedIds.size)
+    expect(chinese.size).toBe(
+      publicManifest.markdown_lessons.length - migratedIds.size,
+    )
+    expect(english.size).toBe(
+      publicManifest.markdown_lessons.length - migratedIds.size,
+    )
   })
 })

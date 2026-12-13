@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import knowledgeMap from '../../content/curriculum/knowledge-map.json'
+import publicManifest from '../../content/public-course-manifest.json'
 
 const migratedIds = new Set(
   knowledgeMap.nodes
@@ -40,11 +41,12 @@ function checkArticle(
   expect(markdown).not.toMatch(/^## Core concept/m)
 }
 
-describe('54 bilingual courses use article-style explanations', () => {
+describe('Published bilingual courses use article-style explanations', () => {
   it('preserves a unique narrative for every published lesson', () => {
     const zhLessons = Object.entries(chinese)
-    expect(zhLessons).toHaveLength(54)
-    expect(Object.keys(english)).toHaveLength(54)
+    const releasedCount = publicManifest.markdown_lessons.length
+    expect(zhLessons).toHaveLength(releasedCount)
+    expect(Object.keys(english)).toHaveLength(releasedCount)
     const zhTitles = new Set<string>()
     const enTitles = new Set<string>()
     for (const [path, zh] of zhLessons) {
@@ -56,7 +58,7 @@ describe('54 bilingual courses use article-style explanations', () => {
       checkArticle(zh, '工程推进：', zhTitles, 120)
       checkArticle(en, 'Engineering thread:', enTitles, 175)
     }
-    expect(zhTitles.size).toBe(54 - migratedIds.size)
-    expect(enTitles.size).toBe(54 - migratedIds.size)
+    expect(zhTitles.size).toBe(releasedCount - migratedIds.size)
+    expect(enTitles.size).toBe(releasedCount - migratedIds.size)
   })
 })

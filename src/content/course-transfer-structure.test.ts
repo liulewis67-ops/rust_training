@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import publicManifest from '../../content/public-course-manifest.json'
 import { organizeLessonMarkdown } from '../features/reading/lessonStructure'
 
 const published = import.meta.glob<string>(
@@ -6,20 +7,23 @@ const published = import.meta.glob<string>(
   { query: '?raw', import: 'default', eager: true },
 )
 const checkedLessons = Object.entries(published).filter(([path]) =>
-  /\/m0[1-8]-l0[1-6]\.md$/.test(path),
+  /\/m0[1-8]-l\d{2}\.md$/.test(path),
 )
 
 describe('M01–M08 published curriculum transfer contract', () => {
-  it('has all 48 reviewed lessons, not exercise sheets or draft content', () => {
-    expect(checkedLessons).toHaveLength(48)
+  it('has every released M01–M08 lesson, not exercise sheets or draft content', () => {
+    const expected = publicManifest.markdown_lessons
+      .filter((id) => /^M0[1-8]-/.test(id))
+      .map((id) => `${id.toLowerCase()}.md`)
+      .sort()
     const ids = checkedLessons.map(([path]) => path.split('/').pop())
-    expect(new Set(ids).size).toBe(48)
+    expect([...new Set(ids)].sort()).toEqual(expected)
   })
 
   it.each(checkedLessons)(
     '%s preserves its scenario-specific practice and readable structure',
     (path, markdown) => {
-      const id = /\/(m0[1-8]-l0[1-6])\.md$/.exec(path)?.[1].toUpperCase()
+      const id = /\/(m0[1-8]-l\d{2})\.md$/.exec(path)?.[1].toUpperCase()
       expect(id).toBeDefined()
       expect(markdown).toMatch(new RegExp(`^# ${id}(?:：|\\s)`))
       expect(markdown).toMatch(/^## 来源$/m)

@@ -17,7 +17,7 @@ const pilotEnglish = import.meta.glob<string>(
 )
 
 describe('Coherent, bilingual engineering lesson dependencies', () => {
-  it('defines one ordered, unique step for each of the 54 published course lessons', () => {
+  it('preserves the original 54 engineering continuity steps', () => {
     expect(curriculum.modules).toHaveLength(9)
     const ids = curriculum.modules.flatMap((m) => m.steps.map((s) => s.id))
     expect(ids).toHaveLength(54)
