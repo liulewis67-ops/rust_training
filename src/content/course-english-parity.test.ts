@@ -118,6 +118,7 @@ describe('M01–M09 bilingual published course parity', () => {
     const m09 = lessons.filter(
       (lesson) => lesson.moduleId === 'M09' && lesson.translationComplete,
     )
-    expect(m09).toHaveLength(publicManifest.markdown_lessons.length - ids.length)
+    const expected = publicManifest.markdown_lessons.length - ids.length
+    expect(m09).toHaveLength(expected)
   })
 })
