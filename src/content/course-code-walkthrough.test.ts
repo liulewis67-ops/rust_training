@@ -7,7 +7,6 @@ const migratedIds = new Set(
     .map((node) => node.lessonId.toLowerCase()),
 )
 
-
 const chinese = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
   query: '?raw',
   import: 'default',
@@ -42,14 +41,17 @@ function checkExample(page: string, first: string, last: string): void {
 }
 
 describe('bilingual Rust examples explain predictions and observations', () => {
-  it.each(reviewed.filter((id) => !migratedIds.has(id)))('%s annotates its first code example', (id) => {
-    const zh = chinese[`../../content/releases/${id}.md`]
-    const en = english[`../../content/releases/en/${id}.md`]
-    checkExample(zh, '**阅读代码前先预测：**', '**运行或编译后观察：**')
-    checkExample(
-      en,
-      '**Before reading this snippet:**',
-      '**After running or inspecting it:**',
-    )
-  })
+  it.each(reviewed.filter((id) => !migratedIds.has(id)))(
+    '%s annotates its first code example',
+    (id) => {
+      const zh = chinese[`../../content/releases/${id}.md`]
+      const en = english[`../../content/releases/en/${id}.md`]
+      checkExample(zh, '**阅读代码前先预测：**', '**运行或编译后观察：**')
+      checkExample(
+        en,
+        '**Before reading this snippet:**',
+        '**After running or inspecting it:**',
+      )
+    },
+  )
 })

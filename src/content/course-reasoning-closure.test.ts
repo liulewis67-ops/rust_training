@@ -7,7 +7,6 @@ const migratedIds = new Set(
     .map((node) => node.lessonId.toLowerCase()),
 )
 
-
 const zhLessons = import.meta.glob<string>(
   '../../content/releases/m0?-l0?.md',
   { query: '?raw', import: 'default', eager: true },

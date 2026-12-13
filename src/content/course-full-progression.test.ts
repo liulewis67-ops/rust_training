@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import knowledgeMap from '../../content/curriculum/knowledge-map.json'
+import curriculum from '../../content/course-continuity.json'
+import { organizeLessonMarkdown } from '../features/reading/lessonStructure'
 
 const migratedIds = new Set(
   knowledgeMap.nodes
     .filter((node) => node.status === 'knowledge-first')
     .map((node) => node.lessonId.toLowerCase()),
 )
-
-import curriculum from '../../content/course-continuity.json'
-import { organizeLessonMarkdown } from '../features/reading/lessonStructure'
 
 const zhPages = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
   query: '?raw',

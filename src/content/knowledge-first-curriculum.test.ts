@@ -26,13 +26,18 @@ describe('Knowledge-first curriculum', () => {
     expect(new Set(order).size).toBe(nodes.length)
     expect([...order].sort()).toEqual(nodes.map((node) => node.id).sort())
     for (const node of nodes) {
-      expect(chinese[`../../content/releases/${node.lessonId.toLowerCase()}.md`]).toBeDefined()
+      const id = node.lessonId.toLowerCase()
+      expect(chinese[`../../content/releases/${id}.md`]).toBeDefined()
+      expect(english[`../../content/releases/en/${id}.md`]).toBeDefined()
       for (const prerequisite of node.prerequisites) {
         expect(order.indexOf(prerequisite)).toBeGreaterThanOrEqual(0)
         expect(order.indexOf(prerequisite)).toBeLessThan(order.indexOf(node.id))
       }
     }
     for (const practice of knowledgeMap.practices) {
+      const id = practice.lessonId.toLowerCase()
+      expect(chinese[`../../content/releases/${id}.md`]).toBeDefined()
+      expect(english[`../../content/releases/en/${id}.md`]).toBeDefined()
       for (const prerequisite of practice.prerequisites) {
         expect(order).toContain(prerequisite)
       }

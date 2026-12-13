@@ -127,7 +127,9 @@ export function CourseLessonPage({
     (node) => node.lessonId === `${module.id}-${lesson.id}`,
   )
   const knowledgeFirst = knowledge?.status === 'knowledge-first'
-  const progress = knowledgeFirst ? undefined : locateContinuity(moduleId, lessonId)
+  const progress = knowledgeFirst
+    ? undefined
+    : locateContinuity(moduleId, lessonId)
   const body = lesson.content.replace(/^#\s+[^\r\n]*(?:\r?\n|$)\s*/, '')
   const sourceHeading = /^#\s+([^\r\n]+)/.exec(lesson.content)?.[1]
   const sections = organizeLessonMarkdown(body)
@@ -157,9 +159,12 @@ export function CourseLessonPage({
         ? t('01 · 学习目标', '01 · Learning objectives')
         : t('01 · 建立上下文', '01 · Establish the context'),
     },
-    { kind: 'concept', title: knowledgeFirst
+    {
+      kind: 'concept',
+      title: knowledgeFirst
         ? t('02 · 知识与原理', '02 · Concepts and principles')
-        : t('02 · 推导与决策', '02 · Reason and decide') },
+        : t('02 · 推导与决策', '02 · Reason and decide'),
+    },
     { kind: 'apply', title: t('03 · 实践与验收', '03 · Practice and verify') },
   ]
 
