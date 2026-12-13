@@ -287,7 +287,7 @@
         "option",
         "functions-expressions"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "error-types",
@@ -296,7 +296,7 @@
         "result-propagation",
         "traits-associated-types"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "error-boundaries",
@@ -305,7 +305,7 @@
         "error-types",
         "modules-visibility"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "panic",
@@ -313,7 +313,7 @@
       "prerequisites": [
         "result-propagation"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     }
   ],
   "practices": [
