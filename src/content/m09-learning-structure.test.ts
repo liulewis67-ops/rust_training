@@ -23,10 +23,11 @@ describe('M09 result and error-modeling release', () => {
     })
   })
 
-  it('provides application scenarios and exercise answer contracts', () => {
+  it('teaches error contracts and recovery boundaries before practice', () => {
     lessons.slice(0, 4).forEach((lesson) => {
       expect(lesson).toMatch(/^## 学习目标$/m)
-      expect(lesson).toMatch(/^## 场景：/m)
+      expect(lesson).not.toMatch(/^## (工程推进|场景)：/m)
+      expect(lesson).toMatch(/^## 本节小结$/m)
       expect(lesson).toMatch(/^## 检验理解与本地练习$/m)
     })
     for (const exercise of [e01, e02, e03, e04]) {

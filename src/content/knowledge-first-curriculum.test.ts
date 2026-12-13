@@ -75,40 +75,10 @@ describe('Knowledge-first curriculum', () => {
   })
 
   it('migrates theory lessons without discarding evidence', () => {
-    expect(migrated.map((node) => node.lessonId)).toEqual([
-      'M01-L01',
-      'M01-L02',
-      'M01-L03',
-      'M01-L04',
-      'M02-L01',
-      'M02-L02',
-      'M02-L03',
-      'M02-L04',
-      'M03-L01',
-      'M03-L02',
-      'M03-L03',
-      'M03-L04',
-      'M04-L01',
-      'M04-L02',
-      'M04-L03',
-      'M04-L04',
-      'M05-L01',
-      'M05-L02',
-      'M05-L03',
-      'M05-L04',
-      'M06-L01',
-      'M06-L02',
-      'M06-L03',
-      'M06-L04',
-      'M07-L01',
-      'M07-L02',
-      'M07-L03',
-      'M07-L04',
-      'M08-L01',
-      'M08-L02',
-      'M08-L03',
-      'M08-L04',
-    ])
+    expect(migrated).toHaveLength(36)
+    expect(migrated.map((node) => node.lessonId)).toEqual(
+      nodes.map((node) => node.lessonId),
+    )
     for (const node of migrated) {
       const id = node.lessonId.toLowerCase()
       const zh = chinese[`../../content/releases/${id}.md`]
@@ -124,6 +94,22 @@ describe('Knowledge-first curriculum', () => {
       expect(en).toContain('verified-lesson-drills/src/')
       expect(zh).toMatch(/^## 实践迁移：/m)
       expect(en).toMatch(/^## Practice transfer:/m)
+      for (const marker of [
+        '**先预测：**',
+        '**动手改造：**',
+        '**反例与边界：**',
+        '**验收证据：**',
+      ]) {
+        expect(zh).toContain(marker)
+      }
+      for (const marker of [
+        '**Predict:**',
+        '**Implement:**',
+        '**Counterexample and boundaries:**',
+        '**Acceptance evidence:**',
+      ]) {
+        expect(en).toContain(marker)
+      }
     }
   })
 })
