@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import knowledgeMap from '../../content/curriculum/knowledge-map.json'
+import publicManifest from '../../content/public-course-manifest.json'
 import curriculum from '../../content/course-continuity.json'
 import { organizeLessonMarkdown } from '../features/reading/lessonStructure'
 
@@ -20,11 +21,18 @@ const enPages = import.meta.glob<string>(
 )
 const steps = curriculum.modules.flatMap((module) => module.steps)
 
-describe('54 bilingual lessons form a continuous engineering curriculum', () => {
-  it('covers exactly 54 published lessons in each language', () => {
-    expect(steps).toHaveLength(54)
-    expect(Object.keys(zhPages)).toHaveLength(54)
-    expect(Object.keys(enPages)).toHaveLength(54)
+describe('Published bilingual lessons preserve legacy engineering practice', () => {
+  it('covers released lessons and preserves legacy continuity entries', () => {
+    expect(new Set(steps.map((step) => step.id)).size).toBe(steps.length)
+    const releasedIds = new Set(publicManifest.markdown_lessons)
+    expect(steps.every((step) => releasedIds.has(step.id))).toBe(true)
+    for (const id of releasedIds) {
+      expect(
+        migratedIds.has(id.toLowerCase()) || steps.some((step) => step.id === id),
+      ).toBe(true)
+    }
+    expect(Object.keys(zhPages)).toHaveLength(releasedIds.size)
+    expect(Object.keys(enPages)).toHaveLength(releasedIds.size)
   })
 
   it.each(steps.filter((step) => !migratedIds.has(step.id.toLowerCase())))(

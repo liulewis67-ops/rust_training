@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import publicManifest from '../../content/public-course-manifest.json'
 
 const chinese = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
   query: '?raw',
@@ -29,36 +30,42 @@ const sources = [
 ].map((line) => line.split(' '))
 
 describe('all published Rust lessons have bilingual executable evidence', () => {
-  it('covers exactly 54 lessons in each language', () => {
-    expect(Object.keys(chinese)).toHaveLength(54)
-    expect(Object.keys(english)).toHaveLength(54)
+  it('covers every released lesson in each language', () => {
+    expect(Object.keys(chinese)).toHaveLength(
+      publicManifest.markdown_lessons.length,
+    )
+    expect(Object.keys(english)).toHaveLength(
+      publicManifest.markdown_lessons.length,
+    )
   })
 
-  it('keeps all 54 lesson-to-source links valid in both languages', () => {
-    for (let moduleIndex = 0; moduleIndex < 9; moduleIndex++) {
-      const moduleId = String(moduleIndex + 1).padStart(2, '0')
-      for (let lessonIndex = 0; lessonIndex < 6; lessonIndex++) {
-        const lessonId = String(lessonIndex + 1).padStart(2, '0')
-        const id = `m${moduleId}-l${lessonId}`
-        const module = sources[moduleIndex][lessonIndex]
-        const sourcePath = `../../content/samples/verified-lesson-drills/src/${module}.rs`
-        const sourceLink = `verified-lesson-drills/src/${module}.rs`
+  it('keeps all original and split lesson-to-source links valid in both languages', () => {
+    for (const lessonId of publicManifest.markdown_lessons) {
+      const id = lessonId.toLowerCase()
+      const moduleIndex = Number(id.slice(1, 3)) - 1
+      const lessonIndex = Number(id.slice(-2)) - 1
+      const module =
+        id === 'm02-l07' || id === 'm02-l08'
+          ? 'm02_bindings'
+          : sources[moduleIndex]?.[lessonIndex]
+      expect(module, `Missing evidence mapping for ${id}`).toBeDefined()
+      const sourcePath = `../../content/samples/verified-lesson-drills/src/${module}.rs`
+      const sourceLink = `verified-lesson-drills/src/${module}.rs`
 
-        expect(rust[sourcePath], `Missing source for ${id}`).toBeDefined()
-        for (const [language, lessons] of [
-          ['zh', chinese],
-          ['en', english],
-        ] as const) {
-          const filename =
-            language === 'zh'
-              ? `../../content/releases/${id}.md`
-              : `../../content/releases/en/${id}.md`
-          const text = lessons[filename]
-          expect(text, `Missing ${language} lesson ${id}`).toBeDefined()
-          expect(text, `Unlinked ${language} source for ${id}`).toContain(
-            sourceLink,
-          )
-        }
+      expect(rust[sourcePath], `Missing source for ${id}`).toBeDefined()
+      for (const [language, lessons] of [
+        ['zh', chinese],
+        ['en', english],
+      ] as const) {
+        const filename =
+          language === 'zh'
+            ? `../../content/releases/${id}.md`
+            : `../../content/releases/en/${id}.md`
+        const text = lessons[filename]
+        expect(text, `Missing ${language} lesson ${id}`).toBeDefined()
+        expect(text, `Unlinked ${language} source for ${id}`).toContain(
+          sourceLink,
+        )
       }
     }
   })

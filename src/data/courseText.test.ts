@@ -8,7 +8,7 @@ it('provides English names and outcomes for every catalog entry', () => {
   for (const module of courseModules) {
     expect(moduleText(module.id, 'en', 'title', module.title)).not.toMatch(/\p{Script=Han}/u)
     expect(moduleText(module.id, 'en', 'outcome', module.outcome)).not.toMatch(/\p{Script=Han}/u)
-    expect(module.lessons).toHaveLength(6)
+    expect(module.lessons.length).toBeGreaterThan(0)
     for (const lesson of module.lessons) {
       expect(lessonTitle(module.id, lesson.id, 'en', lesson.title)).not.toMatch(/\p{Script=Han}/u)
       expect(lessonTitle(module.id, lesson.id, 'zh', lesson.title)).toBe(lesson.title)

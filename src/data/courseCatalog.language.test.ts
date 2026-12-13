@@ -37,7 +37,7 @@ it('keeps download links valid when no translated archive exists', () => {
   expect(english).toBe(chinese)
 })
 
-it('loads all 54 published lessons in English with complete translation coverage', async () => {
+it('loads every published lesson in English with complete translation coverage', async () => {
   const lessons = await loadAllPublishedCourseLessons('en')
   expect(lessons).toHaveLength(publicManifest.markdown_lessons.length)
   expect(lessons.every((lesson) => lesson.content.trim().length > 0)).toBe(
