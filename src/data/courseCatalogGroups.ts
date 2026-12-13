@@ -19,9 +19,8 @@ export function catalogLessonIds(
     .filter((id) => id.startsWith(`${moduleId}-`))
     .map((id) => id.split('-')[1])
   // The release manifest specifies pedagogical order, not numeric ID order.
-  return [...new Set(
-    auditedModules.has(moduleId) ? released : [...released, ...plannedIds],
-  )]
+  if (auditedModules.has(moduleId)) return [...new Set(released)]
+  return [...new Set([...released, ...plannedIds])].sort()
 }
 
 export type CatalogLessonGroup = 'theory' | 'practice' | 'other' | 'planned'

@@ -22,9 +22,8 @@ describe('Knowledge-first curriculum', () => {
       ...knowledgeMap.practices.map((practice) => practice.lessonId),
     ]
     expect(new Set(ids).size).toBe(ids.length)
-    expect([...ids].sort()).toEqual(
-      [...publicManifest.markdown_lessons].sort(),
-    )
+    const released = [...publicManifest.markdown_lessons].sort()
+    expect([...ids].sort()).toEqual(released)
     expect(new Set(order).size).toBe(nodes.length)
     expect([...order].sort()).toEqual(nodes.map((node) => node.id).sort())
     for (const node of nodes) {
@@ -49,7 +48,7 @@ describe('Knowledge-first curriculum', () => {
     )
   })
 
-  it('keeps manifest theory order valid and preview links forward-only', () => {
+  it('validates theory order and forward preview links', () => {
     expect(order).toEqual(nodes.map((node) => node.id))
     const theoryIds = new Set(nodes.map((node) => node.lessonId))
     expect(

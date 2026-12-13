@@ -33,11 +33,11 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 
 ## 机器可读知识图
 
-[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 36 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 采用通过当前直接依赖验证的理论课编号顺序，尚未改变线上目录。knownGaps 保存已识别的有限预览及可选进阶主题；reviewAfter 是后续已发布节点，plannedTopics 记录仍需深入的内容，不能据此断言全部前置问题已解决。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
+[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 38 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 采用通过直接依赖验证的教学顺序，并与发布清单中的理论课程顺序一致；稳定 ID 不再代表排序。knownGaps 保存已识别的有限预览及可选进阶主题；reviewAfter 是后续已发布节点，plannedTopics 记录仍需深入的内容，不能据此断言全部前置问题已解决。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
 
 ## 全局依赖审计与阅读导航
 
-首轮理论正文迁移完成后，按实际主讲内容校准直接先修边；现有理论编号顺序仍满足这些边。15 条已知前置事项区分有限预览和可选进阶，reviewAfter 指向已发布深入阅读，plannedTopics 标记尚待深入的知识，不伪造链接。阅读页面按图显示先修、后续依赖和实践。参见[知识覆盖审计](./knowledge-coverage-audit.md)。目录按知识图分类理论与实践，已审计模块的课节 ID 由发布清单生成，不再依赖固定六节；未审计模块保留规划占位。现有路由与进度不变。实际章节拆分、旧锚点映射及其他固定数量断言仍需继续迁移。
+首轮理论正文迁移完成后，按实际主讲内容校准直接先修边；原有理论顺序满足当时的依赖边。首轮的 15 条已知前置事项区分有限预览和可选进阶，reviewAfter 指向已发布深入阅读，plannedTopics 标记尚待深入的知识，不伪造链接。阅读页面按图显示先修、后续依赖和实践。参见[知识覆盖审计](./knowledge-coverage-audit.md)。目录按知识图分类理论与实践，已审计模块的课节 ID 由发布清单生成，不再依赖固定六节；未审计模块保留规划占位。现有路由与进度不变。首轮实际拆章已发布 M02-L07 和 M02-L08，按 L01 → L07 → L08 → L02 的顺序阅读。保留 L01 原标题与两处小节入口，两个原有转换代码块移入 L08 并同步验证；旧实践记录保持。其余章节和历史锚点仍需逐批审计。
 
 ## 迁移与验收
 
@@ -48,9 +48,11 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 5. 第五批（已完成）：M03-L01—L04 重写结构体、枚举、模式、Option/Result 基础与模块可见性。M03-L03 先建立 Result 及 ? 的最小语义，TryFrom 不再依赖完整 M09 错误传播章节；M09 仍保留系统讲解。
 6. 第六批（已完成）：M07-L01—L04 重写类型参数与约束、Trait 与关联类型、静态/动态分发、dyn compatibility 及转换契约。动态分发先用 &dyn Trait 与直接调用讲清机制，原有 Box/Vec/闭包/迭代器和 async 反例改为明确可跳过的进阶预览；From/TryFrom 衔接 M03 的 Result 基础。
 7. 第七批（已完成）：M08-L01—L04 重写集合表示与访问、闭包捕获与 Fn 能力、Iterator/IntoIterator 协议和所有权、适配器/消费者及惰性；M09-L01—L04 在 Option/Result 基础上重写错误传播、转换、结构化错误与来源链、库/应用边界、panic 与恢复策略。36 节双语理论正文全部完成首轮迁移，18 节实践保持独立。
-8. 后续批次：按目标架构迁移目录、索引、关联章节和草稿；建立旧 URL 与标题锚点的兼容映射，再考虑发布新章节。
-9. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
+8. 第八批（已完成）：校准知识依赖，提供关联导航，解除目录层固定六节限制。
+9. 第九批 A：将 M02 运算、溢出和数值转换独立拆章，发布清单决定阅读顺序；发布总数为 56（38 理论、18 实践），自动化检查依照清单覆盖新旧课节，保留原始工程连续性数据供实践使用。
+10. 后续批次：按目标架构迁移目录、索引、关联章节和草稿；建立旧 URL 与标题锚点的兼容映射，再考虑发布新章节。
+11. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
 
 ## English editorial contract
 
-The language knowledge is the spine; examples are supporting evidence, practice verifies understanding, and projects integrate skills. Organize by semantic prerequisites rather than artifacts from the previous lesson. Definitions, rules, mechanisms, boundary cases and trade-offs determine the headings. Do not require a fictional scenario, fixed paragraph count, or fixed lesson count. Explicitly identify necessary previews. Preserve published IDs, local exercises, runnable and compile-fail samples, source links, and equivalent bilingual teaching depth. The knowledge graph is a migration plan, not an assertion that the current catalog is already reordered.
+The language knowledge is the spine; examples are supporting evidence, practice verifies understanding, and projects integrate skills. Organize by semantic prerequisites rather than artifacts from the previous lesson. Definitions, rules, mechanisms, boundary cases and trade-offs determine the headings. Do not require a fictional scenario, fixed paragraph count, or fixed lesson count. Explicitly identify necessary previews. Preserve published IDs, local exercises, runnable and compile-fail samples, source links, and equivalent bilingual teaching depth. The release manifest defines teaching order independently of stable IDs; the knowledge graph validates its theoretical prerequisites.

@@ -1,7 +1,5 @@
 {
-  "course_files": [
-    "borrowed-text.course.json"
-  ],
+  "course_files": ["borrowed-text.course.json"],
   "markdown_lessons": [
     "M01-L01",
     "M01-L02",

@@ -44,12 +44,9 @@ function checkArticle(
 describe('Published bilingual courses use article-style explanations', () => {
   it('preserves a unique narrative for every published lesson', () => {
     const zhLessons = Object.entries(chinese)
-    expect(zhLessons).toHaveLength(
-      publicManifest.markdown_lessons.length,
-    )
-    expect(Object.keys(english)).toHaveLength(
-      publicManifest.markdown_lessons.length,
-    )
+    const releasedCount = publicManifest.markdown_lessons.length
+    expect(zhLessons).toHaveLength(releasedCount)
+    expect(Object.keys(english)).toHaveLength(releasedCount)
     const zhTitles = new Set<string>()
     const enTitles = new Set<string>()
     for (const [path, zh] of zhLessons) {
@@ -61,11 +58,7 @@ describe('Published bilingual courses use article-style explanations', () => {
       checkArticle(zh, '工程推进：', zhTitles, 120)
       checkArticle(en, 'Engineering thread:', enTitles, 175)
     }
-    expect(zhTitles.size).toBe(
-      publicManifest.markdown_lessons.length - migratedIds.size,
-    )
-    expect(enTitles.size).toBe(
-      publicManifest.markdown_lessons.length - migratedIds.size,
-    )
+    expect(zhTitles.size).toBe(releasedCount - migratedIds.size)
+    expect(enTitles.size).toBe(releasedCount - migratedIds.size)
   })
 })

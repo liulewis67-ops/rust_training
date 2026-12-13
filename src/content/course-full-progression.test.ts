@@ -21,15 +21,15 @@ const enPages = import.meta.glob<string>(
 )
 const steps = curriculum.modules.flatMap((module) => module.steps)
 
-describe('Published bilingual lessons preserve legacy engineering practice', () => {
+describe('Published lessons and legacy engineering practice', () => {
   it('covers released lessons and preserves legacy continuity entries', () => {
     expect(new Set(steps.map((step) => step.id)).size).toBe(steps.length)
     const releasedIds = new Set(publicManifest.markdown_lessons)
     expect(steps.every((step) => releasedIds.has(step.id))).toBe(true)
     for (const id of releasedIds) {
-      expect(
-        migratedIds.has(id.toLowerCase()) || steps.some((step) => step.id === id),
-      ).toBe(true)
+      const migrated = migratedIds.has(id.toLowerCase())
+      const legacy = steps.some((step) => step.id === id)
+      expect(migrated || legacy).toBe(true)
     }
     expect(Object.keys(zhPages)).toHaveLength(releasedIds.size)
     expect(Object.keys(enPages)).toHaveLength(releasedIds.size)

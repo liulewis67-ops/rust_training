@@ -51,7 +51,7 @@ const ids = publicManifest.markdown_lessons
 const theoryIds = new Set(knowledgeMap.nodes.map((node) => node.lessonId))
 
 describe('M01–M09 bilingual published course parity', () => {
-  it('has English files for every published lesson and theory practice sheet', () => {
+  it('covers released English lessons and practice sheets', () => {
     expect(Object.keys(english)).toHaveLength(
       publicManifest.markdown_lessons.length,
     )
@@ -98,7 +98,8 @@ describe('M01–M09 bilingual published course parity', () => {
       if (theoryIds.has(id.toUpperCase())) {
         const exercise =
           englishExercises[`../../content/releases/en/${id}-exercises.md`]
-        expect(exercise).toMatch(new RegExp(`^# ${id.toUpperCase()} Exercises:`))
+        const heading = new RegExp(`^# ${id.toUpperCase()} Exercises:`)
+        expect(exercise).toMatch(heading)
         expect(exercise).toContain('## Exercise 1: Predict')
         expect(exercise).toContain('## Exercise 2:')
         expect(exercise).toContain('## Exercise 3:')
@@ -114,8 +115,9 @@ describe('M01–M09 bilingual published course parity', () => {
         (l) => /^M0[1-8]$/.test(l.moduleId) && l.translationComplete,
       ),
     ).toHaveLength(ids.length)
-    expect(
-      lessons.filter((l) => l.moduleId === 'M09' && l.translationComplete),
-    ).toHaveLength(publicManifest.markdown_lessons.length - ids.length)
+    const m09 = lessons.filter(
+      (lesson) => lesson.moduleId === 'M09' && lesson.translationComplete,
+    )
+    expect(m09).toHaveLength(publicManifest.markdown_lessons.length - ids.length)
   })
 })
