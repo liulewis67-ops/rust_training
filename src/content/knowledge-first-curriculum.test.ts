@@ -57,9 +57,7 @@ describe('Knowledge-first curriculum', () => {
       expect(['bounded-preview', 'optional-advanced']).toContain(gap.kind)
       for (const target of gap.reviewAfter) {
         expect(order).toContain(target)
-        expect(order.indexOf(target)).toBeGreaterThan(
-          order.indexOf(node!.id),
-        )
+        expect(order.indexOf(target)).toBeGreaterThan(order.indexOf(node!.id))
       }
     }
   })

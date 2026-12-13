@@ -48,13 +48,13 @@ export function KnowledgeRelations({
         </span>
       </summary>
       <nav
-        className="course-reading-toc course-reading-toc--grouped"
+        className="course-reader-support-groups"
         aria-label={t('知识关联导航', 'Knowledge connections navigation')}
       >
         {groups.map((group) => (
-          <div className="course-reading-toc-group" key={group.title}>
+          <div className="course-reader-support-group" key={group.title}>
             <h3>{group.title}</h3>
-            <div className="course-reading-toc-links">
+            <div className="course-reading-toc course-reading-toc-links">
               {group.lessons.map((lesson) => (
                 <a
                   key={`${lesson.moduleId}-${lesson.id}`}
