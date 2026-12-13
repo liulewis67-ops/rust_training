@@ -47,6 +47,20 @@ describe('Knowledge-first curriculum', () => {
     )
   })
 
+  it('introduces Result before fallible conversion', () => {
+    const zh = chinese['../../content/releases/m03-l03.md']
+    const en = english['../../content/releases/en/m03-l03.md']
+    for (const page of [zh, en]) {
+      expect(page).toContain('Result<T, E>')
+      expect(page).toContain('Ok(T)')
+      expect(page).toContain('Err(E)')
+      expect(page).toContain('m09_propagation.rs')
+      expect(page).toContain('parse_success_and_failure_are_result_variants')
+    }
+    const conversion = nodes.find((node) => node.id === 'conversion-invariants')
+    expect(conversion?.prerequisites).toContain('option')
+  })
+
   it('migrates theory lessons without discarding evidence', () => {
     expect(migrated.map((node) => node.lessonId)).toEqual([
       'M01-L01',
