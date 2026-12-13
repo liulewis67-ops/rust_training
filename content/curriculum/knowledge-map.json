@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "published M01-M09; proposed dependency graph, not yet catalog order",
+  "scope": "Published M01–M09 theory and practice; audited direct prerequisites, optional previews and planned coverage gaps; canonical lesson IDs unchanged",
   "nodes": [
     {
       "id": "rust-intro",
@@ -60,7 +60,8 @@
       "id": "compound-values",
       "lessonId": "M02-L04",
       "prerequisites": [
-        "bindings-types"
+        "bindings-types",
+        "control-flow"
       ],
       "status": "knowledge-first"
     },
@@ -77,6 +78,7 @@
       "id": "enums-patterns",
       "lessonId": "M03-L02",
       "prerequisites": [
+        "compound-values",
         "structs-methods",
         "control-flow"
       ],
@@ -99,7 +101,8 @@
       "id": "modules-visibility",
       "lessonId": "M03-L04",
       "prerequisites": [
-        "structs-methods"
+        "structs-methods",
+        "enums-patterns"
       ],
       "status": "knowledge-first"
     },
@@ -132,7 +135,6 @@
       "id": "partial-move",
       "lessonId": "M04-L04",
       "prerequisites": [
-        "move",
         "copy-clone",
         "structs-methods"
       ],
@@ -159,7 +161,8 @@
       "lessonId": "M05-L03",
       "prerequisites": [
         "shared-exclusive-borrow",
-        "nll"
+        "nll",
+        "option"
       ],
       "status": "knowledge-first"
     },
@@ -167,7 +170,8 @@
       "id": "borrow-api",
       "lessonId": "M05-L04",
       "prerequisites": [
-        "strings-slices"
+        "strings-slices",
+        "copy-clone"
       ],
       "status": "knowledge-first"
     },
@@ -175,8 +179,9 @@
       "id": "reference-validity",
       "lessonId": "M06-L01",
       "prerequisites": [
+        "ownership-drop",
         "shared-exclusive-borrow",
-        "ownership-drop"
+        "strings-slices"
       ],
       "status": "knowledge-first"
     },
@@ -193,7 +198,8 @@
       "lessonId": "M06-L03",
       "prerequisites": [
         "lifetime-elision",
-        "structs-methods"
+        "structs-methods",
+        "option"
       ],
       "status": "knowledge-first"
     },
@@ -210,7 +216,9 @@
       "lessonId": "M07-L01",
       "prerequisites": [
         "structs-methods",
-        "enums-patterns"
+        "option",
+        "copy-clone",
+        "shared-exclusive-borrow"
       ],
       "status": "knowledge-first"
     },
@@ -227,7 +235,8 @@
       "lessonId": "M07-L03",
       "prerequisites": [
         "traits-associated-types",
-        "shared-exclusive-borrow"
+        "shared-exclusive-borrow",
+        "static"
       ],
       "status": "knowledge-first"
     },
@@ -237,7 +246,9 @@
       "prerequisites": [
         "traits-associated-types",
         "option",
-        "modules-visibility"
+        "modules-visibility",
+        "strings-slices",
+        "partial-move"
       ],
       "status": "knowledge-first"
     },
@@ -247,7 +258,10 @@
       "prerequisites": [
         "compound-values",
         "option",
-        "move"
+        "move",
+        "strings-slices",
+        "lifetime-elision",
+        "traits-associated-types"
       ],
       "status": "knowledge-first"
     },
@@ -257,7 +271,8 @@
       "prerequisites": [
         "functions-expressions",
         "move",
-        "shared-exclusive-borrow"
+        "nll",
+        "generics-bounds"
       ],
       "status": "knowledge-first"
     },
@@ -266,7 +281,8 @@
       "lessonId": "M08-L03",
       "prerequisites": [
         "collections",
-        "traits-associated-types"
+        "traits-associated-types",
+        "shared-exclusive-borrow"
       ],
       "status": "knowledge-first"
     },
@@ -283,9 +299,9 @@
       "id": "result-propagation",
       "lessonId": "M09-L01",
       "prerequisites": [
-        "enums-patterns",
         "option",
-        "functions-expressions"
+        "conversion-invariants",
+        "iterator-adapters"
       ],
       "status": "knowledge-first"
     },
@@ -294,7 +310,8 @@
       "lessonId": "M09-L02",
       "prerequisites": [
         "result-propagation",
-        "traits-associated-types"
+        "dispatch",
+        "static"
       ],
       "status": "knowledge-first"
     },
@@ -311,7 +328,9 @@
       "id": "panic",
       "lessonId": "M09-L04",
       "prerequisites": [
-        "result-propagation"
+        "error-boundaries",
+        "closures",
+        "ownership-drop"
       ],
       "status": "knowledge-first"
     }
@@ -502,78 +521,41 @@
     "rust-intro",
     "toolchain",
     "diagnostics",
-    "bindings-types",
     "quality",
+    "bindings-types",
     "functions-expressions",
-    "compound-values",
     "control-flow",
+    "compound-values",
     "structs-methods",
-    "ownership-drop",
     "enums-patterns",
-    "modules-visibility",
-    "move",
     "option",
+    "modules-visibility",
+    "ownership-drop",
+    "move",
     "copy-clone",
-    "shared-exclusive-borrow",
-    "generics-bounds",
     "partial-move",
+    "shared-exclusive-borrow",
     "nll",
-    "reference-validity",
-    "traits-associated-types",
-    "collections",
-    "closures",
-    "result-propagation",
     "strings-slices",
-    "lifetime-elision",
-    "dispatch",
-    "conversion-invariants",
-    "iterator-ownership",
-    "error-types",
-    "panic",
     "borrow-api",
+    "reference-validity",
+    "lifetime-elision",
     "borrowed-structs",
     "static",
+    "generics-bounds",
+    "traits-associated-types",
+    "dispatch",
+    "conversion-invariants",
+    "collections",
+    "closures",
+    "iterator-ownership",
     "iterator-adapters",
-    "error-boundaries"
+    "result-propagation",
+    "error-types",
+    "error-boundaries",
+    "panic"
   ],
   "knownGaps": [
-    {
-      "lessonId": "M04-L01",
-      "topics": [
-        "Drop trait syntax"
-      ],
-      "action": "Explicit mechanism preview; systematic trait syntax remains in M07."
-    },
-    {
-      "lessonId": "M05-L02",
-      "topics": [
-        "Vec"
-      ],
-      "action": "Explicit minimal preview of growable collection and push receiver; systematic collections remain in M08."
-    },
-    {
-      "lessonId": "M05-L03",
-      "topics": [
-        "Iterator",
-        "lifetime elision"
-      ],
-      "action": "Explain the narrow next/Option and borrowed-return contracts; systematic treatment follows in M06/M08."
-    },
-    {
-      "lessonId": "M06-L03",
-      "topics": [
-        "Option ?",
-        "ToOwned"
-      ],
-      "action": "Explicit minimal preview of early None return and owned conversion, before systematic error and conversion topics."
-    },
-    {
-      "lessonId": "M06-L04",
-      "topics": [
-        "generics and bounds"
-      ],
-      "action": "Explain the narrow meaning of T: 'static; full generic syntax remains in M07."
-    },
     {
       "lessonId": "M01-L01",
       "topics": [
@@ -581,7 +563,14 @@
         "tuple destructuring",
         "slices"
       ],
-      "action": "Explicit minimal preview of split_once and expect; systematic language chapters remain later."
+      "action": "Explicit minimal preview of split_once and expect; systematic language chapters remain later.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "compound-values",
+        "option",
+        "strings-slices"
+      ],
+      "plannedTopics": []
     },
     {
       "lessonId": "M01-L03",
@@ -589,7 +578,13 @@
         "Result",
         "panic"
       ],
-      "action": "Distinguish compile-time errors from runtime failures; preview parse and expect before error handling."
+      "action": "Distinguish compile-time errors from runtime failures; preview parse and expect before error handling.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "option",
+        "panic"
+      ],
+      "plannedTopics": []
     },
     {
       "lessonId": "M01-L04",
@@ -598,7 +593,15 @@
         "attributes",
         "String and str"
       ],
-      "action": "Explain minimal testing syntax and mark borrowed/owned strings as previews."
+      "action": "Explain minimal testing syntax and mark borrowed/owned strings as previews.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "modules-visibility",
+        "strings-slices"
+      ],
+      "plannedTopics": [
+        "attribute and derive semantics"
+      ]
     },
     {
       "lessonId": "M02-L01",
@@ -607,7 +610,13 @@
         "Option",
         "From/TryFrom"
       ],
-      "action": "Explicit minimal previews of parse, checked arithmetic and checked conversions; systematic types and propagation later."
+      "action": "Explicit minimal previews of parse, checked arithmetic and checked conversions; systematic types and propagation later.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "option",
+        "conversion-invariants"
+      ],
+      "plannedTopics": []
     },
     {
       "lessonId": "M02-L03",
@@ -615,7 +624,13 @@
         "IntoIterator",
         "static string literals"
       ],
-      "action": "Preview the iteration protocol and literal reference type; teach them systematically in M06/M08."
+      "action": "Preview the iteration protocol and literal reference type; teach them systematically in M06/M08.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "static",
+        "iterator-ownership"
+      ],
+      "plannedTopics": []
     },
     {
       "lessonId": "M02-L04",
@@ -624,7 +639,14 @@
         "Option",
         "references"
       ],
-      "action": "Explain continued usability of Copy tuples and safe indexing return shape as previews; ownership and references later."
+      "action": "Explain continued usability of Copy tuples and safe indexing return shape as previews; ownership and references later.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "copy-clone",
+        "option",
+        "shared-exclusive-borrow"
+      ],
+      "plannedTopics": []
     },
     {
       "lessonId": "M03-L01",
@@ -632,7 +654,14 @@
         "self receivers",
         "Copy and move"
       ],
-      "action": "Explicit minimal previews; ownership and borrowing are systematic in M04-M05."
+      "action": "Explicit minimal previews; ownership and borrowing are systematic in M04-M05.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "move",
+        "copy-clone",
+        "shared-exclusive-borrow"
+      ],
+      "plannedTopics": []
     },
     {
       "lessonId": "M03-L03",
@@ -641,7 +670,80 @@
         "closures",
         "error conversion"
       ],
-      "action": "Explain Option and Result as enum types and preview ?; full generic, closure and error-propagation mechanisms remain in M07-M09."
+      "action": "Explain Option and Result as enum types and preview ?; full generic, closure and error-propagation mechanisms remain in M07-M09.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "generics-bounds",
+        "closures",
+        "result-propagation"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M04-L01",
+      "topics": [
+        "Drop trait syntax"
+      ],
+      "action": "Explicit mechanism preview; systematic trait syntax remains in M07.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "traits-associated-types"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M05-L02",
+      "topics": [
+        "Vec"
+      ],
+      "action": "Explicit minimal preview of growable collection and push receiver; systematic collections remain in M08.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "collections"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M05-L03",
+      "topics": [
+        "Iterator",
+        "lifetime elision"
+      ],
+      "action": "Explain the narrow next/Option and borrowed-return contracts; systematic treatment follows in M06/M08.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "lifetime-elision",
+        "iterator-ownership"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M06-L03",
+      "topics": [
+        "Option ?",
+        "ToOwned"
+      ],
+      "action": "Explicit minimal preview of early None return and owned conversion, before systematic error and conversion topics.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "result-propagation",
+        "conversion-invariants"
+      ],
+      "plannedTopics": [
+        "ToOwned / Borrow / AsRef contracts"
+      ]
+    },
+    {
+      "lessonId": "M06-L04",
+      "topics": [
+        "generics and bounds"
+      ],
+      "action": "Explain the narrow meaning of T: 'static; full generic syntax remains in M07.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "generics-bounds"
+      ],
+      "plannedTopics": []
     },
     {
       "lessonId": "M07-L03",
@@ -652,7 +754,17 @@
         "iterators",
         "native async methods"
       ],
-      "action": "Main explanation uses &dyn Trait and direct calls only. Existing heterogeneous owning-container and native async fences remain explicitly optional previews; revisit after M08 and advanced ownership/async lessons."
+      "action": "Main explanation uses &dyn Trait and direct calls only. Existing heterogeneous owning-container and native async fences remain explicitly optional previews; revisit after M08 and advanced ownership/async lessons.",
+      "kind": "optional-advanced",
+      "reviewAfter": [
+        "collections",
+        "closures",
+        "iterator-adapters"
+      ],
+      "plannedTopics": [
+        "Box and owning trait objects",
+        "native async trait methods and Future"
+      ]
     },
     {
       "lessonId": "M08-L01",
@@ -660,7 +772,14 @@
         "Option::map",
         "Iterator"
       ],
-      "action": "Preview named function conversion and for traversal; callable types and iteration protocol follow in L02-L04."
+      "action": "Preview named function conversion and for traversal; callable types and iteration protocol follow in L02-L04.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "closures",
+        "iterator-ownership",
+        "iterator-adapters"
+      ],
+      "plannedTopics": []
     }
   ]
 }

@@ -33,7 +33,11 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 
 ## 机器可读知识图
 
-[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 36 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 是一种合法的拓扑序，尚未改变线上目录。knownGaps 记录尚未解决的真实前置冲突；不要把存在该字段理解为已经修复。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
+[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 36 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 采用通过当前直接依赖验证的理论课编号顺序，尚未改变线上目录。knownGaps 保存已识别的有限预览及可选进阶主题；reviewAfter 是后续已发布节点，plannedTopics 记录仍需深入的内容，不能据此断言全部前置问题已解决。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
+
+## 全局依赖审计与阅读导航
+
+首轮理论正文迁移完成后，按实际主讲内容校准直接先修边；现有理论编号顺序仍满足这些边。15 条已知前置事项区分有限预览和可选进阶，reviewAfter 指向已发布深入阅读，plannedTopics 标记尚待深入的知识，不伪造链接。阅读页面按图显示先修、后续依赖和实践。参见[知识覆盖审计](./knowledge-coverage-audit.md)。目前仍保留原目录及路由；锚点和章节粒度是下一批任务。
 
 ## 迁移与验收
 
