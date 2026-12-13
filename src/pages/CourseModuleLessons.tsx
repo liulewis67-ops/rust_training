@@ -18,7 +18,10 @@ export function CourseModuleLessons({
   const groups = [
     { title: t('知识正文', 'Theory'), lessons: grouped.theory },
     { title: t('综合实践', 'Integrated practice'), lessons: grouped.practice },
-    { title: t('其他已发布课程', 'Other published lessons'), lessons: grouped.other },
+    {
+      title: t('其他已发布课程', 'Other published lessons'),
+      lessons: grouped.other,
+    },
     { title: t('规划课节', 'Planned lessons'), lessons: grouped.planned },
   ]
 

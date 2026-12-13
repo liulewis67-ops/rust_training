@@ -46,7 +46,12 @@ export function TrackPage({
             <BookOpen size={14} /> {t('8 个学习阶段', '8 learning phases')}
           </span>
           <span>{t('24 个模块', '24 modules')}</span>
-          <span>{t(`${groups.theory.length} 节理论`, `${groups.theory.length} theory lessons`)}</span>
+          <span>
+            {t(
+              `${groups.theory.length} 节理论`,
+              `${groups.theory.length} theory lessons`,
+            )}
+          </span>
           <span>
             {t(
               `${groups.practice.length} 节实践`,
