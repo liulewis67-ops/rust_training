@@ -249,7 +249,7 @@
         "option",
         "move"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "closures",
@@ -259,7 +259,7 @@
         "move",
         "shared-exclusive-borrow"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "iterator-ownership",
@@ -268,7 +268,7 @@
         "collections",
         "traits-associated-types"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "iterator-adapters",
@@ -277,7 +277,7 @@
         "iterator-ownership",
         "closures"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "result-propagation",
@@ -653,6 +653,14 @@
         "native async methods"
       ],
       "action": "Main explanation uses &dyn Trait and direct calls only. Existing heterogeneous owning-container and native async fences remain explicitly optional previews; revisit after M08 and advanced ownership/async lessons."
+    },
+    {
+      "lessonId": "M08-L01",
+      "topics": [
+        "Option::map",
+        "Iterator"
+      ],
+      "action": "Preview named function conversion and for traversal; callable types and iteration protocol follow in L02-L04."
     }
   ]
 }

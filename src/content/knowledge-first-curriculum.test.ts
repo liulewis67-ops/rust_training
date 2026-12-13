@@ -104,6 +104,10 @@ describe('Knowledge-first curriculum', () => {
       'M07-L02',
       'M07-L03',
       'M07-L04',
+      'M08-L01',
+      'M08-L02',
+      'M08-L03',
+      'M08-L04',
     ])
     for (const node of migrated) {
       const id = node.lessonId.toLowerCase()
