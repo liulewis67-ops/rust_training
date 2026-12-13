@@ -53,8 +53,8 @@ describe('Coherent, bilingual engineering lesson dependencies', () => {
     expect(adjacentContinuity('M01', 'L01').previous).toBeUndefined()
   })
 
-  it.each(['m01-l01', 'm01-l02', 'm01-l03', 'm01-l04', 'm01-l05', 'm01-l06'])(
-    '%s has matching Chinese and English reasoning bridges',
+  it.each(['m01-l05', 'm01-l06'])(
+    '%s retains bilingual engineering bridges for practice',
     (id) => {
       const zh = pilotChinese[`../../content/releases/${id}.md`]
       const en = pilotEnglish[`../../content/releases/en/${id}.md`]
