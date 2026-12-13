@@ -173,7 +173,7 @@
         "shared-exclusive-borrow",
         "ownership-drop"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "lifetime-elision",
@@ -181,7 +181,7 @@
       "prerequisites": [
         "reference-validity"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "borrowed-structs",
@@ -190,7 +190,7 @@
         "lifetime-elision",
         "structs-methods"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "static",
@@ -198,7 +198,7 @@
       "prerequisites": [
         "lifetime-elision"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "generics-bounds",
@@ -571,6 +571,21 @@
         "lifetime elision"
       ],
       "action": "Explain the narrow next/Option and borrowed-return contracts; systematic treatment follows in M06/M08."
+    },
+    {
+      "lessonId": "M06-L03",
+      "topics": [
+        "Option ?",
+        "ToOwned"
+      ],
+      "action": "Explicit minimal preview of early None return and owned conversion, before systematic error and conversion topics."
+    },
+    {
+      "lessonId": "M06-L04",
+      "topics": [
+        "generics and bounds"
+      ],
+      "action": "Explain the narrow meaning of T: 'static; full generic syntax remains in M07."
     }
   ]
 }
