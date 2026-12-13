@@ -1,0 +1,47 @@
+# Knowledge-first curriculum / 知识优先课程体系
+
+## 教材目标
+
+rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练营。知识本身决定阅读顺序、章节数量、讲解深度。正文要能够独立充当查询资料；示例用于证实定义、规则与边界，练习用于检查理解，项目用于综合应用。
+
+## 目标知识架构（后续分阶段迁移，不等于已经发布）
+
+| 篇 | 主要章节与顺序 |
+| --- | --- |
+| 语言基础 | Rust 定位与工具链 → 程序结构 → 绑定与类型 → 运算/转换 → 表达式 → 函数 → 控制流 → 元组/数组 |
+| 所有权与内存 | 内存与资源管理 → 归属/析构 → Move → Copy/Clone → 引用/借用/NLL → 切片与字符串 → 生命周期 |
+| 数据与状态 | 结构体/方法 → 枚举/模式 → Option/Result 基础 → 模块与可见性 |
+| 类型系统 | 泛型 → Trait/关联类型 → impl Trait → dyn Trait/分发 → From/TryFrom 与领域约束 |
+| 标准库 | 集合 → 闭包 → Iterator → 字符串处理 → 错误传播与错误类型 |
+| 高级资源管理 | Box → Rc/Arc → Cell/RefCell → Weak → Cow、Deref 与资源模式 |
+| 并发与异步 | 线程 → Send/Sync → 锁与通道 → Future → Pin → Tokio → 取消与关闭 |
+| 高级语言 | 宏 → 高级 Trait/生命周期 → Unsafe → FFI |
+| 工程化 | Cargo workspace → 测试 → 日志诊断 → 性能 → 安全 → 发布 |
+| 专业方向 | CLI、Web、数据、桌面、网络、Agent 基础设施；以独立项目验证 |
+
+上述篇章不是硬性线性表：结构体、Option、简单 Box 等可在依赖它们的章节前先讲必要基础，深入内容再归入主章节。不能为保持目录整齐而隐瞒前置知识。Result 基础必须早于 TryFrom，闭包和迭代器应先于依赖它们的动态分发例子。按知识节点进行实际排序。
+
+## 正文编辑准则（覆盖旧的场景优先约定）
+
+- 标题描述明确的语言知识，开篇直接说明定义、问题或机制，不要求虚构产品故事。知识前置关系不等于上一课交付物。
+- 每个知识点只设一个主讲位置：概念 → 规则和语义 → 必要的正例/反例 → 边界 → 应用取舍。顺序可随主题调整；不要求每节同样数量的标题或例子。
+- 每段代码说明要证明的单一事实。使用最小示例；编译失败必须明确标注，不能伪装成可运行代码。避免罗列 Example 1/2/3。未讲解的语法必须有必要性和明确的预告或链接。
+- Java/Go 对比只在确实存在认知差异时出现。图示必须区分抽象语义与物理实现，不能推断未测量的性能。
+- 练习、实验、独立检查和完整验收证据放在正文之后或独立资源中；保留既有可验证的代码围栏、样例、测试、ZIP 和练习契约。
+- 双语正文拥有相同的知识解释深度和代码证据；不把英文变成示例目录或中文的摘要。保留课程 ID、既有发布清单和学习进度键。
+- 不再通过固定标题、段落长度或工程交付物来判定已迁移理论章的质量。改用知识主线、必要前置、语义精确性、正反例、可验证证据和双语完整性；旧课程仍使用旧门禁直至逐章迁移。
+
+## 机器可读知识图
+
+[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 36 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 是一种合法的拓扑序，尚未改变线上目录。knownGaps 记录尚未解决的真实前置冲突；不要把存在该字段理解为已经修复。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
+
+## 迁移与验收
+
+1. 第一批：M04-L01—L04 中英文正文按知识重写，L05/L06 仍是独立实验与检查。保留原代码块、可执行证据及练习契约。现有路由与进度不变。
+2. 第二批：基础/数据类型、借用与生命周期、类型系统及错误基础；优先解决 Result、TryFrom、Box、集合/迭代器的依赖错序。
+3. 第三批：按目标架构迁移目录、索引、关联章节和草稿；建立旧 URL 与标题锚点的兼容映射，再考虑发布新章节。
+4. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
+
+## English editorial contract
+
+The language knowledge is the spine; examples are supporting evidence, practice verifies understanding, and projects integrate skills. Organize by semantic prerequisites rather than artifacts from the previous lesson. Definitions, rules, mechanisms, boundary cases and trade-offs determine the headings. Do not require a fictional scenario, fixed paragraph count, or fixed lesson count. Explicitly identify necessary previews. Preserve published IDs, local exercises, runnable and compile-fail samples, source links, and equivalent bilingual teaching depth. The knowledge graph is a migration plan, not an assertion that the current catalog is already reordered.
