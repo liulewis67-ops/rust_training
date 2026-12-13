@@ -139,7 +139,7 @@
       "prerequisites": [
         "move"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "nll",
@@ -147,7 +147,7 @@
       "prerequisites": [
         "shared-exclusive-borrow"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "strings-slices",
@@ -156,7 +156,7 @@
         "shared-exclusive-borrow",
         "nll"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "borrow-api",
@@ -164,7 +164,7 @@
       "prerequisites": [
         "strings-slices"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "reference-validity",
@@ -556,6 +556,21 @@
         "Drop trait syntax"
       ],
       "action": "Explicit mechanism preview; systematic trait syntax remains in M07."
+    },
+    {
+      "lessonId": "M05-L02",
+      "topics": [
+        "Vec"
+      ],
+      "action": "Explicit minimal preview of growable collection and push receiver; systematic collections remain in M08."
+    },
+    {
+      "lessonId": "M05-L03",
+      "topics": [
+        "Iterator",
+        "lifetime elision"
+      ],
+      "action": "Explain the narrow next/Option and borrowed-return contracts; systematic treatment follows in M06/M08."
     }
   ]
 }

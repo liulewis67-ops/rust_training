@@ -47,12 +47,16 @@ describe('Knowledge-first curriculum', () => {
     )
   })
 
-  it('migrates the four ownership theory lessons without discarding evidence', () => {
+  it('migrates theory lessons without discarding evidence', () => {
     expect(migrated.map((node) => node.lessonId)).toEqual([
       'M04-L01',
       'M04-L02',
       'M04-L03',
       'M04-L04',
+      'M05-L01',
+      'M05-L02',
+      'M05-L03',
+      'M05-L04',
     ])
     for (const node of migrated) {
       const id = node.lessonId.toLowerCase()
@@ -61,6 +65,8 @@ describe('Knowledge-first curriculum', () => {
       expect(zh).not.toMatch(/^## (工程推进|场景)：/m)
       expect(en).not.toMatch(/^## (Engineering thread|Scenario):/m)
       expect(en).not.toMatch(/^### Example \d+/m)
+      expect(zh).toMatch(/^## 来源$/m)
+      expect(en).toMatch(/^## Sources$/m)
       expect(zh).toMatch(/^## 本节小结$/m)
       expect(en).toMatch(/^## Summary$/m)
       expect(zh).toContain('verified-lesson-drills/src/')

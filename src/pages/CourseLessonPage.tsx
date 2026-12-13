@@ -127,9 +127,7 @@ export function CourseLessonPage({
     (node) => node.lessonId === `${module.id}-${lesson.id}`,
   )
   const knowledgeFirst = knowledge?.status === 'knowledge-first'
-  const progress = knowledgeFirst
-    ? undefined
-    : locateContinuity(moduleId, lessonId)
+  const progress = locateContinuity(moduleId, lessonId)
   const body = lesson.content.replace(/^#\s+[^\r\n]*(?:\r?\n|$)\s*/, '')
   const sourceHeading = /^#\s+([^\r\n]+)/.exec(lesson.content)?.[1]
   const sections = organizeLessonMarkdown(body)
@@ -211,7 +209,7 @@ export function CourseLessonPage({
           Some lesson text and exercises are still available only in Chinese.
         </p>
       )}
-      {progress && (
+      {!knowledgeFirst && progress && (
         <section
           className="course-module-journey"
           aria-label={t('本模块工程推进路线', 'Module engineering progression')}
@@ -283,11 +281,12 @@ export function CourseLessonPage({
               (section) => section.kind === phase.kind,
             )
             if (!items.length && phase.kind !== 'apply') return null
+            const visibleItems = knowledgeFirst ? items : items.slice(0, 5)
             return (
               <div className="course-reading-toc-group" key={phase.kind}>
                 <h3>{phase.title}</h3>
                 <div className="course-reading-toc-links">
-                  {(knowledgeFirst ? items : items.slice(0, 5)).map((section) => (
+                  {visibleItems.map((section) => (
                     <a
                       key={section.id}
                       href={`#${section.id}`}

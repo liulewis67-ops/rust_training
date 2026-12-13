@@ -19,11 +19,12 @@ describe('M05 borrowing and text curriculum', () => {
     })
   })
 
-  it('turns concept lessons into prediction and verification tasks', () => {
+  it('presents borrowing rules before independent practice', () => {
     lessons.slice(0, 4).forEach((lesson) => {
       expect(lesson).toMatch(/^## 学习目标$/m)
-      expect(lesson).toMatch(/^## 场景：/m)
-      expect(lesson).toMatch(/^## 原理推导与反例辨析/m)
+      expect(lesson).not.toMatch(/^## (工程推进|场景)：/m)
+      expect(lesson).not.toMatch(/^## 原理推导与反例辨析/m)
+      expect(lesson).toMatch(/^## 本节小结$/m)
       expect(lesson).toMatch(/^## 检验理解与本地练习$/m)
     })
   })
