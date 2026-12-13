@@ -42,7 +42,7 @@ describe('Knowledge-first curriculum', () => {
         expect(order).toContain(prerequisite)
       }
     }
-    expect(order.indexOf('result-propagation')).toBeLessThan(
+    expect(order.indexOf('option')).toBeLessThan(
       order.indexOf('conversion-invariants'),
     )
   })
@@ -57,6 +57,10 @@ describe('Knowledge-first curriculum', () => {
       'M02-L02',
       'M02-L03',
       'M02-L04',
+      'M03-L01',
+      'M03-L02',
+      'M03-L03',
+      'M03-L04',
       'M04-L01',
       'M04-L02',
       'M04-L03',

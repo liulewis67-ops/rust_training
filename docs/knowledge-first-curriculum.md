@@ -41,8 +41,9 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 2. 第二批（已完成）：M05-L01—L04 重写共享/独占访问、NLL、切片/UTF-8 与 API 设计。
 3. 第三批（已完成）：M06-L01—L04 重写引用有效性、函数生命周期参数、省略、借用结构体、拥有型返回与 'static 类型约束，形成 M04→M05→M06 的语言机制主线。后续处理基础/数据类型、类型系统与错误基础，优先解决 Result、TryFrom、Box、集合/迭代器的依赖错序。
 4. 第四批（已完成）：M01-L01—L04 重写语言模型、工具链与 Edition、构建诊断、工程质量基础；M02-L01—L04 重写绑定与标量类型、运算/溢出、表达式与函数、控制流、元组/数组及模式匹配。
-5. 后续批次：按目标架构迁移目录、索引、关联章节和草稿；建立旧 URL 与标题锚点的兼容映射，再考虑发布新章节。
-6. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
+5. 第五批（已完成）：M03-L01—L04 重写结构体、枚举、模式、Option/Result 基础与模块可见性。M03-L03 先建立 Result 及 ? 的最小语义，TryFrom 不再依赖完整 M09 错误传播章节；M09 仍保留系统讲解。
+6. 后续批次：按目标架构迁移目录、索引、关联章节和草稿；建立旧 URL 与标题锚点的兼容映射，再考虑发布新章节。
+7. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
 
 ## English editorial contract
 
