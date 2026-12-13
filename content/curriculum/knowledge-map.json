@@ -6,7 +6,7 @@
       "id": "rust-intro",
       "lessonId": "M01-L01",
       "prerequisites": [],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "toolchain",
@@ -14,7 +14,7 @@
       "prerequisites": [
         "rust-intro"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "diagnostics",
@@ -22,7 +22,7 @@
       "prerequisites": [
         "toolchain"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "quality",
@@ -30,7 +30,7 @@
       "prerequisites": [
         "diagnostics"
       ],
-      "status": "legacy"
+      "status": "knowledge-first"
     },
     {
       "id": "bindings-types",
@@ -586,6 +586,32 @@
         "generics and bounds"
       ],
       "action": "Explain the narrow meaning of T: 'static; full generic syntax remains in M07."
+    },
+    {
+      "lessonId": "M01-L01",
+      "topics": [
+        "Option",
+        "tuple destructuring",
+        "slices"
+      ],
+      "action": "Explicit minimal preview of split_once and expect; systematic language chapters remain later."
+    },
+    {
+      "lessonId": "M01-L03",
+      "topics": [
+        "Result",
+        "panic"
+      ],
+      "action": "Distinguish compile-time errors from runtime failures; preview parse and expect before error handling."
+    },
+    {
+      "lessonId": "M01-L04",
+      "topics": [
+        "modules",
+        "attributes",
+        "String and str"
+      ],
+      "action": "Explain minimal testing syntax and mark borrowed/owned strings as previews."
     }
   ]
 }

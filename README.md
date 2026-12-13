@@ -26,7 +26,7 @@ pnpm preview
 
 ## 课程的知识主线
 
-当前已发布 M01–M09 共 54 节。新版以 Rust 语言知识及其前置依赖组织教材，示例用于解释与验证，实验用于综合运用，不再要求前一节的工程产物成为下一节的先修条件。M04–M06 的十二节理论课已按新规范改写；其他章节正在迁移，现有课程 ID 与目录暂时保留。参见[知识优先课程体系](./docs/knowledge-first-curriculum.md)和[机器可读知识图](./content/curriculum/knowledge-map.json)。M10 仍为未发布规划。
+当前已发布 M01–M09 共 54 节。新版以 Rust 语言知识及其前置依赖组织教材，示例用于解释与验证，实验用于综合运用，不再要求前一节的工程产物成为下一节的先修条件。M01 与 M04–M06 的十六节理论课已按新规范改写；其他章节正在迁移，现有课程 ID 与目录暂时保留。参见[知识优先课程体系](./docs/knowledge-first-curriculum.md)和[机器可读知识图](./content/curriculum/knowledge-map.json)。M10 仍为未发布规划。
 
 ## 已验证的课程示例
 

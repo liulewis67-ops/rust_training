@@ -49,6 +49,10 @@ describe('Knowledge-first curriculum', () => {
 
   it('migrates theory lessons without discarding evidence', () => {
     expect(migrated.map((node) => node.lessonId)).toEqual([
+      'M01-L01',
+      'M01-L02',
+      'M01-L03',
+      'M01-L04',
       'M04-L01',
       'M04-L02',
       'M04-L03',
