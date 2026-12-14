@@ -205,12 +205,35 @@
       "status": "knowledge-first"
     },
     {
+      "id": "reborrowing",
+      "lessonId": "M05-L07",
+      "prerequisites": [
+        "nll",
+        "move",
+        "function-contracts"
+      ],
+      "status": "knowledge-first"
+    },
+    {
+      "id": "disjoint-borrowing",
+      "lessonId": "M05-L08",
+      "prerequisites": [
+        "reborrowing",
+        "partial-move",
+        "pattern-syntax",
+        "compound-values",
+        "option"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "strings-slices",
       "lessonId": "M05-L03",
       "prerequisites": [
         "shared-exclusive-borrow",
         "nll",
-        "option"
+        "option",
+        "disjoint-borrowing"
       ],
       "status": "knowledge-first"
     },
@@ -219,7 +242,9 @@
       "lessonId": "M05-L04",
       "prerequisites": [
         "strings-slices",
-        "copy-clone"
+        "copy-clone",
+        "reborrowing",
+        "disjoint-borrowing"
       ],
       "status": "knowledge-first"
     },
@@ -321,7 +346,8 @@
         "function-contracts",
         "move",
         "nll",
-        "generics-bounds"
+        "generics-bounds",
+        "reborrowing"
       ],
       "status": "knowledge-first"
     },
@@ -481,6 +507,8 @@
       "prerequisites": [
         "shared-exclusive-borrow",
         "nll",
+        "reborrowing",
+        "disjoint-borrowing",
         "strings-slices",
         "borrow-api"
       ]
@@ -491,6 +519,8 @@
       "prerequisites": [
         "shared-exclusive-borrow",
         "nll",
+        "reborrowing",
+        "disjoint-borrowing",
         "strings-slices",
         "borrow-api"
       ]
@@ -600,6 +630,8 @@
     "partial-move",
     "shared-exclusive-borrow",
     "nll",
+    "reborrowing",
+    "disjoint-borrowing",
     "strings-slices",
     "borrow-api",
     "reference-validity",
@@ -803,10 +835,12 @@
       "reviewAfter": [
         "option",
         "copy-clone",
-        "shared-exclusive-borrow"
+        "shared-exclusive-borrow",
+        "disjoint-borrowing",
+        "reborrowing"
       ],
       "plannedTopics": [
-        "Detailed nested reference pattern ownership audit"
+        "Advanced nested reference pattern ownership audit"
       ]
     },
     {
@@ -860,6 +894,37 @@
         "iterator-ownership"
       ],
       "plannedTopics": []
+    },
+    {
+      "lessonId": "M05-L07",
+      "topics": [
+        "generic identity",
+        "Vec method receiver"
+      ],
+      "action": "Preview inferred generic by-value parameters and two-phase method calls; systematic generics and collections follow.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "generics-bounds",
+        "collections"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M05-L08",
+      "topics": [
+        "mutable slices",
+        "Default",
+        "safe abstraction over unsafe"
+      ],
+      "action": "Preview slice types and Default in replacement APIs; revisit slice and trait contracts.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "strings-slices",
+        "traits-associated-types"
+      ],
+      "plannedTopics": [
+        "Unsafe implementation of safe splitting abstractions"
+      ]
     },
     {
       "lessonId": "M06-L03",
