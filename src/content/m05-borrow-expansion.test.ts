@@ -10,6 +10,7 @@ it('orders reborrowing and disjoint access after NLL', () => {
     'L07',
     'L08',
     'L03',
+    'L09',
     'L04',
     'L05',
     'L06',
@@ -21,6 +22,7 @@ it('orders reborrowing and disjoint access after NLL', () => {
     'L07',
     'L08',
     'L03',
+    'L09',
     'L04',
   ])
   const preview = knowledgeRelations('M03', 'L07')
@@ -41,5 +43,16 @@ it('publishes borrowing lessons and bilingual exercises', async () => {
       expect(lesson?.exercises).toHaveLength(1)
       if (language === 'en') expect(lesson?.translationComplete).toBe(true)
     }
+  }
+})
+
+it('connects text representation to the API lesson', async () => {
+  for (const language of ['zh', 'en'] as const) {
+    const original = await loadCourseLesson('M05', 'L03', language)
+    expect(original?.content).toContain('./m05-l09.md')
+    const lesson = await loadCourseLesson('M05', 'L09', language)
+    expect(lesson?.published).toBe(true)
+    expect(lesson?.exercises).toHaveLength(1)
+    if (language === 'en') expect(lesson?.translationComplete).toBe(true)
   }
 })
