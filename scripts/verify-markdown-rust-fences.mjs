@@ -32,7 +32,7 @@ const audited = {
     'E0005',
     'ok',
     'ok',
-    'reject:binding modifiers may only be written',
+    'reject:cannot explicitly borrow within an implicitly-borrowing pattern',
   ],
   'm03-l08': ['ok', 'E0004', 'ok'],
   'm04-l02': ['ok', 'E0382', 'ok', 'E0382', 'ok', 'E0382'],
