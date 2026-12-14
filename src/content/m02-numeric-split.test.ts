@@ -47,3 +47,26 @@ it('publishes bilingual exercises and direct dependencies', async () => {
     'L04',
   ])
 })
+
+it('preserves function headings and links to L09', async () => {
+  for (const language of ['zh', 'en'] as const) {
+    const original = await loadCourseLesson('M02', 'L02', language)
+    const sections = organizeLessonMarkdown(original!.content)
+    const zh = ['函数签名描述输入输出契约', '显式返回与尾表达式']
+    const en = [
+      'Function signatures express input and output contracts',
+      'Explicit returns and tail expressions',
+    ]
+    for (const title of language === 'zh' ? zh : en) {
+      const section = sections.find((entry) => entry.title === title)
+      expect(section?.id).toBeTruthy()
+      expect(section?.markdown).toContain('./m02-l09.md')
+    }
+    const route = resolveCourseLessonLink('./m02-l09.md', language)
+    expect(route).toBe('#/courses/m02/l09')
+    const lesson = await loadCourseLesson('M02', 'L09', language)
+    expect(lesson?.published).toBe(true)
+    expect(lesson?.exercises).toHaveLength(1)
+    if (language === 'en') expect(lesson?.translationComplete).toBe(true)
+  }
+})
