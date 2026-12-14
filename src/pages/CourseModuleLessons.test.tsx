@@ -14,7 +14,7 @@ it('renders knowledge and practice as separate groups', () => {
   )
   expect(screen.getByRole('heading', { name: '知识正文' })).toBeDefined()
   expect(screen.getByRole('heading', { name: '综合实践' })).toBeDefined()
-  expect(screen.getAllByRole('button')).toHaveLength(6)
+  expect(screen.getAllByRole('button')).toHaveLength(8)
   expect(screen.queryByText('课程准备中')).toBeNull()
 })
 

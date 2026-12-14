@@ -112,10 +112,31 @@
       "status": "knowledge-first"
     },
     {
+      "id": "pattern-syntax",
+      "lessonId": "M03-L07",
+      "prerequisites": [
+        "enums-patterns",
+        "structs-methods",
+        "compound-values"
+      ],
+      "status": "knowledge-first"
+    },
+    {
+      "id": "matching-control-flow",
+      "lessonId": "M03-L08",
+      "prerequisites": [
+        "pattern-syntax",
+        "control-flow",
+        "functions-expressions"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "option",
       "lessonId": "M03-L03",
       "prerequisites": [
-        "enums-patterns"
+        "enums-patterns",
+        "matching-control-flow"
       ],
       "status": "knowledge-first",
       "covers": [
@@ -416,6 +437,8 @@
       "prerequisites": [
         "structs-methods",
         "enums-patterns",
+        "pattern-syntax",
+        "matching-control-flow",
         "option",
         "modules-visibility"
       ]
@@ -426,6 +449,8 @@
       "prerequisites": [
         "structs-methods",
         "enums-patterns",
+        "pattern-syntax",
+        "matching-control-flow",
         "option",
         "modules-visibility"
       ]
@@ -565,6 +590,8 @@
     "compound-values",
     "structs-methods",
     "enums-patterns",
+    "pattern-syntax",
+    "matching-control-flow",
     "option",
     "modules-visibility",
     "ownership-drop",
@@ -761,6 +788,38 @@
         "generics-bounds",
         "closures",
         "result-propagation"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M03-L07",
+      "topics": [
+        "Option shape",
+        "Copy and move",
+        "reference binding modes"
+      ],
+      "action": "Preview Some/None and Edition 2024 reference-pattern restrictions; revisit ownership and borrowing after M04-M05.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "option",
+        "copy-clone",
+        "shared-exclusive-borrow"
+      ],
+      "plannedTopics": [
+        "Detailed nested reference pattern ownership audit"
+      ]
+    },
+    {
+      "lessonId": "M03-L08",
+      "topics": [
+        "Option shape",
+        "non_exhaustive"
+      ],
+      "action": "Use Some/None as simple enum alternatives before the library interface; advanced public enum evolution remains a separate topic.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "option",
+        "modules-visibility"
       ],
       "plannedTopics": []
     },
