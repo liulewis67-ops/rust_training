@@ -44,10 +44,12 @@ describe('all published Rust lessons have bilingual executable evidence', () => 
       const id = lessonId.toLowerCase()
       const moduleIndex = Number(id.slice(1, 3)) - 1
       const lessonIndex = Number(id.slice(-2)) - 1
-      const module =
-        id === 'm02-l07' || id === 'm02-l08'
-          ? 'm02_bindings'
-          : sources[moduleIndex]?.[lessonIndex]
+      const splitSources: Record<string, string> = {
+        'm02-l07': 'm02_bindings',
+        'm02-l08': 'm02_bindings',
+        'm02-l09': 'm02',
+      }
+      const module = splitSources[id] ?? sources[moduleIndex]?.[lessonIndex]
       expect(module, `Missing evidence mapping for ${id}`).toBeDefined()
       const sourcePath = `../../content/samples/verified-lesson-drills/src/${module}.rs`
       const sourceLink = `verified-lesson-drills/src/${module}.rs`

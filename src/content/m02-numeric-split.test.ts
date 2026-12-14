@@ -42,6 +42,7 @@ it('publishes bilingual exercises and direct dependencies', async () => {
     'L07',
     'L08',
     'L02',
+    'L09',
     'L03',
     'L04',
   ])

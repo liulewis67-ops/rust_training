@@ -34,6 +34,7 @@ it('honors manifest order when stable IDs differ from teaching order', () => {
     'L07',
     'L08',
     'L02',
+    'L09',
     'L03',
     'L04',
     'L05',
