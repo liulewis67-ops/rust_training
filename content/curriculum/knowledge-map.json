@@ -66,10 +66,20 @@
       "status": "knowledge-first"
     },
     {
+      "id": "function-contracts",
+      "lessonId": "M02-L09",
+      "prerequisites": [
+        "functions-expressions",
+        "numeric-operations",
+        "numeric-conversions"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "control-flow",
       "lessonId": "M02-L03",
       "prerequisites": [
-        "functions-expressions"
+        "function-contracts"
       ],
       "status": "knowledge-first"
     },
@@ -87,7 +97,7 @@
       "lessonId": "M03-L01",
       "prerequisites": [
         "compound-values",
-        "functions-expressions"
+        "function-contracts"
       ],
       "status": "knowledge-first"
     },
@@ -128,7 +138,7 @@
       "lessonId": "M04-L01",
       "prerequisites": [
         "bindings-types",
-        "functions-expressions"
+        "function-contracts"
       ],
       "status": "knowledge-first"
     },
@@ -287,7 +297,7 @@
       "id": "closures",
       "lessonId": "M08-L02",
       "prerequisites": [
-        "functions-expressions",
+        "function-contracts",
         "move",
         "nll",
         "generics-bounds"
@@ -382,6 +392,7 @@
         "numeric-operations",
         "numeric-conversions",
         "functions-expressions",
+        "function-contracts",
         "control-flow",
         "compound-values"
       ]
@@ -394,6 +405,7 @@
         "numeric-operations",
         "numeric-conversions",
         "functions-expressions",
+        "function-contracts",
         "control-flow",
         "compound-values"
       ]
@@ -548,6 +560,7 @@
     "numeric-operations",
     "numeric-conversions",
     "functions-expressions",
+    "function-contracts",
     "control-flow",
     "compound-values",
     "structs-methods",
@@ -697,6 +710,26 @@
         "option",
         "conversion-invariants",
         "result-propagation"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M02-L09",
+      "topics": [
+        "Option",
+        "parameter patterns",
+        "ownership",
+        "function pointer and closure distinction",
+        "recursive resource bounds"
+      ],
+      "action": "Preview result shape, parameter ownership and callable abstractions before M03–M08; recursion depth is a boundary, not a performance claim.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "compound-values",
+        "option",
+        "move",
+        "shared-exclusive-borrow",
+        "closures"
       ],
       "plannedTopics": []
     },

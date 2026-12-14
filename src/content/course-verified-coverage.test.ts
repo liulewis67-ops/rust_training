@@ -29,6 +29,12 @@ const sources = [
   'm09_propagation m09 m09_boundaries m09_recovery m09_capstone m09_capstone',
 ].map((line) => line.split(' '))
 
+const splitSources: Record<string, string> = {
+  'm02-l07': 'm02_bindings',
+  'm02-l08': 'm02_bindings',
+  'm02-l09': 'm02',
+}
+
 describe('all published Rust lessons have bilingual executable evidence', () => {
   it('covers every released lesson in each language', () => {
     expect(Object.keys(chinese)).toHaveLength(
@@ -44,10 +50,7 @@ describe('all published Rust lessons have bilingual executable evidence', () => 
       const id = lessonId.toLowerCase()
       const moduleIndex = Number(id.slice(1, 3)) - 1
       const lessonIndex = Number(id.slice(-2)) - 1
-      const module =
-        id === 'm02-l07' || id === 'm02-l08'
-          ? 'm02_bindings'
-          : sources[moduleIndex]?.[lessonIndex]
+      const module = splitSources[id] ?? sources[moduleIndex]?.[lessonIndex]
       expect(module, `Missing evidence mapping for ${id}`).toBeDefined()
       const sourcePath = `../../content/samples/verified-lesson-drills/src/${module}.rs`
       const sourceLink = `verified-lesson-drills/src/${module}.rs`

@@ -10,7 +10,8 @@ const audited = {
   'm01-l01': ['ok'],
   'm01-l03': ['E0308', 'test-fail', 'panic'],
   'm01-l04': ['ok', 'ok'],
-  'm02-l02': ['ok', 'ok', 'reject:expected expression', 'ok', 'E0308'],
+  'm02-l02': ['ok', 'reject:expected expression', 'ok', 'E0308'],
+  'm02-l09': ['ok', 'ok', 'ok', 'ok', 'ok'],
   'm02-l03': ['ok', 'E0308', 'ok', 'ok', 'ok'],
   'm02-l04': ['ok', 'ok', 'ok', 'ok', 'ok'],
   'm03-l01': ['ok', 'ok', 'ok'],
@@ -33,7 +34,7 @@ const audited = {
 }
 const stdoutContracts = {
   'm01-l01:1': 'INFO: started\n',
-  'm02-l02:1': '750\n',
+  'm02-l09:1': '750\n',
   'm02-l03:1': 'cool\n',
   'm02-l03:5': '1\n2\n3\n',
   'm03-l01:1': '8 by 5\n',
