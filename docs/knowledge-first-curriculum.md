@@ -33,7 +33,7 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 
 ## 机器可读知识图
 
-[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 43 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 采用通过直接依赖验证的教学顺序，并与发布清单中的理论课程顺序一致；稳定 ID 不再代表排序。knownGaps 保存已识别的有限预览及可选进阶主题；reviewAfter 是后续已发布节点，plannedTopics 记录仍需深入的内容，不能据此断言全部前置问题已解决。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
+[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 44 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 采用通过直接依赖验证的教学顺序，并与发布清单中的理论课程顺序一致；稳定 ID 不再代表排序。knownGaps 保存已识别的有限预览及可选进阶主题；reviewAfter 是后续已发布节点，plannedTopics 记录仍需深入的内容，不能据此断言全部前置问题已解决。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
 
 ## 全局依赖审计与阅读导航
 
@@ -53,8 +53,9 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 10. 第九批 B：将 M02-L02 中函数接口独立为 L09；保留原小节入口，迁移原函数围栏并增加块作用域和函数返回边界验证。现有 57 节（39 理论、18 实践）。
 11. 第九批 C：M03-L07 独立讲解模式语法、解构、可反驳性与绑定；M03-L08 独立讲解匹配控制流、守卫、穷尽性与 Edition 2024 let chains。原枚举课保留最小匹配示例及旧小节入口，所有权相关规则作为有边界的预览。现有 59 节（41 理论、18 实践）。
 12. 第九批 D：新增 M05-L07 重借用和两阶段借用、M05-L08 不相交借用和模式所有权，置于 NLL 和字符串切片之间；补充安全拆分、替换与取值契约及双语正反例。现有 61 节（43 理论、18 实践）。
-13. 后续批次：按目标架构迁移目录、索引、关联章节和草稿；建立旧 URL 与标题锚点的兼容映射，再考虑发布新章节。
-14. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
+13. 第九批 E：M05-L03 精确化 String/str/&str 表示，M05-L09 独立讲解长度、容量、Unicode、切片边界、文本查询编辑与编码验证；将 L03 原三段 tilde Rust 围栏改为同内容 backtick 围栏并纳入编译/预期失败门禁。Trait 转换和 Cow 作为有明确后续位置的预览。现有 62 节（44 理论、18 实践）。
+14. 后续批次：按目标架构迁移目录、索引、关联章节和草稿；建立旧 URL 与标题锚点的兼容映射，再考虑发布新章节。
+15. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
 
 ## English editorial contract
 

@@ -238,13 +238,24 @@
       "status": "knowledge-first"
     },
     {
+      "id": "text-apis",
+      "lessonId": "M05-L09",
+      "prerequisites": [
+        "strings-slices",
+        "disjoint-borrowing",
+        "option"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "borrow-api",
       "lessonId": "M05-L04",
       "prerequisites": [
         "strings-slices",
         "copy-clone",
         "reborrowing",
-        "disjoint-borrowing"
+        "disjoint-borrowing",
+        "text-apis"
       ],
       "status": "knowledge-first"
     },
@@ -510,6 +521,7 @@
         "reborrowing",
         "disjoint-borrowing",
         "strings-slices",
+        "text-apis",
         "borrow-api"
       ]
     },
@@ -522,6 +534,7 @@
         "reborrowing",
         "disjoint-borrowing",
         "strings-slices",
+        "text-apis",
         "borrow-api"
       ]
     },
@@ -633,6 +646,7 @@
     "reborrowing",
     "disjoint-borrowing",
     "strings-slices",
+    "text-apis",
     "borrow-api",
     "reference-validity",
     "lifetime-elision",
@@ -924,6 +938,29 @@
       ],
       "plannedTopics": [
         "Unsafe implementation of safe splitting abstractions"
+      ]
+    },
+    {
+      "lessonId": "M05-L09",
+      "topics": [
+        "Iterator",
+        "Deref",
+        "AsRef",
+        "Borrow",
+        "ToOwned",
+        "Cow"
+      ],
+      "action": "Preview text operations and borrowed/owned conversion effects; revisit trait contracts after M07 and iterator semantics in M08.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "traits-associated-types",
+        "conversion-invariants",
+        "iterator-ownership"
+      ],
+      "plannedTopics": [
+        "Deref and DerefMut",
+        "AsRef / Borrow / ToOwned contracts",
+        "Cow and smart pointers"
       ]
     },
     {
