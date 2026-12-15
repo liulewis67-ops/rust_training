@@ -33,7 +33,7 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 
 ## 机器可读知识图
 
-[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 52 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 采用通过直接依赖验证的教学顺序，并与发布清单中的理论课程顺序一致；稳定 ID 不再代表排序。knownGaps 保存已识别的有限预览及可选进阶主题；reviewAfter 是后续已发布节点，plannedTopics 记录仍需深入的内容，不能据此断言全部前置问题已解决。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
+[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 54 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 采用通过直接依赖验证的教学顺序，并与发布清单中的理论课程顺序一致；稳定 ID 不再代表排序。knownGaps 保存已识别的有限预览及可选进阶主题；reviewAfter 是后续已发布节点，plannedTopics 记录仍需深入的内容，不能据此断言全部前置问题已解决。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
 
 ## 全局依赖审计与阅读导航
 
@@ -58,7 +58,8 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 15. 第九批 G：M07-L07 泛型参数、const 泛型与 Sized；M07-L08 关联类型、关联常量与 GAT。保留基础 Trait 示例，明确关联类型投影与借出视图约束。现有 66 节（48 理论、18 实践）。
 16. 第九批 H：M07-L09 Trait 一致性、孤儿规则、父 Trait 与 blanket impl；M07-L10 静态分发、APIT/RPIT 与 Edition 2024 精确捕获。保留 L03 的动态分发对照与锚点，回归测试支持 L10 及后续双位数章节。现有 68 节（50 理论、18 实践）。
 17. 第九批 I：M07-L11 动态对象、兼容性与向上转换；M07-L12 对象生命周期与 HRTB。保留 L03 原示例，补充关联项限制和借用对象/高阶调用的编译边界。现有 70 节（52 理论、18 实践）。
-18. 后续批次：按目标架构迁移目录、索引、关联章节和草稿；建立旧 URL 与标题锚点的兼容映射，再考虑发布新章节。
+18. 第九批 J：M07-L13 借用转换与等价键契约，M07-L14 Deref/DerefMut、强制转换与方法查找。保留 L04 及 M05、M08 原示例，补充双语练习、正反例和知识依赖。现有 72 节（54 理论、18 实践）。
+19. 后续批次：继续比较、哈希、ToOwned/Cow 等 Trait 深化；按知识密度和依赖推进 M08/M09，并同步维护旧 URL 与标题锚点的兼容映射。
 19. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
 
 ## English editorial contract
