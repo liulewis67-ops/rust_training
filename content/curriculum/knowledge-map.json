@@ -505,6 +505,30 @@
       "status": "knowledge-first"
     },
     {
+      "id": "sequence-collection-contracts",
+      "lessonId": "M08-L07",
+      "prerequisites": [
+        "collections",
+        "borrow-api",
+        "disjoint-borrowing",
+        "deref-coercion",
+        "copy-clone"
+      ],
+      "status": "knowledge-first"
+    },
+    {
+      "id": "map-set-contracts",
+      "lessonId": "M08-L08",
+      "prerequisites": [
+        "collections",
+        "comparison-hash-laws",
+        "borrowed-conversion-contracts",
+        "default-formatting-traits",
+        "option"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "closures",
       "lessonId": "M08-L02",
       "prerequisites": [
@@ -524,7 +548,9 @@
         "collections",
         "traits-associated-types",
         "shared-exclusive-borrow",
-        "associated-items-gat"
+        "associated-items-gat",
+        "sequence-collection-contracts",
+        "map-set-contracts"
       ],
       "status": "knowledge-first"
     },
@@ -766,6 +792,8 @@
       "kind": "lab",
       "prerequisites": [
         "collections",
+        "sequence-collection-contracts",
+        "map-set-contracts",
         "closures",
         "iterator-ownership",
         "iterator-adapters"
@@ -776,6 +804,8 @@
       "kind": "independent-check",
       "prerequisites": [
         "collections",
+        "sequence-collection-contracts",
+        "map-set-contracts",
         "closures",
         "iterator-ownership",
         "iterator-adapters"
@@ -853,6 +883,8 @@
     "owned-conversion-cow",
     "default-formatting-traits",
     "collections",
+    "sequence-collection-contracts",
+    "map-set-contracts",
     "closures",
     "iterator-ownership",
     "iterator-adapters",
@@ -1088,7 +1120,8 @@
       "action": "Explicit minimal preview of growable collection and push receiver; systematic collections remain in M08.",
       "kind": "bounded-preview",
       "reviewAfter": [
-        "collections"
+        "collections",
+        "sequence-collection-contracts"
       ],
       "plannedTopics": []
     },
@@ -1116,7 +1149,8 @@
       "kind": "bounded-preview",
       "reviewAfter": [
         "generics-bounds",
-        "collections"
+        "collections",
+        "sequence-collection-contracts"
       ],
       "plannedTopics": []
     },
@@ -1254,7 +1288,8 @@
       "action": "Preview dynamic collections without assuming their allocation internals.",
       "kind": "bounded-preview",
       "reviewAfter": [
-        "collections"
+        "collections",
+        "sequence-collection-contracts"
       ],
       "plannedTopics": [
         "Generic const expressions beyond stable subset"
@@ -1348,7 +1383,9 @@
       "reviewAfter": [
         "closures",
         "iterator-ownership",
-        "iterator-adapters"
+        "iterator-adapters",
+        "sequence-collection-contracts",
+        "map-set-contracts"
       ],
       "plannedTopics": []
     },
@@ -1364,7 +1401,8 @@
       "reviewAfter": [
         "collections",
         "comparison-hash-laws",
-        "owned-conversion-cow"
+        "owned-conversion-cow",
+        "map-set-contracts"
       ],
       "plannedTopics": []
     },
@@ -1388,7 +1426,8 @@
       "action": "Use lookup only to demonstrate key contracts; systematic collection operations follow.",
       "kind": "bounded-preview",
       "reviewAfter": [
-        "collections"
+        "collections",
+        "map-set-contracts"
       ],
       "plannedTopics": []
     },
@@ -1421,6 +1460,35 @@
       "plannedTopics": [
         "Serialization contracts"
       ]
+    },
+    {
+      "lessonId": "M08-L07",
+      "topics": [
+        "try_reserve error",
+        "uninitialized capacity"
+      ],
+      "action": "Preview fallible reservation and distinguish allocated capacity from initialized elements; no unsafe construction.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "result-propagation"
+      ],
+      "plannedTopics": [
+        "MaybeUninit and unsafe initialization contracts"
+      ]
+    },
+    {
+      "lessonId": "M08-L08",
+      "topics": [
+        "Entry closure",
+        "range iteration"
+      ],
+      "action": "Use minimal closure and traversal previews; deepen callable traits and iteration in subsequent lessons.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "closures",
+        "iterator-ownership"
+      ],
+      "plannedTopics": []
     }
   ]
 }

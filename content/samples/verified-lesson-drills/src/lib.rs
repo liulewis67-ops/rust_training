@@ -62,3 +62,6 @@ pub mod m07_value_traits;
 
 // Default construction and formatting contracts.
 pub mod m07_formatting;
+
+// Sequence, map and set collection contracts.
+pub mod m08_collection_contracts;
