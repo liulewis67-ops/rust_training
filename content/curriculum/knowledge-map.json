@@ -453,6 +453,29 @@
       "status": "knowledge-first"
     },
     {
+      "id": "comparison-hash-laws",
+      "lessonId": "M07-L15",
+      "prerequisites": [
+        "numeric-operations",
+        "borrowed-conversion-contracts",
+        "traits-associated-types",
+        "conversion-invariants"
+      ],
+      "status": "knowledge-first"
+    },
+    {
+      "id": "owned-conversion-cow",
+      "lessonId": "M07-L16",
+      "prerequisites": [
+        "copy-clone",
+        "borrowed-structs",
+        "borrowed-conversion-contracts",
+        "associated-items-gat",
+        "deref-coercion"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "collections",
       "lessonId": "M08-L01",
       "prerequisites": [
@@ -463,7 +486,8 @@
         "lifetime-elision",
         "traits-associated-types",
         "borrowed-conversion-contracts",
-        "deref-coercion"
+        "deref-coercion",
+        "comparison-hash-laws"
       ],
       "status": "knowledge-first"
     },
@@ -697,7 +721,9 @@
         "object-lifetimes-hrtb",
         "conversion-invariants",
         "borrowed-conversion-contracts",
-        "deref-coercion"
+        "deref-coercion",
+        "comparison-hash-laws",
+        "owned-conversion-cow"
       ]
     },
     {
@@ -715,7 +741,9 @@
         "object-lifetimes-hrtb",
         "conversion-invariants",
         "borrowed-conversion-contracts",
-        "deref-coercion"
+        "deref-coercion",
+        "comparison-hash-laws",
+        "owned-conversion-cow"
       ]
     },
     {
@@ -806,6 +834,8 @@
     "conversion-invariants",
     "borrowed-conversion-contracts",
     "deref-coercion",
+    "comparison-hash-laws",
+    "owned-conversion-cow",
     "collections",
     "closures",
     "iterator-ownership",
@@ -912,11 +942,12 @@
         "Option",
         "PartialOrd"
       ],
-      "action": "Preview Some/None and floating comparison outcomes before M03 and M07.",
+      "action": "Preview floating comparison and Some/None; M07-L15 develops comparison laws.",
       "kind": "bounded-preview",
       "reviewAfter": [
         "option",
-        "generics-bounds"
+        "generics-bounds",
+        "comparison-hash-laws"
       ],
       "plannedTopics": []
     },
@@ -1100,18 +1131,18 @@
         "ToOwned",
         "Cow"
       ],
-      "action": "Preview text operations; M07-L13/L14 develop borrowed conversions and dereference rules, M08 covers iteration; owning conversions remain planned.",
+      "action": "Text operations preview; M07-L13/L14/L16 develop borrowed, dereference and owned conversion contracts; M08 covers iteration.",
       "kind": "bounded-preview",
       "reviewAfter": [
         "traits-associated-types",
         "conversion-invariants",
         "iterator-ownership",
         "borrowed-conversion-contracts",
-        "deref-coercion"
+        "deref-coercion",
+        "owned-conversion-cow"
       ],
       "plannedTopics": [
-        "ToOwned contract",
-        "Cow and smart pointers"
+        "Smart pointer resource management"
       ]
     },
     {
@@ -1120,16 +1151,15 @@
         "Option ?",
         "ToOwned"
       ],
-      "action": "Explicit minimal preview of early None return and owned conversion, before systematic error and conversion topics.",
+      "action": "Preview early None return and owned conversion; M07-L16 explains ToOwned/Cow and M09 covers error propagation.",
       "kind": "bounded-preview",
       "reviewAfter": [
         "result-propagation",
         "conversion-invariants",
-        "borrowed-conversion-contracts"
+        "borrowed-conversion-contracts",
+        "owned-conversion-cow"
       ],
-      "plannedTopics": [
-        "ToOwned contract"
-      ]
+      "plannedTopics": []
     },
     {
       "lessonId": "M06-L04",
@@ -1312,15 +1342,14 @@
         "ToOwned",
         "borrowed collection lookup"
       ],
-      "action": "Establish equivalent borrowed representations; preview lookup and defer systematic comparison and owning conversion laws.",
+      "action": "Borrowed representation contracts lead into M07-L15 comparison/hash laws, M07-L16 owning conversion and M08 collection lookup.",
       "kind": "bounded-preview",
       "reviewAfter": [
-        "collections"
+        "collections",
+        "comparison-hash-laws",
+        "owned-conversion-cow"
       ],
-      "plannedTopics": [
-        "Eq/Ord/Hash laws",
-        "ToOwned and Cow"
-      ]
+      "plannedTopics": []
     },
     {
       "lessonId": "M07-L14",
@@ -1332,6 +1361,32 @@
       "reviewAfter": [],
       "plannedTopics": [
         "Box, Rc, Arc and smart pointer resource management"
+      ]
+    },
+    {
+      "lessonId": "M07-L15",
+      "topics": [
+        "HashMap and BTreeMap operations"
+      ],
+      "action": "Use lookup only to demonstrate key contracts; systematic collection operations follow.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "collections"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M07-L16",
+      "topics": [
+        "Display and ToString",
+        "smart pointer resource model"
+      ],
+      "action": "Explain Cow and owning conversion at the interface level; defer formatting and smart pointer internals.",
+      "kind": "bounded-preview",
+      "reviewAfter": [],
+      "plannedTopics": [
+        "Display and ToString contracts",
+        "Smart pointer resource management"
       ]
     }
   ]

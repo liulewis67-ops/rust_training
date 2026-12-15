@@ -17,6 +17,8 @@ it('orders generic parameters and associated items before dispatch', () => {
     'L04',
     'L13',
     'L14',
+    'L15',
+    'L16',
     'L05',
     'L06',
   ])
@@ -34,6 +36,8 @@ it('orders generic parameters and associated items before dispatch', () => {
     'L04',
     'L13',
     'L14',
+    'L15',
+    'L16',
   ])
 })
 
@@ -86,6 +90,19 @@ it('publishes borrowed conversions and dereference rules in both languages', asy
   for (const language of ['zh', 'en'] as const) {
     const original = await loadCourseLesson('M07', 'L04', language)
     for (const id of ['13', '14']) {
+      expect(original?.content).toContain(`./m07-l${id}.md`)
+      const lesson = await loadCourseLesson('M07', `L${id}`, language)
+      expect(lesson?.published).toBe(true)
+      expect(lesson?.exercises).toHaveLength(1)
+      if (language === 'en') expect(lesson?.translationComplete).toBe(true)
+    }
+  }
+})
+
+it('publishes comparison laws and owned conversions in both languages', async () => {
+  for (const language of ['zh', 'en'] as const) {
+    const original = await loadCourseLesson('M07', 'L13', language)
+    for (const id of ['15', '16']) {
       expect(original?.content).toContain(`./m07-l${id}.md`)
       const lesson = await loadCourseLesson('M07', `L${id}`, language)
       expect(lesson?.published).toBe(true)

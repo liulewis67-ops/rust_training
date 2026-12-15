@@ -56,3 +56,6 @@ pub mod m09_recovery;
 
 // Standard-library borrowed conversion and dereference contracts.
 pub mod m07_borrow_traits;
+
+// Comparison, hashing and owning conversion contracts.
+pub mod m07_value_traits;
