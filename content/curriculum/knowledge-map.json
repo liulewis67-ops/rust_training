@@ -391,6 +391,29 @@
       "status": "knowledge-first"
     },
     {
+      "id": "dyn-object-rules",
+      "lessonId": "M07-L11",
+      "prerequisites": [
+        "dispatch",
+        "trait-coherence",
+        "associated-items-gat",
+        "generic-parameters"
+      ],
+      "status": "knowledge-first"
+    },
+    {
+      "id": "object-lifetimes-hrtb",
+      "lessonId": "M07-L12",
+      "prerequisites": [
+        "dyn-object-rules",
+        "lifetime-variance",
+        "outlives-bounds",
+        "static-dispatch",
+        "static"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "conversion-invariants",
       "lessonId": "M07-L04",
       "prerequisites": [
@@ -426,7 +449,8 @@
         "move",
         "nll",
         "generics-bounds",
-        "reborrowing"
+        "reborrowing",
+        "object-lifetimes-hrtb"
       ],
       "status": "knowledge-first"
     },
@@ -466,7 +490,8 @@
       "prerequisites": [
         "result-propagation",
         "dispatch",
-        "static"
+        "static",
+        "object-lifetimes-hrtb"
       ],
       "status": "knowledge-first"
     },
@@ -642,6 +667,8 @@
         "trait-coherence",
         "static-dispatch",
         "dispatch",
+        "dyn-object-rules",
+        "object-lifetimes-hrtb",
         "conversion-invariants"
       ]
     },
@@ -656,6 +683,8 @@
         "trait-coherence",
         "static-dispatch",
         "dispatch",
+        "dyn-object-rules",
+        "object-lifetimes-hrtb",
         "conversion-invariants"
       ]
     },
@@ -742,6 +771,8 @@
     "trait-coherence",
     "static-dispatch",
     "dispatch",
+    "dyn-object-rules",
+    "object-lifetimes-hrtb",
     "conversion-invariants",
     "collections",
     "closures",
@@ -1103,12 +1134,11 @@
         "static",
         "traits-associated-types",
         "dispatch",
-        "closures"
+        "closures",
+        "object-lifetimes-hrtb",
+        "static-dispatch"
       ],
       "plannedTopics": [
-        "Higher-ranked trait bounds",
-        "Trait object lifetime defaults",
-        "Precise RPIT capture",
         "Interior mutability variance"
       ]
     },
@@ -1124,6 +1154,8 @@
       "action": "Main explanation uses &dyn Trait and direct calls only. Existing heterogeneous owning-container and native async fences remain explicitly optional previews; revisit after M08 and advanced ownership/async lessons.",
       "kind": "optional-advanced",
       "reviewAfter": [
+        "dyn-object-rules",
+        "object-lifetimes-hrtb",
         "collections",
         "closures",
         "iterator-adapters"
@@ -1158,10 +1190,10 @@
       "kind": "bounded-preview",
       "reviewAfter": [
         "dispatch",
-        "iterator-ownership"
+        "iterator-ownership",
+        "object-lifetimes-hrtb"
       ],
       "plannedTopics": [
-        "Higher-ranked trait bounds",
         "Lending iterator patterns"
       ]
     },
@@ -1187,11 +1219,41 @@
       "action": "Distinguish instantiation from object-method dispatch; study full trait objects in the next lesson.",
       "kind": "bounded-preview",
       "reviewAfter": [
-        "dispatch"
+        "dispatch",
+        "object-lifetimes-hrtb"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M07-L11",
+      "topics": [
+        "Box ownership",
+        "Send and Sync",
+        "Pin"
+      ],
+      "action": "Use minimal owning and borrowed objects; defer smart pointer internals, thread capabilities and pinning.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "collections"
       ],
       "plannedTopics": [
-        "Object lifetime defaults",
-        "Higher-ranked trait bounds"
+        "Smart pointers",
+        "Send and Sync",
+        "Pin and async trait interfaces"
+      ]
+    },
+    {
+      "lessonId": "M07-L12",
+      "topics": [
+        "closure trait bounds"
+      ],
+      "action": "Establish higher-ranked lifetime contracts before closure capture mechanics.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "closures"
+      ],
+      "plannedTopics": [
+        "GAT with higher-ranked bounds"
       ]
     },
     {

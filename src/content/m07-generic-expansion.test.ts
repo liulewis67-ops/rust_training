@@ -12,6 +12,8 @@ it('orders generic parameters and associated items before dispatch', () => {
     'L09',
     'L10',
     'L03',
+    'L11',
+    'L12',
     'L04',
     'L05',
     'L06',
@@ -25,6 +27,8 @@ it('orders generic parameters and associated items before dispatch', () => {
     'L09',
     'L10',
     'L03',
+    'L11',
+    'L12',
     'L04',
   ])
 })
@@ -54,6 +58,19 @@ it('loads coherence and the first double-digit lesson in both languages', async 
       const original = await loadCourseLesson('M07', `L${from}`, language)
       expect(original?.content).toContain(`./m07-l${to}.md`)
       const lesson = await loadCourseLesson('M07', `L${to}`, language)
+      expect(lesson?.published).toBe(true)
+      expect(lesson?.exercises).toHaveLength(1)
+      if (language === 'en') expect(lesson?.translationComplete).toBe(true)
+    }
+  }
+})
+
+it('publishes advanced object and lifetime lessons in both languages', async () => {
+  for (const language of ['zh', 'en'] as const) {
+    const original = await loadCourseLesson('M07', 'L03', language)
+    for (const id of ['11', '12']) {
+      expect(original?.content).toContain(`./m07-l${id}.md`)
+      const lesson = await loadCourseLesson('M07', `L${id}`, language)
       expect(lesson?.published).toBe(true)
       expect(lesson?.exercises).toHaveLength(1)
       if (language === 'en') expect(lesson?.translationComplete).toBe(true)
