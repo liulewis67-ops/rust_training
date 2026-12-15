@@ -89,6 +89,27 @@ mod tests {
     }
 
     #[test]
+    fn l13_case_insensitive_identity_is_not_raw_text_equivalence() {
+        #[derive(Debug)]
+        struct AsciiKey(String);
+        impl PartialEq for AsciiKey {
+            fn eq(&self, other: &Self) -> bool {
+                self.0.eq_ignore_ascii_case(&other.0)
+            }
+        }
+        impl Eq for AsciiKey {}
+        impl AsRef<str> for AsciiKey {
+            fn as_ref(&self) -> &str {
+                &self.0
+            }
+        }
+        let a = AsciiKey(String::from("Rust"));
+        let b = AsciiKey(String::from("rust"));
+        assert_eq!(a, b);
+        assert_ne!(a.as_ref(), b.as_ref());
+    }
+
+    #[test]
     fn l14_method_lookup_and_coercion_are_distinct() {
         let text = Text(String::from("rust"));
         let view: &str = &text;

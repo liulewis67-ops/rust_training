@@ -2,7 +2,7 @@
 
 ## 练习一：先预测
 
-为什么 AsRef<str> 不保证 Borrow<str>？按值接受 String 后谁拥有它？
+为什么 `AsRef<str>` 不保证 `Borrow<str>`？按值接受 String 后谁拥有它？
 
 ## 练习二：实现
 

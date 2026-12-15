@@ -2,7 +2,7 @@
 
 ## Exercise 1: Predict
 
-Why does AsRef<str> not guarantee Borrow<str>? Who owns a String after passing it by value?
+Why does `AsRef<str>` not guarantee `Borrow<str>`? Who owns a String after passing it by value?
 
 ## Exercise 2: Implement
 
