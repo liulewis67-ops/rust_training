@@ -53,7 +53,10 @@ mod tests {
         assert_eq!(text.pop(), Some('b'));
         text.truncate(1);
         assert_eq!(text, "a");
-        assert!(std::str::from_utf8(&[0xff]).is_err());
+        fn validate(bytes: &[u8]) -> bool {
+            std::str::from_utf8(bytes).is_ok()
+        }
+        assert!(!validate(&[0xff]));
         assert_eq!(String::from_utf8(vec![0xff]).unwrap_err().into_bytes(), [0xff]);
         assert_eq!(String::from_utf8_lossy(&[0xff]), "\u{fffd}");
     }
