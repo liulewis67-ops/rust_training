@@ -278,12 +278,31 @@
       "status": "knowledge-first"
     },
     {
+      "id": "outlives-bounds",
+      "lessonId": "M06-L07",
+      "prerequisites": [
+        "lifetime-elision",
+        "reborrowing"
+      ],
+      "status": "knowledge-first"
+    },
+    {
+      "id": "lifetime-variance",
+      "lessonId": "M06-L08",
+      "prerequisites": [
+        "outlives-bounds",
+        "structs-methods"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "borrowed-structs",
       "lessonId": "M06-L03",
       "prerequisites": [
         "lifetime-elision",
         "structs-methods",
-        "option"
+        "option",
+        "outlives-bounds"
       ],
       "status": "knowledge-first"
     },
@@ -291,7 +310,8 @@
       "id": "static",
       "lessonId": "M06-L04",
       "prerequisites": [
-        "lifetime-elision"
+        "lifetime-elision",
+        "outlives-bounds"
       ],
       "status": "knowledge-first"
     },
@@ -320,7 +340,8 @@
       "prerequisites": [
         "traits-associated-types",
         "shared-exclusive-borrow",
-        "static"
+        "static",
+        "lifetime-variance"
       ],
       "status": "knowledge-first"
     },
@@ -544,6 +565,8 @@
       "prerequisites": [
         "reference-validity",
         "lifetime-elision",
+        "outlives-bounds",
+        "lifetime-variance",
         "borrowed-structs",
         "static"
       ]
@@ -554,6 +577,8 @@
       "prerequisites": [
         "reference-validity",
         "lifetime-elision",
+        "outlives-bounds",
+        "lifetime-variance",
         "borrowed-structs",
         "static"
       ]
@@ -650,6 +675,8 @@
     "borrow-api",
     "reference-validity",
     "lifetime-elision",
+    "outlives-bounds",
+    "lifetime-variance",
     "borrowed-structs",
     "static",
     "generics-bounds",
@@ -990,6 +1017,40 @@
         "generics-bounds"
       ],
       "plannedTopics": []
+    },
+    {
+      "lessonId": "M06-L07",
+      "topics": [
+        "generic type bounds"
+      ],
+      "action": "Preview type lifetime bounds before systematic generic constraints.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "generics-bounds"
+      ],
+      "plannedTopics": []
+    },
+    {
+      "lessonId": "M06-L08",
+      "topics": [
+        "higher-ranked lifetimes",
+        "function pointer variance",
+        "interior mutability"
+      ],
+      "action": "Keep higher-ranked lifetimes and interior-mutability internals as later topics; distinguish ordinary lifetime variance now.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "static",
+        "traits-associated-types",
+        "dispatch",
+        "closures"
+      ],
+      "plannedTopics": [
+        "Higher-ranked trait bounds",
+        "Trait object lifetime defaults",
+        "Precise RPIT capture",
+        "Interior mutability variance"
+      ]
     },
     {
       "lessonId": "M07-L03",

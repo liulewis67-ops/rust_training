@@ -26,6 +26,8 @@ const audited = {
   'm05-l03': ['ok', 'ok', 'E0515'],
   'm05-l09': ['ok', 'ok', 'E0277', 'ok', 'panic', 'ok'],
   'm06-l02': ['ok', 'ok', 'ok', 'E0106', 'ok', 'E0515'],
+  'm06-l07': ['ok', 'reject:lifetime may not live long enough', 'ok', 'ok'],
+  'm06-l08': ['ok', 'E0597', 'ok'],
   'm06-l04': ['ok', 'ok', 'ok', 'E0597', 'ok'],
   'm02-l01': ['ok', 'ok', 'ok', 'ok'],
   'm02-l07': ['ok', 'ok', 'ok'],
