@@ -33,7 +33,7 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 
 ## 机器可读知识图
 
-[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 59 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 采用通过直接依赖验证的教学顺序，并与发布清单中的理论课程顺序一致；稳定 ID 不再代表排序。knownGaps 保存已识别的有限预览及可选进阶主题；reviewAfter 是后续已发布节点，plannedTopics 记录仍需深入的内容，不能据此断言全部前置问题已解决。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
+[knowledge-map.json](../content/curriculum/knowledge-map.json) 将已发布的 61 节理论课映射到主知识节点，将 18 节实践课单独建模。依赖边是知识依赖，不是强制相邻。topologicalOrder 采用通过直接依赖验证的教学顺序，并与发布清单中的理论课程顺序一致；稳定 ID 不再代表排序。knownGaps 保存已识别的有限预览及可选进阶主题；reviewAfter 是后续已发布节点，plannedTopics 记录仍需深入的内容，不能据此断言全部前置问题已解决。未来每章可继续细分知识点并添加深度等级、稳定链接和独立校验。
 
 ## 全局依赖审计与阅读导航
 
@@ -62,7 +62,8 @@ rust.path 是系统化 Rust 教材，而不是按交付物推进的工程训练�
 19. 第九批 K：M07-L15 比较、排序与哈希契约，M07-L16 ToOwned、Clone 与 Cow；保留 M06 原实践，补充双语练习、法律测试与编译反例。现有 74 节（56 理论、18 实践）。
 20. 第九批 L：M07-L17 Default、Debug、Display、ToString 及 derive 边界；L04 深化转换方向、blanket impl、Infallible、FromStr 与借用解析。现有 75 节（57 理论、18 实践）。
 21. 第十批 A：M08-L07 序列集合容量与所有权、VecDeque；L08 映射与集合的借用查询、Entry 和有序访问。保留 L01 及原实践，现有 77 节（59 理论、18 实践）。
-22. 后续批次：深化闭包、迭代器及 M09 错误体系，并维护旧 URL 与标题锚点。
+22. 第十批 B：M08-L09 精确捕获、返回闭包和回调表示；L10 自定义迭代器、状态推进及耗尽契约。保留 L02/L03 原始证据，现有 79 节（61 理论、18 实践）。
+23. 后续批次：深化迭代适配器与可失败迭代、M09 错误体系，并维护旧 URL 与标题锚点。
 19. 逐章核验：前置知识可解释、标题语义明确、例子服务知识、正反例正确、原有验证不丢失、双语同等完整。运行 pnpm test、pnpm build、pnpm content:validate-public、node scripts/verify-lesson-drills.mjs 以及既有代码围栏/实验验证。
 
 ## English editorial contract

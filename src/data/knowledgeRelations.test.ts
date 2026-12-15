@@ -26,7 +26,9 @@ it('connects labs to theory and only returns published non-self links', () => {
     'M08-L07',
     'M08-L08',
     'M08-L02',
+    'M08-L09',
     'M08-L03',
+    'M08-L10',
     'M08-L04',
   ])
   const entries = [...knowledgeMap.nodes, ...knowledgeMap.practices]
