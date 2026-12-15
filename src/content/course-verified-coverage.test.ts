@@ -38,6 +38,8 @@ const splitSources: Record<string, string> = {
   'm05-l07': 'm05',
   'm05-l08': 'm05',
   'm05-l09': 'm05_utf8',
+  'm06-l07': 'm06',
+  'm06-l08': 'm06',
 }
 
 describe('all published Rust lessons have bilingual executable evidence', () => {
