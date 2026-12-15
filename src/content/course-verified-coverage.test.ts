@@ -55,6 +55,7 @@ const splitSources: Record<string, string> = {
   'm08-l08': 'm08_collection_contracts',
   'm08-l09': 'm08_protocols',
   'm08-l10': 'm08_protocols',
+  'm08-l11': 'm08_adapters',
 }
 
 describe('all published Rust lessons have bilingual executable evidence', () => {
