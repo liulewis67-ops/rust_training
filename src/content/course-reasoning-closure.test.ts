@@ -9,11 +9,11 @@ const migratedIds = new Set(
 )
 
 const zhLessons = import.meta.glob<string>(
-  '../../content/releases/m0?-l0?.md',
+  '../../content/releases/m0?-l??.md',
   { query: '?raw', import: 'default', eager: true },
 )
 const enLessons = import.meta.glob<string>(
-  '../../content/releases/en/m0?-l0?.md',
+  '../../content/releases/en/m0?-l??.md',
   { query: '?raw', import: 'default', eager: true },
 )
 
