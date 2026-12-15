@@ -45,7 +45,13 @@ const audited = {
   'm05-l01': ['ok', 'E0596', 'ok', 'E0502', 'ok', 'ok'],
   'm06-l01': ['ok', 'E0106', 'ok', 'ok'],
   'm07-l01': ['ok', 'E0369', 'ok'],
-  'm07-l07': ['ok', 'ok', 'E0308', 'reject:generic parameters may not be used in const operations', 'ok'],
+  'm07-l07': [
+    'ok',
+    'ok',
+    'E0308',
+    'reject:generic parameters may not be used in const operations',
+    'ok',
+  ],
   'm07-l08': ['ok', 'ok', 'E0053', 'ok', 'reject:missing required bound'],
 }
 const stdoutContracts = {
