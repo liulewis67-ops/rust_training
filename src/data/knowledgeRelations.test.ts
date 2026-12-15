@@ -23,6 +23,8 @@ it('links optional advanced dispatch reading without making it prerequisite', ()
 it('connects labs to theory and only returns published non-self links', () => {
   expect(ids(knowledgeRelations('M08', 'L05').prerequisites)).toEqual([
     'M08-L01',
+    'M08-L07',
+    'M08-L08',
     'M08-L02',
     'M08-L03',
     'M08-L04',
