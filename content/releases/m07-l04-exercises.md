@@ -89,3 +89,9 @@ impl From<u32> for RetryCount {
 
    可提供 `fn get(&self) -> u16` 只读访问器；模块外无法直接构造 `ServicePort(0)`。
 3. 第一项 `From<u64>` 表达总能完成的无损包装，适合该前提。第二项的 `From<String>` 会对空输入 panic，违反无失败约定，应移除并改成返回 `Result` 的 `TryFrom`。第三项的 `TryFrom` 明确处理空白失败；trim 后保存意味着规范化且不保留周边空白，若产品需保留原文则应调整契约。私有字段使调用方必须经过验证入口。
+
+## 5. 文本解析与 blanket 实现边界
+
+预测已有 `From<u32>` 的类型再实现同方向 TryFrom 的诊断；解释 Infallible 的含义。为 ServicePort 实现 FromStr，区分数字解析失败和领域值超界；测试 "443"、"65535"、"0"、"65536"、"bad"、" 443"。另实现 `TryFrom<&'a str> for NonEmptyView<'a>`，保留输入借用，拒绝空白输入。解释为何 FromStr 无法表达同一输入借用关系。
+
+**参考与验收：** 使用原有 m07_conversion 测试命令及 `node scripts/verify-lesson-drills.mjs`。From 自动提供 Into，Into 提供 Infallible TryFrom；重复实现预期 E0119。解析应先检查数字语法，再检查端口范围；视图输出生命周期来自输入。

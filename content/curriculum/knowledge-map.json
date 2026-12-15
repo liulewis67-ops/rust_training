@@ -476,6 +476,19 @@
       "status": "knowledge-first"
     },
     {
+      "id": "default-formatting-traits",
+      "lessonId": "M07-L17",
+      "prerequisites": [
+        "trait-coherence",
+        "traits-associated-types",
+        "conversion-invariants",
+        "comparison-hash-laws",
+        "owned-conversion-cow",
+        "disjoint-borrowing"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "collections",
       "lessonId": "M08-L01",
       "prerequisites": [
@@ -723,7 +736,8 @@
         "borrowed-conversion-contracts",
         "deref-coercion",
         "comparison-hash-laws",
-        "owned-conversion-cow"
+        "owned-conversion-cow",
+        "default-formatting-traits"
       ]
     },
     {
@@ -743,7 +757,8 @@
         "borrowed-conversion-contracts",
         "deref-coercion",
         "comparison-hash-laws",
-        "owned-conversion-cow"
+        "owned-conversion-cow",
+        "default-formatting-traits"
       ]
     },
     {
@@ -836,6 +851,7 @@
     "deref-coercion",
     "comparison-hash-laws",
     "owned-conversion-cow",
+    "default-formatting-traits",
     "collections",
     "closures",
     "iterator-ownership",
@@ -1111,11 +1127,12 @@
         "Default",
         "safe abstraction over unsafe"
       ],
-      "action": "Preview slice types and Default in replacement APIs; revisit slice and trait contracts.",
+      "action": "Preview slice types and Default in replacement APIs; M07-L17 explains defaults and derive bounds.",
       "kind": "bounded-preview",
       "reviewAfter": [
         "strings-slices",
-        "traits-associated-types"
+        "traits-associated-types",
+        "default-formatting-traits"
       ],
       "plannedTopics": [
         "Unsafe implementation of safe splitting abstractions"
@@ -1381,12 +1398,28 @@
         "Display and ToString",
         "smart pointer resource model"
       ],
-      "action": "Explain Cow and owning conversion at the interface level; defer formatting and smart pointer internals.",
+      "action": "Owning conversion at the interface level; M07-L17 develops formatting and ToString contracts; defer smart pointer internals.",
       "kind": "bounded-preview",
-      "reviewAfter": [],
+      "reviewAfter": [
+        "default-formatting-traits"
+      ],
       "plannedTopics": [
-        "Display and ToString contracts",
         "Smart pointer resource management"
+      ]
+    },
+    {
+      "lessonId": "M07-L17",
+      "topics": [
+        "fmt::Error propagation",
+        "serialization formats"
+      ],
+      "action": "Explain formatting contracts and minimal Result propagation; M09 develops error propagation. Serialization is distinct from formatting.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "result-propagation"
+      ],
+      "plannedTopics": [
+        "Serialization contracts"
       ]
     }
   ]

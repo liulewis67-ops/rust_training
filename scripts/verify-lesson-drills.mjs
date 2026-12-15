@@ -62,6 +62,7 @@ const cases = [
   ['m04_partial_move.rs', 'E0382'],
   ['m06_nonstatic_borrow.rs', 'E0597'],
   ['m07_mixed_newtypes.rs', 'E0308'],
+  ['m07_conflicting_conversion.rs', 'E0119'],
   ['m08_after_into_iter.rs', 'E0382'],
   ['m09_incompatible_question.rs', 'E0277'],
   ['m02_if_branch_type.rs', 'E0308'],

@@ -59,3 +59,6 @@ pub mod m07_borrow_traits;
 
 // Comparison, hashing and owning conversion contracts.
 pub mod m07_value_traits;
+
+// Default construction and formatting contracts.
+pub mod m07_formatting;

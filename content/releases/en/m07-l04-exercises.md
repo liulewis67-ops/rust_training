@@ -43,3 +43,10 @@ Check the explanations against actual compiler output and behavior assertions.
 ## Sources
 
 - [The Rust Book: Traits](https://doc.rust-lang.org/book/ch10-02-traits.html)
+
+
+## Exercise 5: Parsing and blanket-implementation boundaries
+
+Predict the diagnostic when a type with `From<u32>` also implements TryFrom in the same direction; explain Infallible. Implement FromStr for ServicePort, separating numeric parse errors from domain range errors; test "443", "65535", "0", "65536", "bad" and " 443". Implement `TryFrom<&'a str> for NonEmptyView<'a>` retaining the input borrow and rejecting blank input. Explain why FromStr cannot express that same input-borrow relationship.
+
+**Reference and acceptance:** Use the existing m07_conversion test command and `node scripts/verify-lesson-drills.mjs`. From supplies Into; Into supplies an Infallible TryFrom; overlapping implementations expect E0119. Parse numeric syntax before checking the port range; the view's output lifetime comes from the input.
