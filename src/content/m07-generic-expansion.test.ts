@@ -19,6 +19,7 @@ it('orders generic parameters and associated items before dispatch', () => {
     'L14',
     'L15',
     'L16',
+    'L17',
     'L05',
     'L06',
   ])
@@ -38,6 +39,7 @@ it('orders generic parameters and associated items before dispatch', () => {
     'L14',
     'L15',
     'L16',
+    'L17',
   ])
 })
 
@@ -109,5 +111,18 @@ it('publishes comparison laws and owned conversions in both languages', async ()
       expect(lesson?.exercises).toHaveLength(1)
       if (language === 'en') expect(lesson?.translationComplete).toBe(true)
     }
+  }
+})
+
+it('publishes the common formatting and default contracts', async () => {
+  for (const language of ['zh', 'en'] as const) {
+    const conversion = await loadCourseLesson('M07', 'L04', language)
+    expect(conversion?.content).toContain('./m07-l17.md')
+    expect(conversion?.content).toContain('Infallible')
+    expect(conversion?.content).toContain('m07_conflicting_conversion.rs')
+    const lesson = await loadCourseLesson('M07', 'L17', language)
+    expect(lesson?.published).toBe(true)
+    expect(lesson?.exercises).toHaveLength(1)
+    if (language === 'en') expect(lesson?.translationComplete).toBe(true)
   }
 })

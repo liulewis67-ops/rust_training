@@ -50,6 +50,7 @@ const splitSources: Record<string, string> = {
   'm07-l14': 'm07_borrow_traits',
   'm07-l15': 'm07_value_traits',
   'm07-l16': 'm07_value_traits',
+  'm07-l17': 'm07_formatting',
 }
 
 describe('all published Rust lessons have bilingual executable evidence', () => {
