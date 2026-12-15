@@ -53,3 +53,6 @@ pub mod m06_validity;
 pub mod m07_generics;
 pub mod m08_collections;
 pub mod m09_recovery;
+
+// Standard-library borrowed conversion and dereference contracts.
+pub mod m07_borrow_traits;

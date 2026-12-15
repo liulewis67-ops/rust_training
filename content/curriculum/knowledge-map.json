@@ -429,6 +429,30 @@
       "status": "knowledge-first"
     },
     {
+      "id": "borrowed-conversion-contracts",
+      "lessonId": "M07-L13",
+      "prerequisites": [
+        "conversion-invariants",
+        "borrow-api",
+        "text-apis",
+        "borrowed-structs",
+        "generic-parameters",
+        "trait-coherence"
+      ],
+      "status": "knowledge-first"
+    },
+    {
+      "id": "deref-coercion",
+      "lessonId": "M07-L14",
+      "prerequisites": [
+        "borrowed-conversion-contracts",
+        "associated-items-gat",
+        "reborrowing",
+        "structs-methods"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "collections",
       "lessonId": "M08-L01",
       "prerequisites": [
@@ -437,7 +461,9 @@
         "move",
         "strings-slices",
         "lifetime-elision",
-        "traits-associated-types"
+        "traits-associated-types",
+        "borrowed-conversion-contracts",
+        "deref-coercion"
       ],
       "status": "knowledge-first"
     },
@@ -669,7 +695,9 @@
         "dispatch",
         "dyn-object-rules",
         "object-lifetimes-hrtb",
-        "conversion-invariants"
+        "conversion-invariants",
+        "borrowed-conversion-contracts",
+        "deref-coercion"
       ]
     },
     {
@@ -685,7 +713,9 @@
         "dispatch",
         "dyn-object-rules",
         "object-lifetimes-hrtb",
-        "conversion-invariants"
+        "conversion-invariants",
+        "borrowed-conversion-contracts",
+        "deref-coercion"
       ]
     },
     {
@@ -774,6 +804,8 @@
     "dyn-object-rules",
     "object-lifetimes-hrtb",
     "conversion-invariants",
+    "borrowed-conversion-contracts",
+    "deref-coercion",
     "collections",
     "closures",
     "iterator-ownership",
@@ -1068,16 +1100,17 @@
         "ToOwned",
         "Cow"
       ],
-      "action": "Preview text operations and borrowed/owned conversion effects; revisit trait contracts after M07 and iterator semantics in M08.",
+      "action": "Preview text operations; M07-L13/L14 develop borrowed conversions and dereference rules, M08 covers iteration; owning conversions remain planned.",
       "kind": "bounded-preview",
       "reviewAfter": [
         "traits-associated-types",
         "conversion-invariants",
-        "iterator-ownership"
+        "iterator-ownership",
+        "borrowed-conversion-contracts",
+        "deref-coercion"
       ],
       "plannedTopics": [
-        "Deref and DerefMut",
-        "AsRef / Borrow / ToOwned contracts",
+        "ToOwned contract",
         "Cow and smart pointers"
       ]
     },
@@ -1091,10 +1124,11 @@
       "kind": "bounded-preview",
       "reviewAfter": [
         "result-propagation",
-        "conversion-invariants"
+        "conversion-invariants",
+        "borrowed-conversion-contracts"
       ],
       "plannedTopics": [
-        "ToOwned / Borrow / AsRef contracts"
+        "ToOwned contract"
       ]
     },
     {
@@ -1270,6 +1304,35 @@
         "iterator-adapters"
       ],
       "plannedTopics": []
+    },
+    {
+      "lessonId": "M07-L13",
+      "topics": [
+        "Eq/Ord/Hash laws",
+        "ToOwned",
+        "borrowed collection lookup"
+      ],
+      "action": "Establish equivalent borrowed representations; preview lookup and defer systematic comparison and owning conversion laws.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "collections"
+      ],
+      "plannedTopics": [
+        "Eq/Ord/Hash laws",
+        "ToOwned and Cow"
+      ]
+    },
+    {
+      "lessonId": "M07-L14",
+      "topics": [
+        "smart pointer resource management"
+      ],
+      "action": "Teach dereference and method adjustment without assuming smart pointer internals.",
+      "kind": "bounded-preview",
+      "reviewAfter": [],
+      "plannedTopics": [
+        "Box, Rc, Arc and smart pointer resource management"
+      ]
     }
   ]
 }
