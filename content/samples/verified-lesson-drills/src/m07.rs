@@ -40,6 +40,37 @@ mod tests {
     use super::*;
 
     #[test]
+    fn coherence_supertrait_defaults_and_local_wrapper() {
+        struct Count(u32);
+        impl std::fmt::Display for Count {
+            fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                write!(f, "{}", self.0)
+            }
+        }
+        trait Label: std::fmt::Display {
+            fn label(&self) -> String {
+                self.to_string()
+            }
+        }
+        impl Label for Count {}
+        assert_eq!(Count(7).label(), "7");
+    }
+
+    #[test]
+    fn coherence_blanket_implementation_covers_distinct_types() {
+        trait Label {
+            fn label(&self) -> String;
+        }
+        impl<T: std::fmt::Display> Label for T {
+            fn label(&self) -> String {
+                self.to_string()
+            }
+        }
+        assert_eq!(7_u32.label(), "7");
+        assert_eq!("ready".label(), "ready");
+    }
+
+    #[test]
     fn associated_constant_and_output_equality() {
         trait Measure {
             type Output;

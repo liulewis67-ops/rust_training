@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import publicManifest from '../../content/public-course-manifest.json'
 
-const chinese = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
+const chinese = import.meta.glob<string>('../../content/releases/m0?-l??.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 })
 const english = import.meta.glob<string>(
-  '../../content/releases/en/m0?-l0?.md',
+  '../../content/releases/en/m0?-l??.md',
   { query: '?raw', import: 'default', eager: true },
 )
 const rust = import.meta.glob<string>(
@@ -42,6 +42,8 @@ const splitSources: Record<string, string> = {
   'm06-l08': 'm06',
   'm07-l07': 'm07_generics',
   'm07-l08': 'm07',
+  'm07-l09': 'm07',
+  'm07-l10': 'm07_dispatch',
 }
 
 describe('all published Rust lessons have bilingual executable evidence', () => {

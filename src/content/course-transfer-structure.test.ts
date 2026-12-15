@@ -3,7 +3,7 @@ import publicManifest from '../../content/public-course-manifest.json'
 import { organizeLessonMarkdown } from '../features/reading/lessonStructure'
 
 const published = import.meta.glob<string>(
-  '../../content/releases/m0?-l0?.md',
+  '../../content/releases/m0?-l??.md',
   { query: '?raw', import: 'default', eager: true },
 )
 const checkedLessons = Object.entries(published).filter(([path]) =>

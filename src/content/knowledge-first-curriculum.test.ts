@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest'
 import knowledgeMap from '../../content/curriculum/knowledge-map.json'
 import publicManifest from '../../content/public-course-manifest.json'
 
-const chinese = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
+const chinese = import.meta.glob<string>('../../content/releases/m0?-l??.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 })
 const english = import.meta.glob<string>(
-  '../../content/releases/en/m0?-l0?.md',
+  '../../content/releases/en/m0?-l??.md',
   { query: '?raw', import: 'default', eager: true },
 )
 const nodes = knowledgeMap.nodes

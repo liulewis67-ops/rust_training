@@ -10,13 +10,13 @@ const migratedIds = new Set(
     .map((node) => node.lessonId.toLowerCase()),
 )
 
-const zhPages = import.meta.glob<string>('../../content/releases/m0?-l0?.md', {
+const zhPages = import.meta.glob<string>('../../content/releases/m0?-l??.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 })
 const enPages = import.meta.glob<string>(
-  '../../content/releases/en/m0?-l0?.md',
+  '../../content/releases/en/m0?-l??.md',
   { query: '?raw', import: 'default', eager: true },
 )
 const steps = curriculum.modules.flatMap((module) => module.steps)

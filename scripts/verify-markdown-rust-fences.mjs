@@ -53,6 +53,8 @@ const audited = {
     'ok',
   ],
   'm07-l08': ['ok', 'ok', 'E0053', 'ok', 'reject:missing required bound'],
+  'm07-l09': ['ok', 'E0277', 'ok', 'E0119', 'E0117', 'E0210', 'ok'],
+  'm07-l10': ['ok', 'ok', 'E0308', 'E0597', 'ok', 'ok'],
 }
 const stdoutContracts = {
   'm01-l01:1': 'INFO: started\n',
