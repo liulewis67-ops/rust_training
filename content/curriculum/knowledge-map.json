@@ -588,6 +588,17 @@
       "status": "knowledge-first"
     },
     {
+      "id": "iterator-fallible-composition",
+      "lessonId": "M08-L11",
+      "prerequisites": [
+        "iterator-adapters",
+        "iterator-state-contracts",
+        "option",
+        "conversion-invariants"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "result-propagation",
       "lessonId": "M09-L01",
       "prerequisites": [
@@ -822,7 +833,8 @@
         "closure-capture-representations",
         "iterator-ownership",
         "iterator-state-contracts",
-        "iterator-adapters"
+        "iterator-adapters",
+        "iterator-fallible-composition"
       ]
     },
     {
@@ -836,7 +848,8 @@
         "closure-capture-representations",
         "iterator-ownership",
         "iterator-state-contracts",
-        "iterator-adapters"
+        "iterator-adapters",
+        "iterator-fallible-composition"
       ]
     },
     {
@@ -918,6 +931,7 @@
     "iterator-ownership",
     "iterator-state-contracts",
     "iterator-adapters",
+    "iterator-fallible-composition",
     "result-propagation",
     "error-types",
     "error-boundaries",
@@ -1420,7 +1434,8 @@
         "iterator-adapters",
         "sequence-collection-contracts",
         "map-set-contracts",
-        "iterator-state-contracts"
+        "iterator-state-contracts",
+        "iterator-fallible-composition"
       ],
       "plannedTopics": []
     },
@@ -1549,6 +1564,21 @@
       "reviewAfter": [],
       "plannedTopics": [
         "Unsafe iterator specialization and TrustedLen"
+      ]
+    },
+    {
+      "lessonId": "M08-L11",
+      "topics": [
+        "Result propagation",
+        "Try trait"
+      ],
+      "action": "Use stable Result/Option fallible iteration; defer systematic error context and unstable Try implementation.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "result-propagation"
+      ],
+      "plannedTopics": [
+        "Custom Try trait only when stable"
       ]
     }
   ]

@@ -21,6 +21,7 @@ describe('M08 collection knowledge expansion', () => {
       'M08-L03',
       'M08-L10',
       'M08-L04',
+      'M08-L11',
       'M08-L05',
       'M08-L06',
     ])
@@ -36,6 +37,7 @@ describe('M08 collection knowledge expansion', () => {
         'iterator-ownership',
         'iterator-state-contracts',
         'iterator-adapters',
+        'iterator-fallible-composition',
       ])
     }
   })

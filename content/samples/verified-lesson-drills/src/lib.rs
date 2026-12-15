@@ -68,3 +68,6 @@ pub mod m08_collection_contracts;
 
 // Closure representation and iterator state contracts.
 pub mod m08_protocols;
+
+// Adapter output and fallible iteration contracts.
+pub mod m08_adapters;
