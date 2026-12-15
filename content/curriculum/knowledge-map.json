@@ -327,10 +327,32 @@
       "status": "knowledge-first"
     },
     {
+      "id": "generic-parameters",
+      "lessonId": "M07-L07",
+      "prerequisites": [
+        "generics-bounds",
+        "outlives-bounds",
+        "compound-values"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "traits-associated-types",
       "lessonId": "M07-L02",
       "prerequisites": [
-        "generics-bounds"
+        "generics-bounds",
+        "generic-parameters"
+      ],
+      "status": "knowledge-first"
+    },
+    {
+      "id": "associated-items-gat",
+      "lessonId": "M07-L08",
+      "prerequisites": [
+        "traits-associated-types",
+        "generic-parameters",
+        "outlives-bounds",
+        "reborrowing"
       ],
       "status": "knowledge-first"
     },
@@ -341,7 +363,8 @@
         "traits-associated-types",
         "shared-exclusive-borrow",
         "static",
-        "lifetime-variance"
+        "lifetime-variance",
+        "associated-items-gat"
       ],
       "status": "knowledge-first"
     },
@@ -354,7 +377,8 @@
         "modules-visibility",
         "strings-slices",
         "partial-move",
-        "numeric-conversions"
+        "numeric-conversions",
+        "associated-items-gat"
       ],
       "status": "knowledge-first"
     },
@@ -389,7 +413,8 @@
       "prerequisites": [
         "collections",
         "traits-associated-types",
-        "shared-exclusive-borrow"
+        "shared-exclusive-borrow",
+        "associated-items-gat"
       ],
       "status": "knowledge-first"
     },
@@ -588,7 +613,9 @@
       "kind": "lab",
       "prerequisites": [
         "generics-bounds",
+        "generic-parameters",
         "traits-associated-types",
+        "associated-items-gat",
         "dispatch",
         "conversion-invariants"
       ]
@@ -598,7 +625,9 @@
       "kind": "independent-check",
       "prerequisites": [
         "generics-bounds",
+        "generic-parameters",
         "traits-associated-types",
+        "associated-items-gat",
         "dispatch",
         "conversion-invariants"
       ]
@@ -680,7 +709,9 @@
     "borrowed-structs",
     "static",
     "generics-bounds",
+    "generic-parameters",
     "traits-associated-types",
+    "associated-items-gat",
     "dispatch",
     "conversion-invariants",
     "collections",
@@ -1071,6 +1102,38 @@
       "plannedTopics": [
         "Box and owning trait objects",
         "native async trait methods and Future"
+      ]
+    },
+    {
+      "lessonId": "M07-L07",
+      "topics": [
+        "Vec for runtime length"
+      ],
+      "action": "Preview dynamic collections without assuming their allocation internals.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "collections"
+      ],
+      "plannedTopics": [
+        "Generic const expressions beyond stable subset"
+      ]
+    },
+    {
+      "lessonId": "M07-L08",
+      "topics": [
+        "GAT and higher-ranked bounds",
+        "dyn compatibility",
+        "lending iteration"
+      ],
+      "action": "Establish type families and borrowing first; revisit dispatch and iterator contracts.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "dispatch",
+        "iterator-ownership"
+      ],
+      "plannedTopics": [
+        "Higher-ranked trait bounds",
+        "Lending iterator patterns"
       ]
     },
     {

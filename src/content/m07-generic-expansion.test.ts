@@ -1,0 +1,42 @@
+import { expect, it } from 'vitest'
+import { courseModules, loadCourseLesson } from '../data/courseCatalog'
+import { knowledgeRelations } from '../data/knowledgeRelations'
+
+it('orders generic parameters and associated items before dispatch', () => {
+  const module = courseModules.find((entry) => entry.id === 'M07')!
+  expect(module.lessons.map((lesson) => lesson.id)).toEqual([
+    'L01',
+    'L07',
+    'L02',
+    'L08',
+    'L03',
+    'L04',
+    'L05',
+    'L06',
+  ])
+  const lab = knowledgeRelations('M07', 'L05')
+  expect(lab.prerequisites.map((lesson) => lesson.id)).toEqual([
+    'L01',
+    'L07',
+    'L02',
+    'L08',
+    'L03',
+    'L04',
+  ])
+})
+
+it('publishes the generic and associated-item lessons in both languages', async () => {
+  for (const language of ['zh', 'en'] as const) {
+    for (const [from, to] of [
+      ['01', '07'],
+      ['02', '08'],
+    ]) {
+      const original = await loadCourseLesson('M07', `L${from}`, language)
+      expect(original?.content).toContain(`./m07-l${to}.md`)
+      const lesson = await loadCourseLesson('M07', `L${to}`, language)
+      expect(lesson?.published).toBe(true)
+      expect(lesson?.exercises).toHaveLength(1)
+      if (language === 'en') expect(lesson?.translationComplete).toBe(true)
+    }
+  }
+})

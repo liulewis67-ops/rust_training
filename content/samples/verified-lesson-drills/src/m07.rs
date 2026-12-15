@@ -40,6 +40,48 @@ mod tests {
     use super::*;
 
     #[test]
+    fn associated_constant_and_output_equality() {
+        trait Measure {
+            type Output;
+            const UNIT: &'static str;
+            fn measure(&self) -> Self::Output;
+        }
+        struct Bytes(u64);
+        impl Measure for Bytes {
+            type Output = u64;
+            const UNIT: &'static str = "B";
+            fn measure(&self) -> u64 {
+                self.0
+            }
+        }
+        fn bytes_only<T: Measure<Output = u64>>(value: &T) -> (u64, &'static str) {
+            (value.measure(), T::UNIT)
+        }
+        assert_eq!(bytes_only(&Bytes(12)), (12, "B"));
+    }
+
+    #[test]
+    fn gat_lending_respects_reborrow_boundaries() {
+        trait Lend {
+            type View<'a> where Self: 'a;
+            fn lend(&mut self) -> Self::View<'_>;
+        }
+        struct Store([i32; 2]);
+        impl Lend for Store {
+            type View<'a> = &'a mut [i32] where Self: 'a;
+            fn lend(&mut self) -> Self::View<'_> {
+                &mut self.0
+            }
+        }
+        let mut store = Store([1, 2]);
+        let first = store.lend();
+        first[0] += 10;
+        let second = store.lend();
+        second[1] += 20;
+        assert_eq!(store.0, [11, 22]);
+    }
+
+    #[test]
     fn one_generic_function_supports_distinct_output_types() {
         assert_eq!(render_summary(&QueueItem { id: 17 }), "Q17");
         assert_eq!(render_summary(&ImportBatch { accepted: 8 }), "8");
