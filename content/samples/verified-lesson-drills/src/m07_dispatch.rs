@@ -12,6 +12,29 @@ pub fn render_all(items: &[Box<dyn Label>]) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn static_dispatch_precise_capture_releases_input() {
+        fn length(text: &str) -> impl std::fmt::Display + use<> {
+            text.len()
+        }
+        let result = {
+            let local = String::from("rust");
+            length(&local)
+        };
+        assert_eq!(result.to_string(), "4");
+    }
+
+    #[test]
+    fn static_dispatch_generic_can_admit_trait_objects() {
+        fn render<T: Label + ?Sized>(value: &T) -> String {
+            value.label()
+        }
+        let task = QueueItem(7);
+        let erased: &dyn Label = &task;
+        assert_eq!(render(&task), "Q7");
+        assert_eq!(render(erased), "Q7");
+    }
     #[test]
     fn static_and_dynamic_dispatch_preserve_the_same_behavior() {
         let task = QueueItem(7);

@@ -357,6 +357,27 @@
       "status": "knowledge-first"
     },
     {
+      "id": "trait-coherence",
+      "lessonId": "M07-L09",
+      "prerequisites": [
+        "associated-items-gat",
+        "modules-visibility",
+        "generic-parameters"
+      ],
+      "status": "knowledge-first"
+    },
+    {
+      "id": "static-dispatch",
+      "lessonId": "M07-L10",
+      "prerequisites": [
+        "trait-coherence",
+        "lifetime-variance",
+        "outlives-bounds",
+        "generic-parameters"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "dispatch",
       "lessonId": "M07-L03",
       "prerequisites": [
@@ -364,7 +385,8 @@
         "shared-exclusive-borrow",
         "static",
         "lifetime-variance",
-        "associated-items-gat"
+        "associated-items-gat",
+        "static-dispatch"
       ],
       "status": "knowledge-first"
     },
@@ -378,7 +400,8 @@
         "strings-slices",
         "partial-move",
         "numeric-conversions",
-        "associated-items-gat"
+        "associated-items-gat",
+        "trait-coherence"
       ],
       "status": "knowledge-first"
     },
@@ -616,6 +639,8 @@
         "generic-parameters",
         "traits-associated-types",
         "associated-items-gat",
+        "trait-coherence",
+        "static-dispatch",
         "dispatch",
         "conversion-invariants"
       ]
@@ -628,6 +653,8 @@
         "generic-parameters",
         "traits-associated-types",
         "associated-items-gat",
+        "trait-coherence",
+        "static-dispatch",
         "dispatch",
         "conversion-invariants"
       ]
@@ -712,6 +739,8 @@
     "generic-parameters",
     "traits-associated-types",
     "associated-items-gat",
+    "trait-coherence",
+    "static-dispatch",
     "dispatch",
     "conversion-invariants",
     "collections",
@@ -1134,6 +1163,35 @@
       "plannedTopics": [
         "Higher-ranked trait bounds",
         "Lending iterator patterns"
+      ]
+    },
+    {
+      "lessonId": "M07-L09",
+      "topics": [
+        "newtype conversion contracts"
+      ],
+      "action": "Use a minimal local wrapper now and revisit validated conversions.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "conversion-invariants"
+      ],
+      "plannedTopics": [
+        "Sealed traits and public API evolution"
+      ]
+    },
+    {
+      "lessonId": "M07-L10",
+      "topics": [
+        "dyn trait as a generic argument"
+      ],
+      "action": "Distinguish instantiation from object-method dispatch; study full trait objects in the next lesson.",
+      "kind": "bounded-preview",
+      "reviewAfter": [
+        "dispatch"
+      ],
+      "plannedTopics": [
+        "Object lifetime defaults",
+        "Higher-ranked trait bounds"
       ]
     },
     {
