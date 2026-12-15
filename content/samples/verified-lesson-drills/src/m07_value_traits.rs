@@ -144,7 +144,9 @@ mod tests {
         let moved = String::from("owned");
         let ptr = moved.as_ptr();
         let cow: Cow<'_, str> = Cow::Owned(moved);
-        assert_eq!(cow.into_owned().as_ptr(), ptr);
+        let extracted = cow.into_owned();
+        assert_eq!(extracted.as_ptr(), ptr);
+        assert_eq!(extracted, "owned");
         let copied = Cow::Borrowed(source.as_str()).into_owned();
         drop(source);
         assert_eq!(copied, "rust");
