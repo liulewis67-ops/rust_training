@@ -14,6 +14,63 @@ mod tests {
     use super::*;
 
     #[test]
+    fn trait_upcasting_preserves_borrowed_and_owned_behavior() {
+        trait Task: Label {
+            fn done(&self) -> bool;
+        }
+        impl Task for QueueItem {
+            fn done(&self) -> bool {
+                true
+            }
+        }
+        let job = QueueItem(7);
+        let task: &dyn Task = &job;
+        assert!(task.done());
+        let base: &dyn Label = task;
+        assert_eq!(base.label(), "Q7");
+        let owned: Box<dyn Task> = Box::new(QueueItem(8));
+        let base: Box<dyn Label> = owned;
+        assert_eq!(base.label(), "Q8");
+    }
+
+    #[test]
+    fn object_lifetime_preserves_borrowed_source() {
+        trait Text {
+            fn text(&self) -> &str;
+        }
+        struct View<'a>(&'a str);
+        impl Text for View<'_> {
+            fn text(&self) -> &str {
+                self.0
+            }
+        }
+        fn boxed(input: &str) -> Box<dyn Text + '_> {
+            Box::new(View(input))
+        }
+        let input = String::from("rust");
+        let object = boxed(&input);
+        assert_eq!(object.text(), "rust");
+    }
+
+    #[test]
+    fn higher_ranked_bound_accepts_local_borrows() {
+        trait Inspect<'a> {
+            fn inspect(&self, value: &'a str) -> usize;
+        }
+        struct Length;
+        impl<'a> Inspect<'a> for Length {
+            fn inspect(&self, value: &'a str) -> usize {
+                value.len()
+            }
+        }
+        fn run<T: for<'a> Inspect<'a>>(inspector: &T) -> usize {
+            let local = String::from("rust");
+            inspector.inspect(&local)
+        }
+        assert_eq!(run(&Length), 4);
+    }
+
+    #[test]
     fn static_dispatch_precise_capture_releases_input() {
         fn length(text: &str) -> impl std::fmt::Display + use<> {
             text.len()
