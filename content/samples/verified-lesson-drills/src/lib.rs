@@ -65,3 +65,6 @@ pub mod m07_formatting;
 
 // Sequence, map and set collection contracts.
 pub mod m08_collection_contracts;
+
+// Closure representation and iterator state contracts.
+pub mod m08_protocols;

@@ -542,6 +542,18 @@
       "status": "knowledge-first"
     },
     {
+      "id": "closure-capture-representations",
+      "lessonId": "M08-L09",
+      "prerequisites": [
+        "closures",
+        "disjoint-borrowing",
+        "object-lifetimes-hrtb",
+        "static-dispatch",
+        "dyn-object-rules"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "iterator-ownership",
       "lessonId": "M08-L03",
       "prerequisites": [
@@ -555,11 +567,23 @@
       "status": "knowledge-first"
     },
     {
+      "id": "iterator-state-contracts",
+      "lessonId": "M08-L10",
+      "prerequisites": [
+        "iterator-ownership",
+        "closure-capture-representations",
+        "associated-items-gat"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "iterator-adapters",
       "lessonId": "M08-L04",
       "prerequisites": [
         "iterator-ownership",
-        "closures"
+        "closures",
+        "closure-capture-representations",
+        "iterator-state-contracts"
       ],
       "status": "knowledge-first"
     },
@@ -795,7 +819,9 @@
         "sequence-collection-contracts",
         "map-set-contracts",
         "closures",
+        "closure-capture-representations",
         "iterator-ownership",
+        "iterator-state-contracts",
         "iterator-adapters"
       ]
     },
@@ -807,7 +833,9 @@
         "sequence-collection-contracts",
         "map-set-contracts",
         "closures",
+        "closure-capture-representations",
         "iterator-ownership",
+        "iterator-state-contracts",
         "iterator-adapters"
       ]
     },
@@ -886,7 +914,9 @@
     "sequence-collection-contracts",
     "map-set-contracts",
     "closures",
+    "closure-capture-representations",
     "iterator-ownership",
+    "iterator-state-contracts",
     "iterator-adapters",
     "result-propagation",
     "error-types",
@@ -964,7 +994,8 @@
       "kind": "bounded-preview",
       "reviewAfter": [
         "static",
-        "iterator-ownership"
+        "iterator-ownership",
+        "iterator-state-contracts"
       ],
       "plannedTopics": []
     },
@@ -1031,7 +1062,8 @@
         "option",
         "move",
         "shared-exclusive-borrow",
-        "closures"
+        "closures",
+        "closure-capture-representations"
       ],
       "plannedTopics": []
     },
@@ -1135,7 +1167,8 @@
       "kind": "bounded-preview",
       "reviewAfter": [
         "lifetime-elision",
-        "iterator-ownership"
+        "iterator-ownership",
+        "iterator-state-contracts"
       ],
       "plannedTopics": []
     },
@@ -1273,7 +1306,8 @@
         "object-lifetimes-hrtb",
         "collections",
         "closures",
-        "iterator-adapters"
+        "iterator-adapters",
+        "closure-capture-representations"
       ],
       "plannedTopics": [
         "Box and owning trait objects",
@@ -1385,7 +1419,8 @@
         "iterator-ownership",
         "iterator-adapters",
         "sequence-collection-contracts",
-        "map-set-contracts"
+        "map-set-contracts",
+        "iterator-state-contracts"
       ],
       "plannedTopics": []
     },
@@ -1486,9 +1521,35 @@
       "kind": "bounded-preview",
       "reviewAfter": [
         "closures",
-        "iterator-ownership"
+        "iterator-ownership",
+        "closure-capture-representations",
+        "iterator-state-contracts"
       ],
       "plannedTopics": []
+    },
+    {
+      "lessonId": "M08-L09",
+      "topics": [
+        "owning callable trait objects"
+      ],
+      "action": "Use borrowed dyn Fn for heterogeneous callbacks; defer owning Box and allocation strategy.",
+      "kind": "bounded-preview",
+      "reviewAfter": [],
+      "plannedTopics": [
+        "Box and owning callback objects"
+      ]
+    },
+    {
+      "lessonId": "M08-L10",
+      "topics": [
+        "unsafe iterator specialization"
+      ],
+      "action": "Explain safe size_hint and marker trait contracts; do not use hints as unsafe proofs.",
+      "kind": "bounded-preview",
+      "reviewAfter": [],
+      "plannedTopics": [
+        "Unsafe iterator specialization and TrustedLen"
+      ]
     }
   ]
 }

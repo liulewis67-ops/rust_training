@@ -17,7 +17,9 @@ describe('M08 collection knowledge expansion', () => {
       'M08-L07',
       'M08-L08',
       'M08-L02',
+      'M08-L09',
       'M08-L03',
+      'M08-L10',
       'M08-L04',
       'M08-L05',
       'M08-L06',
@@ -30,7 +32,9 @@ describe('M08 collection knowledge expansion', () => {
         'sequence-collection-contracts',
         'map-set-contracts',
         'closures',
+        'closure-capture-representations',
         'iterator-ownership',
+        'iterator-state-contracts',
         'iterator-adapters',
       ])
     }
