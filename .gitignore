@@ -19,3 +19,6 @@ Thumbs.db
 .vscode/
 .pnpm-store/
 .verification/
+
+artifacts/curriculum-report/
+__pycache__/

@@ -1,5 +1,7 @@
 # 已发布课程的知识覆盖与依赖审计（第一批）
 
+> Historical snapshot: counts and scope below describe earlier audit batches, not current totals. See [curriculum governance](./curriculum-governance.md) and the Quality curriculum-coverage-evidence artifact for current results.
+
 范围：第一批审计时 M01–M09 的 36 节理论课与 18 节实践课；现已新增 26 节理论课。基于当前正文重构后的主题、知识图和已发布清单；不是对全部 Rust Reference 条目的穷尽审计，也不表示每项知识已具有独立可执行示例。
 
 ## 审计结论
