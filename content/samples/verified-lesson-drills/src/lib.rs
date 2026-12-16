@@ -71,3 +71,6 @@ pub mod m08_protocols;
 
 // Adapter output and fallible iteration contracts.
 pub mod m08_adapters;
+
+// Option and Result composition contracts.
+pub mod m09_composition;
