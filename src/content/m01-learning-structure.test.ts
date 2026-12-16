@@ -16,15 +16,19 @@ describe('M01 guided lessons', () => {
       expect(lesson).toMatch(new RegExp(`^# ${id}：`))
       expect(lesson).toMatch(/^## 学习目标(?:与先修)?$/m)
       expect(lesson).toMatch(/^## 来源$/m)
-      expect(lesson).toMatch(/验收|自查|检验理解/)
+      if (index > 0) expect(lesson).toMatch(/验收|自查|检验理解/)
     })
   })
 
   it('teaches language and toolchain foundations before independent practice', () => {
-    lessons.slice(0, 4).forEach((lesson) => {
+    lessons.slice(0, 4).forEach((lesson, index) => {
       expect(lesson).not.toMatch(/^## (工程推进|场景)：/m)
       expect(lesson).toMatch(/^## 本节小结$/m)
-      expect(lesson).toMatch(/^## (?:检验理解|本地练习)/m)
+      if (index === 0) {
+        expect(lesson).not.toMatch(/^## (?:检验理解|本地练习|实践迁移|练习)/m)
+      } else {
+        expect(lesson).toMatch(/^## (?:检验理解|本地练习)/m)
+      }
       expect(lesson).toMatch(/Java\s*\/\s*Go|Java[^\n]*Go/)
       expect(lesson).toContain('--- |')
     })

@@ -41,7 +41,7 @@ it('keeps planned modules visible without publishing unreviewed lessons', async 
 it('keeps lesson bodies and separate public exercises independently accessible', async () => {
   const concept = await loadCourseLesson('M01', 'L01')
   expect(concept?.content).toMatch(/^# M01-L01：/)
-  expect(concept?.exercises[0]).toContain('参考答案')
+  expect(concept?.exercises).toEqual([])
   expect(concept?.content).not.toContain('# M01-L01 练习：')
 
   const lab = await loadCourseLesson('M01', 'L05')

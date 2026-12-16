@@ -6,13 +6,14 @@ import {
   resolveCourseAsset,
 } from './courseCatalog'
 
-it('loads genuine English content and exercises for the translated M01 module', async () => {
+it('loads genuine English content without exercises for M01-L01', async () => {
   const chinese = await loadCourseLesson('M01', 'L01', 'zh')
   const english = await loadCourseLesson('M01', 'L01', 'en')
   expect(chinese?.content).toMatch(/^# M01-L01：/)
   expect(english?.content).toMatch(/^# M01-L01: Why Rust/)
   expect(english?.translationComplete).toBe(true)
-  expect(english?.exercises[0]).toContain('## Reference answers')
+  expect(english?.exercises).toEqual([])
+  expect(chinese?.exercises).toEqual([])
   expect(english?.content).not.toBe(chinese?.content)
 })
 

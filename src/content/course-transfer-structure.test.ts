@@ -28,6 +28,13 @@ describe('M01–M08 published curriculum transfer contract', () => {
       expect(markdown).toMatch(new RegExp(`^# ${id}(?:：|\\s)`))
       expect(markdown).toMatch(/^## 来源$/m)
 
+      if (id === 'M01-L01') {
+        expect(markdown).not.toMatch(/^## 实践迁移：/m)
+        expect(markdown).toContain('verified-lesson-drills/src/m01_decision.rs')
+        expect((markdown.match(/^(?:```+|~~~+)/gm) ?? []).length % 2).toBe(0)
+        return
+      }
+
       const headings = markdown.match(/^## 实践迁移：.+$/gm) ?? []
       expect(
         headings,

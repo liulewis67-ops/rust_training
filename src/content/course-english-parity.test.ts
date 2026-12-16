@@ -69,15 +69,18 @@ describe('M01–M09 bilingual published course parity', () => {
       expect(translated).toContain('## Learning objectives')
       expect(translated).toContain('## Java / Go comparison')
       expect(translated).toContain('## Sources')
-      expect(translated).toMatch(/^## Practice transfer: .+$/m)
-
-      const required = [
-        '**Predict:**',
-        '**Implement:**',
-        '**Counterexample and boundaries:**',
-        '**Acceptance evidence:**',
-      ]
-      for (const marker of required) expect(translated).toContain(marker)
+      if (id === 'm01-l01') {
+        expect(translated).not.toMatch(/^## Practice transfer:/m)
+      } else {
+        expect(translated).toMatch(/^## Practice transfer: .+$/m)
+        const required = [
+          '**Predict:**',
+          '**Implement:**',
+          '**Counterexample and boundaries:**',
+          '**Acceptance evidence:**',
+        ]
+        for (const marker of required) expect(translated).toContain(marker)
+      }
 
       // Existing Chinese examples must remain byte-for-byte unchanged in the English lesson.
       expect(codeBlocks(translated)).toEqual(codeBlocks(source))
@@ -91,11 +94,13 @@ describe('M01–M09 bilingual published course parity', () => {
       const transfer = organizeLessonMarkdown(body).filter((s) =>
         s.title?.startsWith('Practice transfer:'),
       )
-      expect(transfer).toHaveLength(1)
-      expect(transfer[0].kind).toBe('apply')
-      expect(transfer[0].step).toBeNull()
+      expect(transfer).toHaveLength(id === 'm01-l01' ? 0 : 1)
+      if (id !== 'm01-l01') {
+        expect(transfer[0].kind).toBe('apply')
+        expect(transfer[0].step).toBeNull()
+      }
 
-      if (theoryIds.has(id.toUpperCase())) {
+      if (theoryIds.has(id.toUpperCase()) && id !== 'm01-l01') {
         const exercise =
           englishExercises[`../../content/releases/en/${id}-exercises.md`]
         const heading = new RegExp(`^# ${id.toUpperCase()} Exercises:`)
