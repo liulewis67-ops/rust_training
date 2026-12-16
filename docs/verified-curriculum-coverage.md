@@ -54,3 +54,7 @@ node scripts/verify-m09-labs.mjs
 即使覆盖率达到 54/54，仍应区分“有配套验证样例”与“每个 Markdown 代码块、每个 ZIP 快照、每套学生独立实现都已实测”。现在 ZIP 已能逐一清洁解包、校验清单并在临时目录重演修复，9 个模块各有一个可编译但错误的实现会被合同断言抓住。后续仍需：逐段验证所有 Markdown 代码块、扩充 ZIP 原始公开测试的变异案例、教学练习盲测以及实际网页阅读审查。
 
 课程用例与解释按模块独立设计，跨模块统一项目仅留给未来 M10，不提前发布。
+
+## M09 error-system expansion evidence
+
+M09-L07: `m09_composition.rs` covers transpose, eager/lazy fallback, flat mapping, borrowing and collection. M09-L01–L04: previously tilde-delimited Rust blocks are now checked directly by `verify-markdown-rust-fences.mjs`, including the incompatible Option `?` counterexample (E0277) and a three-level source chain. The existing remaining-fence verifier also builds the independent `process_cases/m09_panic_strategy.rs` with unwind and abort, asserting hook, Drop, catch and exit behavior in subprocesses. Existing capstone and mutation checks remain unchanged. Actual pass counts must come from Quality runs, not from this inventory.

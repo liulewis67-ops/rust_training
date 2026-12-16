@@ -32,7 +32,7 @@ fn fallback_evaluation_and_flat_mapping() {
     assert_eq!(calls.get(), 2);
 
     assert_eq!(Some(3).map(|n| Some(n + 1)), Some(Some(4)));
-    assert_eq!(Some(3).and_then(|n| n.checked_add(1_u32)), Some(4));
+    assert_eq!(Some(3_u32).and_then(|n| n.checked_add(1_u32)), Some(4));
     let failure: Result<u32, &str> = Err("bad");
     assert_eq!(failure.map(|n| n + 1), Err("bad"));
     assert_eq!(failure.or_else(|_| Ok::<_, &str>(9)), Ok(9));
