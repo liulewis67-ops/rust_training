@@ -599,12 +599,23 @@
       "status": "knowledge-first"
     },
     {
+      "id": "option-result-composition",
+      "lessonId": "M09-L07",
+      "prerequisites": [
+        "option",
+        "closures",
+        "iterator-fallible-composition"
+      ],
+      "status": "knowledge-first"
+    },
+    {
       "id": "result-propagation",
       "lessonId": "M09-L01",
       "prerequisites": [
         "option",
         "conversion-invariants",
-        "iterator-adapters"
+        "iterator-adapters",
+        "option-result-composition"
       ],
       "status": "knowledge-first"
     },
@@ -856,6 +867,7 @@
       "lessonId": "M09-L05",
       "kind": "lab",
       "prerequisites": [
+        "option-result-composition",
         "result-propagation",
         "error-types",
         "error-boundaries",
@@ -866,6 +878,7 @@
       "lessonId": "M09-L06",
       "kind": "independent-check",
       "prerequisites": [
+        "option-result-composition",
         "result-propagation",
         "error-types",
         "error-boundaries",
@@ -932,6 +945,7 @@
     "iterator-state-contracts",
     "iterator-adapters",
     "iterator-fallible-composition",
+    "option-result-composition",
     "result-propagation",
     "error-types",
     "error-boundaries",

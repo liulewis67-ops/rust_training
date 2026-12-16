@@ -112,6 +112,11 @@ describe('Knowledge-first curriculum', () => {
       expect(en).toMatch(/^## Summary$/m)
       expect(zh).toContain('verified-lesson-drills/src/')
       expect(en).toContain('verified-lesson-drills/src/')
+      if (id === 'm01-l01') {
+        expect(zh).not.toMatch(/^## 实践迁移：/m)
+        expect(en).not.toMatch(/^## Practice transfer:/m)
+        continue
+      }
       expect(zh).toMatch(/^## 实践迁移：/m)
       expect(en).toMatch(/^## Practice transfer:/m)
       for (const marker of [

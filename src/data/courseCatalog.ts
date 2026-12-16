@@ -133,6 +133,8 @@ function learnerFileLoaders(moduleId: string, lessonId: string, language: Langua
       return (
         name.startsWith(prefix) &&
         (name[prefix.length] === '-' || name[prefix.length] === '.') &&
+        // M01-L01 is an orientation lesson; keep historical exercise assets out of its reader.
+        !(prefix === 'm01-l01' && name !== `${prefix}.md`) &&
         !name.includes('evaluation') &&
         !name.includes('rubric') &&
         !name.includes('course-draft') &&

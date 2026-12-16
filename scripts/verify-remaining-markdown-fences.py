@@ -48,10 +48,6 @@ CASES = {
     "m08-l04": [],
     "m08-l05": ["ok"],
     "m08-l06": ["signature", "ok"],
-    "m09-l01": [],
-    "m09-l02": [],
-    "m09-l03": [],
-    "m09-l04": [],
     "m09-l05": ["ok"],
     "m09-l06": ["ok"],
 }
@@ -257,6 +253,27 @@ def compile_snippet(source: str, mode: str, directory: Path, file_label: str):
     return executed.stdout
 
 
+def verify_panic_strategies(directory: Path) -> None:
+    # Separate executables: an abort must never kill the test runner.
+    source = SAMPLES / "process_cases" / "m09_panic_strategy.rs"
+    for strategy in ("unwind", "abort"):
+        binary = directory / ("m09-panic-" + strategy)
+        compiled = subprocess.run(
+            ["rustc", "--edition=2024", "-C", "panic=" + strategy, "-o", str(binary), str(source)],
+            capture_output=True, text=True, timeout=30,
+        )
+        if compiled.returncode:
+            raise AssertionError("panic strategy compile failed: " + compiled.stderr)
+        outcome = subprocess.run([str(binary)], cwd=directory, capture_output=True, text=True, timeout=30)
+        markers = outcome.stderr.splitlines()
+        if strategy == "unwind":
+            if outcome.returncode != 0 or markers != ["hook", "drop", "caught"]:
+                raise AssertionError("unwind contract failed: " + repr(outcome))
+        elif outcome.returncode == 0 or markers != ["hook"]:
+            raise AssertionError("abort contract failed: " + repr(outcome))
+        print("M09 panic=" + strategy + ": verified hook, Drop, capture and exit boundary")
+
+
 def main() -> None:
     manifest = json.loads((ROOT / "content" / "public-course-manifest.json").read_text(encoding="utf8"))
     all_lessons = {lesson.lower() for lesson in manifest["markdown_lessons"]}
@@ -266,6 +283,7 @@ def main() -> None:
         raise AssertionError("Markdown coverage mapping must partition all manifest-published lessons")
     total, compiled, failures, placeholders, zero = 0, 0, 0, 0, 0
     with tempfile.TemporaryDirectory(prefix="rust-remaining-fences-") as temp:
+        verify_panic_strategies(Path(temp))
         for lesson, modes in CASES.items():
             zh = extract_rust((RELEASES / (lesson + ".md")).read_text(encoding="utf8"))
             en = extract_rust((RELEASES / "en" / (lesson + ".md")).read_text(encoding="utf8"))

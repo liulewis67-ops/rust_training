@@ -50,14 +50,22 @@ function fencedBlocks(markdown: string): string[] {
 }
 
 describe('M09 English translation and error contracts', () => {
-  it('contains exactly six lessons and four accompanying concept exercise sheets', () => {
-    expect(Object.keys(chinese)).toHaveLength(6)
-    expect(Object.keys(english)).toHaveLength(6)
-    expect(Object.keys(chineseExercises)).toHaveLength(4)
-    expect(Object.keys(englishExercises)).toHaveLength(4)
+  it('contains exactly seven lessons and five accompanying concept exercise sheets', () => {
+    expect(Object.keys(chinese)).toHaveLength(7)
+    expect(Object.keys(english)).toHaveLength(7)
+    expect(Object.keys(chineseExercises)).toHaveLength(5)
+    expect(Object.keys(englishExercises)).toHaveLength(5)
   })
 
-  it.each(['m09-l01', 'm09-l02', 'm09-l03', 'm09-l04', 'm09-l05', 'm09-l06'])(
+  it.each([
+    'm09-l01',
+    'm09-l02',
+    'm09-l03',
+    'm09-l04',
+    'm09-l05',
+    'm09-l06',
+    'm09-l07',
+  ])(
     '%s has complete English learning material and unchanged Rust examples',
     (id) => {
       const source = chinese[`../../content/releases/${id}.md`]
@@ -66,7 +74,7 @@ describe('M09 English translation and error contracts', () => {
       expect(translated).toMatch(new RegExp(`^# ${id.toUpperCase()}:`))
       expect(translated).toContain('## Sources')
       expect(translated).toContain('Java / Go comparison')
-      if (Number(id.slice(-2)) <= 4) {
+      if (Number(id.slice(-2)) <= 4 || id === 'm09-l07') {
         expect(translated).toContain('## Check your understanding')
       } else {
         expect(translated).toContain('## Staged acceptance')
@@ -90,7 +98,7 @@ describe('M09 English translation and error contracts', () => {
     },
   )
 
-  it.each(['m09-l01', 'm09-l02', 'm09-l03', 'm09-l04'])(
+  it.each(['m09-l01', 'm09-l02', 'm09-l03', 'm09-l04', 'm09-l07'])(
     '%s translates the original practice and reference answers',
     (id) => {
       const source =
@@ -136,15 +144,15 @@ describe('M09 English translation and error contracts', () => {
     }
   })
 
-  it('loads all six M09 lessons and their four exercise sheets without fallback', async () => {
-    for (let i = 1; i <= 6; i += 1) {
+  it('loads all seven M09 lessons and their five exercise sheets without fallback', async () => {
+    for (let i = 1; i <= 7; i += 1) {
       const lessonId = `L${String(i).padStart(2, '0')}`
       const zh = await loadCourseLesson('M09', lessonId, 'zh')
       const en = await loadCourseLesson('M09', lessonId, 'en')
       expect(en?.translationComplete).toBe(true)
       expect(en?.content).not.toBe(zh?.content)
       expect(en?.content).toMatch(new RegExp(`^# M09-${lessonId}:`))
-      expect(en?.exercises).toHaveLength(i <= 4 ? 1 : 0)
+      expect(en?.exercises).toHaveLength(i <= 4 || i === 7 ? 1 : 0)
     }
   })
 })
