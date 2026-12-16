@@ -1,5 +1,7 @@
 # 验证真实 Markdown 代码与原始实验的测试灵敏度
 
+> Historical snapshot: counts and scope below describe earlier audit batches, not current totals. See [curriculum governance](./curriculum-governance.md) and the Quality curriculum-coverage-evidence artifact for current results.
+
 此前的 `verified-lesson-drills` 已为全部 54 节中文/英文课程提供配套可执行代码；但它**不能证明课程 Markdown 里原样粘贴的每一段 Rust 都可运行**。同理，配套样例的变异测试不能证明学生真正下载的 ZIP 里的公开测试具备相同的故障检测能力。
 
 本轮增加两条互相独立的质量门禁。

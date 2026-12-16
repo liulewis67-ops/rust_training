@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MUTATION_REPORT_DIR: artifacts/mutation-report
+      CURRICULUM_REPORT_DIR: artifacts/curriculum-report
     steps:
       - uses: actions/checkout@v4
       # Course sample tests compile local Rust examples, even though the site runs in the browser.
@@ -28,14 +29,26 @@ jobs:
         run: pnpm typecheck
       - name: Regression tests
         run: pnpm test
+      - name: Curriculum index and audit regression checks
+        run: python3 scripts/test-curriculum-audit.py
+      - name: Generate curriculum inventory
+        run: python3 scripts/curriculum-audit.py inventory
       - name: Course sample validation
         run: pnpm content:check-samples
       - name: Verified Rust lesson drills and expected compiler errors
-        run: node scripts/verify-lesson-drills.mjs
+        run: python3 scripts/curriculum-audit.py drills
       - name: Compile published bilingual Markdown Rust code fences
-        run: node scripts/verify-markdown-rust-fences.mjs
-      - name: Audit remaining 33 bilingual lesson fences and contextual snippets
-        run: python3 scripts/verify-remaining-markdown-fences.py
+        run: python3 scripts/curriculum-audit.py direct
+      - name: Audit remaining bilingual lesson fences and contextual snippets
+        run: python3 scripts/curriculum-audit.py contextual
+      - name: Generate verified curriculum coverage report
+        run: python3 scripts/curriculum-audit.py report
+      - name: Upload curriculum coverage evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: curriculum-coverage-evidence
+          path: artifacts/curriculum-report/
+          if-no-files-found: error
       - name: Released ZIP integrity and staged clean-room repair
         run: python3 scripts/verify-starter-zips.py
       - name: Contract mutation sensitivity (9 modules)
