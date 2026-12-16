@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import publicManifest from '../../content/public-course-manifest.json'
+import evidenceMap from '../../content/curriculum/lesson-evidence.json'
 
 const chinese = import.meta.glob<string>('../../content/releases/m0?-l??.md', {
   query: '?raw',
@@ -15,49 +16,8 @@ const rust = import.meta.glob<string>(
   { query: '?raw', import: 'default', eager: true },
 )
 
-// Every row corresponds to one published module; columns are L01 through L06.
-// L05 and L06 deliberately have distinct test functions in one capstone module.
-const sources = [
-  'm01_decision m01_toolchain m01_diagnostics m01 m01_capstone m01_capstone',
-  'm02_bindings m02 m02_control m02_shapes m02_capstone m02_capstone',
-  'm03_structs m03 m03_missing m03_visibility m03_capstone m03_capstone',
-  'm04_scope m04_moves m04 m04_partial m04_capstone m04_capstone',
-  'm05_borrows m05 m05_utf8 m05_api m05_capstone m05_capstone',
-  'm06_validity m06 m06_views m06_static m06_capstone m06_capstone',
-  'm07_generics m07 m07_dispatch m07_conversion m07_capstone m07_capstone',
-  'm08_collections m08_closures m08_iteration m08 m08_capstone m08_capstone',
-  'm09_propagation m09 m09_boundaries m09_recovery m09_capstone m09_capstone',
-].map((line) => line.split(' '))
-
-const splitSources: Record<string, string> = {
-  'm02-l07': 'm02_bindings',
-  'm02-l08': 'm02_bindings',
-  'm02-l09': 'm02',
-  'm03-l07': 'm03',
-  'm03-l08': 'm03',
-  'm05-l07': 'm05',
-  'm05-l08': 'm05',
-  'm05-l09': 'm05_utf8',
-  'm06-l07': 'm06',
-  'm06-l08': 'm06',
-  'm07-l07': 'm07_generics',
-  'm07-l08': 'm07',
-  'm07-l09': 'm07',
-  'm07-l10': 'm07_dispatch',
-  'm07-l11': 'm07_dispatch',
-  'm07-l12': 'm07_dispatch',
-  'm07-l13': 'm07_borrow_traits',
-  'm07-l14': 'm07_borrow_traits',
-  'm07-l15': 'm07_value_traits',
-  'm07-l16': 'm07_value_traits',
-  'm07-l17': 'm07_formatting',
-  'm08-l07': 'm08_collection_contracts',
-  'm08-l08': 'm08_collection_contracts',
-  'm08-l09': 'm08_protocols',
-  'm08-l10': 'm08_protocols',
-  'm08-l11': 'm08_adapters',
-  'm09-l07': 'm09_composition',
-}
+const sources: Record<string, { module: string; filter: string }> =
+  evidenceMap.lessons
 
 describe('all published Rust lessons have bilingual executable evidence', () => {
   it('covers every released lesson in each language', () => {
@@ -70,11 +30,12 @@ describe('all published Rust lessons have bilingual executable evidence', () => 
   })
 
   it('keeps all original and split lesson-to-source links valid in both languages', () => {
+    expect(Object.keys(sources).sort()).toEqual(
+      [...publicManifest.markdown_lessons].sort(),
+    )
     for (const lessonId of publicManifest.markdown_lessons) {
       const id = lessonId.toLowerCase()
-      const moduleIndex = Number(id.slice(1, 3)) - 1
-      const lessonIndex = Number(id.slice(-2)) - 1
-      const module = splitSources[id] ?? sources[moduleIndex]?.[lessonIndex]
+      const module = sources[lessonId]?.module
       expect(module, `Missing evidence mapping for ${id}`).toBeDefined()
       const sourcePath = `../../content/samples/verified-lesson-drills/src/${module}.rs`
       const sourceLink = `verified-lesson-drills/src/${module}.rs`

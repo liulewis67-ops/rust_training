@@ -19,3 +19,6 @@ Thumbs.db
 .vscode/
 .pnpm-store/
 .verification/
+
+# Generated CI evidence (not course source)
+/artifacts/

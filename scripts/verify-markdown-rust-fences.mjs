@@ -7,6 +7,11 @@ import { join, resolve } from 'node:path'
 const root = resolve(import.meta.dirname, '..')
 // Each lesson enumerates all its Rust fences in reading order.
 const audited = {
+  'm05-l04': ['E0502', 'ok', 'ok', 'E0502', 'ok'],
+  'm08-l01': ['ok', 'ok', 'ok'],
+  'm08-l02': ['ok', 'ok', 'ok', 'ok'],
+  'm08-l03': ['ok', 'ok', 'ok', 'E0382'],
+  'm08-l04': ['ok', 'ok', 'ok', 'panic'],
   'm01-l01': ['ok'],
   'm01-l03': ['E0308', 'test-fail', 'panic'],
   'm01-l04': ['ok', 'ok'],

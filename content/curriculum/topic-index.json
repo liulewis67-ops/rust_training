@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "scope": "Editorially indexed M09 pilot; other modules have lesson-level inventory only. Depth class describes teaching purpose, not mastery or complete proof.",
+  "topics": [
+    {
+      "id": "absence-failure-states",
+      "lessonId": "M09-L07",
+      "zh": "缺失、失败与三态容器",
+      "en": "Absence, failure and three-state containers",
+      "depth": "mechanism",
+      "headings": {
+        "zh": "缺失与失败是不同的状态",
+        "en": "Absence and failure are distinct states"
+      },
+      "fences": [
+        1
+      ]
+    },
+    {
+      "id": "transpose-information-loss",
+      "lessonId": "M09-L07",
+      "zh": "transpose、ok、err 与 flatten",
+      "en": "Transpose, ok, err and flatten",
+      "depth": "mechanism",
+      "headings": {
+        "zh": "缺失与失败是不同的状态",
+        "en": "Absence and failure are distinct states"
+      },
+      "fences": [
+        1
+      ]
+    },
+    {
+      "id": "combinator-signatures",
+      "lessonId": "M09-L07",
+      "zh": "map、and_then、map_err 与 or_else",
+      "en": "map, and_then, map_err and or_else",
+      "depth": "mechanism",
+      "headings": {
+        "zh": "map、and_then 与恢复分支",
+        "en": "map, and_then and recovery branches"
+      },
+      "fences": [
+        2
+      ]
+    },
+    {
+      "id": "fallback-evaluation",
+      "lessonId": "M09-L07",
+      "zh": "立即求值与惰性闭包",
+      "en": "Eager evaluation and lazy closures",
+      "depth": "boundary",
+      "headings": {
+        "zh": "map、and_then 与恢复分支",
+        "en": "map, and_then and recovery branches"
+      },
+      "fences": [
+        2
+      ]
+    },
+    {
+      "id": "borrowed-option-result",
+      "lessonId": "M09-L07",
+      "zh": "借用视图与短路收集",
+      "en": "Borrowed views and short-circuit collection",
+      "depth": "boundary",
+      "headings": {
+        "zh": "借用视图与短路收集",
+        "en": "Borrowed views and short-circuit collection"
+      },
+      "fences": [
+        3
+      ]
+    },
+    {
+      "id": "result-interface",
+      "lessonId": "M09-L01",
+      "zh": "Result 返回契约",
+      "en": "Result return contract",
+      "depth": "foundation",
+      "headings": {
+        "zh": "Result：可失败函数的接口契约",
+        "en": "Result: a fallible function's interface"
+      },
+      "fences": [
+        1
+      ]
+    },
+    {
+      "id": "question-early-return",
+      "lessonId": "M09-L01",
+      "zh": "问号提前返回与传播",
+      "en": "Question-mark early return",
+      "depth": "mechanism",
+      "headings": {
+        "zh": "`?`：按当前函数的返回契约提前退出",
+        "en": "The question mark: early return under the current contract"
+      },
+      "fences": [
+        2
+      ]
+    },
+    {
+      "id": "from-error-conversion",
+      "lessonId": "M09-L01",
+      "zh": "From 与错误转换",
+      "en": "From and error conversion",
+      "depth": "mechanism",
+      "headings": {
+        "zh": "From 与错误类型的转换",
+        "en": "From and error conversion"
+      },
+      "fences": [
+        3
+      ]
+    },
+    {
+      "id": "residual-boundary",
+      "lessonId": "M09-L01",
+      "zh": "残差、闭包边界与不兼容传播",
+      "en": "Residuals, closure boundaries and incompatible propagation",
+      "depth": "boundary",
+      "headings": {
+        "zh": "从返回边界理解残差与提前返回",
+        "en": "Residuals and early return at a return boundary"
+      },
+      "fences": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "error-taxonomy",
+      "lessonId": "M09-L02",
+      "zh": "结构化错误分类、数据与上下文",
+      "en": "Structured categories, data and context",
+      "depth": "foundation",
+      "headings": {
+        "zh": "错误的分类、数据与上下文",
+        "en": "Error categories, payloads and context"
+      },
+      "fences": []
+    },
+    {
+      "id": "error-trait-contract",
+      "lessonId": "M09-L02",
+      "zh": "Display、Debug 与 Error",
+      "en": "Display, Debug and Error",
+      "depth": "mechanism",
+      "headings": {
+        "zh": "Display、Debug 与 Error 的契约",
+        "en": "Display, Debug and Error contracts"
+      },
+      "fences": [
+        1
+      ]
+    },
+    {
+      "id": "source-chain-context",
+      "lessonId": "M09-L02",
+      "zh": "来源链与调用点上下文",
+      "en": "Source chains and call-site context",
+      "depth": "mechanism",
+      "headings": {
+        "zh": "来源链与上下文的层次",
+        "en": "Source chains and context layers"
+      },
+      "fences": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "error-object-erasure",
+      "lessonId": "M09-L02",
+      "zh": "多层错误、对象生命周期与类型擦除",
+      "en": "Nested errors, object lifetimes and type erasure",
+      "depth": "boundary",
+      "headings": {
+        "zh": "多层来源链、对象生命周期与错误类型擦除",
+        "en": "Multi-layer sources, object lifetimes and error type erasure"
+      },
+      "fences": [
+        2
+      ]
+    },
+    {
+      "id": "error-api-design",
+      "lessonId": "M09-L02",
+      "zh": "错误类型 API 设计",
+      "en": "Error-type API design",
+      "depth": "boundary",
+      "headings": {
+        "zh": "错误类型的 API 设计",
+        "en": "Designing an error type as an API"
+      },
+      "fences": []
+    },
+    {
+      "id": "library-application-responsibility",
+      "lessonId": "M09-L03",
+      "zh": "库与应用的职责",
+      "en": "Library and application responsibilities",
+      "depth": "foundation",
+      "headings": {
+        "zh": "库错误与应用错误的职责",
+        "en": "Responsibilities of library and application errors"
+      },
+      "fences": []
+    },
+    {
+      "id": "error-projection",
+      "lessonId": "M09-L03",
+      "zh": "CLI / API 错误投影",
+      "en": "CLI/API error projection",
+      "depth": "mechanism",
+      "headings": {
+        "zh": "同一错误的多种边界投影",
+        "en": "Project one error into different boundaries"
+      },
+      "fences": [
+        1
+      ]
+    },
+    {
+      "id": "safe-error-observability",
+      "lessonId": "M09-L03",
+      "zh": "脱敏、稳定错误码与可观测性",
+      "en": "Redaction, stable error codes and observability",
+      "depth": "boundary",
+      "headings": {
+        "zh": "映射边界的安全与可观测性",
+        "en": "Safe mapping and observability"
+      },
+      "fences": [
+        1
+      ]
+    },
+    {
+      "id": "retry-api-evolution",
+      "lessonId": "M09-L03",
+      "zh": "公开 API 演进与重试幂等性",
+      "en": "Public API evolution and retry idempotency",
+      "depth": "boundary",
+      "headings": {
+        "zh": "公开错误 API 的演进与重试判定",
+        "en": "Evolving a public error API and deciding retries"
+      },
+      "fences": []
+    },
+    {
+      "id": "panic-vs-result",
+      "lessonId": "M09-L04",
+      "zh": "普通失败与 panic 通道",
+      "en": "Ordinary failures and panic",
+      "depth": "foundation",
+      "headings": {
+        "zh": "可预期失败使用 Result 或 Option",
+        "en": "Expected failures use Result or Option"
+      },
+      "fences": [
+        1
+      ]
+    },
+    {
+      "id": "panic-runtime-strategy",
+      "lessonId": "M09-L04",
+      "zh": "panic 的 unwind 与 abort",
+      "en": "Unwind and abort strategies",
+      "depth": "mechanism",
+      "headings": {
+        "zh": "panic 的语义与运行时策略",
+        "en": "Panic semantics and runtime strategies"
+      },
+      "fences": []
+    },
+    {
+      "id": "catch-unwind-isolation",
+      "lessonId": "M09-L04",
+      "zh": "catch_unwind、UnwindSafe 与隔离",
+      "en": "catch_unwind, UnwindSafe and isolation",
+      "depth": "boundary",
+      "headings": {
+        "zh": "catch_unwind 是隔离边界，不是通用异常机制",
+        "en": "Catch_unwind is an isolation boundary, not a general exception mechanism"
+      },
+      "fences": [
+        1
+      ]
+    },
+    {
+      "id": "panic-process-evidence",
+      "lessonId": "M09-L04",
+      "zh": "进程级 hook、Drop 与退出",
+      "en": "Process-level hook, Drop and exit",
+      "depth": "boundary",
+      "headings": {
+        "zh": "真实进程中的 unwind 与 abort",
+        "en": "Unwind and abort in real processes"
+      },
+      "fences": [],
+      "processCases": [
+        "unwind",
+        "abort"
+      ]
+    }
+  ]
+}

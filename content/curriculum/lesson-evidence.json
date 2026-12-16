@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "lessons": {
+    "M01-L01": {
+      "module": "m01_decision",
+      "filter": "m01_decision::"
+    },
+    "M01-L02": {
+      "module": "m01_toolchain",
+      "filter": "m01_toolchain::"
+    },
+    "M01-L03": {
+      "module": "m01_diagnostics",
+      "filter": "m01_diagnostics::"
+    },
+    "M01-L04": {
+      "module": "m01",
+      "filter": "m01::"
+    },
+    "M01-L05": {
+      "module": "m01_capstone",
+      "filter": "m01_capstone::tests::l05_"
+    },
+    "M01-L06": {
+      "module": "m01_capstone",
+      "filter": "m01_capstone::tests::l06_"
+    },
+    "M02-L01": {
+      "module": "m02_bindings",
+      "filter": "m02_bindings::"
+    },
+    "M02-L07": {
+      "module": "m02_bindings",
+      "filter": "m02_bindings::"
+    },
+    "M02-L08": {
+      "module": "m02_bindings",
+      "filter": "m02_bindings::"
+    },
+    "M02-L02": {
+      "module": "m02",
+      "filter": "m02::"
+    },
+    "M02-L09": {
+      "module": "m02",
+      "filter": "m02::"
+    },
+    "M02-L03": {
+      "module": "m02_control",
+      "filter": "m02_control::"
+    },
+    "M02-L04": {
+      "module": "m02_shapes",
+      "filter": "m02_shapes::"
+    },
+    "M02-L05": {
+      "module": "m02_capstone",
+      "filter": "m02_capstone::tests::l05_"
+    },
+    "M02-L06": {
+      "module": "m02_capstone",
+      "filter": "m02_capstone::tests::l06_"
+    },
+    "M03-L01": {
+      "module": "m03_structs",
+      "filter": "m03_structs::"
+    },
+    "M03-L02": {
+      "module": "m03",
+      "filter": "m03::"
+    },
+    "M03-L07": {
+      "module": "m03",
+      "filter": "m03::"
+    },
+    "M03-L08": {
+      "module": "m03",
+      "filter": "m03::"
+    },
+    "M03-L03": {
+      "module": "m03_missing",
+      "filter": "m03_missing::"
+    },
+    "M03-L04": {
+      "module": "m03_visibility",
+      "filter": "m03_visibility::"
+    },
+    "M03-L05": {
+      "module": "m03_capstone",
+      "filter": "m03_capstone::tests::l05_"
+    },
+    "M03-L06": {
+      "module": "m03_capstone",
+      "filter": "m03_capstone::tests::l06_"
+    },
+    "M04-L01": {
+      "module": "m04_scope",
+      "filter": "m04_scope::"
+    },
+    "M04-L02": {
+      "module": "m04_moves",
+      "filter": "m04_moves::"
+    },
+    "M04-L03": {
+      "module": "m04",
+      "filter": "m04::"
+    },
+    "M04-L04": {
+      "module": "m04_partial",
+      "filter": "m04_partial::"
+    },
+    "M04-L05": {
+      "module": "m04_capstone",
+      "filter": "m04_capstone::tests::l05_"
+    },
+    "M04-L06": {
+      "module": "m04_capstone",
+      "filter": "m04_capstone::tests::l06_"
+    },
+    "M05-L01": {
+      "module": "m05_borrows",
+      "filter": "m05_borrows::"
+    },
+    "M05-L02": {
+      "module": "m05",
+      "filter": "m05::"
+    },
+    "M05-L07": {
+      "module": "m05",
+      "filter": "m05::"
+    },
+    "M05-L08": {
+      "module": "m05",
+      "filter": "m05::"
+    },
+    "M05-L03": {
+      "module": "m05_utf8",
+      "filter": "m05_utf8::"
+    },
+    "M05-L09": {
+      "module": "m05_utf8",
+      "filter": "m05_utf8::"
+    },
+    "M05-L04": {
+      "module": "m05_api",
+      "filter": "m05_api::"
+    },
+    "M05-L05": {
+      "module": "m05_capstone",
+      "filter": "m05_capstone::tests::l05_"
+    },
+    "M05-L06": {
+      "module": "m05_capstone",
+      "filter": "m05_capstone::tests::l06_"
+    },
+    "M06-L01": {
+      "module": "m06_validity",
+      "filter": "m06_validity::"
+    },
+    "M06-L02": {
+      "module": "m06",
+      "filter": "m06::"
+    },
+    "M06-L07": {
+      "module": "m06",
+      "filter": "m06::"
+    },
+    "M06-L08": {
+      "module": "m06",
+      "filter": "m06::"
+    },
+    "M06-L03": {
+      "module": "m06_views",
+      "filter": "m06_views::"
+    },
+    "M06-L04": {
+      "module": "m06_static",
+      "filter": "m06_static::"
+    },
+    "M06-L05": {
+      "module": "m06_capstone",
+      "filter": "m06_capstone::tests::l05_"
+    },
+    "M06-L06": {
+      "module": "m06_capstone",
+      "filter": "m06_capstone::tests::l06_"
+    },
+    "M07-L01": {
+      "module": "m07_generics",
+      "filter": "m07_generics::"
+    },
+    "M07-L07": {
+      "module": "m07_generics",
+      "filter": "m07_generics::"
+    },
+    "M07-L02": {
+      "module": "m07",
+      "filter": "m07::"
+    },
+    "M07-L08": {
+      "module": "m07",
+      "filter": "m07::"
+    },
+    "M07-L09": {
+      "module": "m07",
+      "filter": "m07::"
+    },
+    "M07-L10": {
+      "module": "m07_dispatch",
+      "filter": "m07_dispatch::"
+    },
+    "M07-L03": {
+      "module": "m07_dispatch",
+      "filter": "m07_dispatch::"
+    },
+    "M07-L11": {
+      "module": "m07_dispatch",
+      "filter": "m07_dispatch::"
+    },
+    "M07-L12": {
+      "module": "m07_dispatch",
+      "filter": "m07_dispatch::"
+    },
+    "M07-L04": {
+      "module": "m07_conversion",
+      "filter": "m07_conversion::"
+    },
+    "M07-L13": {
+      "module": "m07_borrow_traits",
+      "filter": "m07_borrow_traits::"
+    },
+    "M07-L14": {
+      "module": "m07_borrow_traits",
+      "filter": "m07_borrow_traits::"
+    },
+    "M07-L15": {
+      "module": "m07_value_traits",
+      "filter": "m07_value_traits::"
+    },
+    "M07-L16": {
+      "module": "m07_value_traits",
+      "filter": "m07_value_traits::"
+    },
+    "M07-L17": {
+      "module": "m07_formatting",
+      "filter": "m07_formatting::"
+    },
+    "M07-L05": {
+      "module": "m07_capstone",
+      "filter": "m07_capstone::tests::l05_"
+    },
+    "M07-L06": {
+      "module": "m07_capstone",
+      "filter": "m07_capstone::tests::l06_"
+    },
+    "M08-L01": {
+      "module": "m08_collections",
+      "filter": "m08_collections::"
+    },
+    "M08-L07": {
+      "module": "m08_collection_contracts",
+      "filter": "m08_collection_contracts::"
+    },
+    "M08-L08": {
+      "module": "m08_collection_contracts",
+      "filter": "m08_collection_contracts::"
+    },
+    "M08-L02": {
+      "module": "m08_closures",
+      "filter": "m08_closures::"
+    },
+    "M08-L09": {
+      "module": "m08_protocols",
+      "filter": "m08_protocols::"
+    },
+    "M08-L03": {
+      "module": "m08_iteration",
+      "filter": "m08_iteration::"
+    },
+    "M08-L10": {
+      "module": "m08_protocols",
+      "filter": "m08_protocols::"
+    },
+    "M08-L04": {
+      "module": "m08",
+      "filter": "m08::"
+    },
+    "M08-L11": {
+      "module": "m08_adapters",
+      "filter": "m08_adapters::"
+    },
+    "M08-L05": {
+      "module": "m08_capstone",
+      "filter": "m08_capstone::tests::l05_"
+    },
+    "M08-L06": {
+      "module": "m08_capstone",
+      "filter": "m08_capstone::tests::l06_"
+    },
+    "M09-L07": {
+      "module": "m09_composition",
+      "filter": "m09_composition::"
+    },
+    "M09-L01": {
+      "module": "m09_propagation",
+      "filter": "m09_propagation::"
+    },
+    "M09-L02": {
+      "module": "m09",
+      "filter": "m09::"
+    },
+    "M09-L03": {
+      "module": "m09_boundaries",
+      "filter": "m09_boundaries::"
+    },
+    "M09-L04": {
+      "module": "m09_recovery",
+      "filter": "m09_recovery::"
+    },
+    "M09-L05": {
+      "module": "m09_capstone",
+      "filter": "m09_capstone::tests::l05_"
+    },
+    "M09-L06": {
+      "module": "m09_capstone",
+      "filter": "m09_capstone::tests::l06_"
+    }
+  }
+}

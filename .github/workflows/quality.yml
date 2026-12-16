@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MUTATION_REPORT_DIR: artifacts/mutation-report
+      CURRICULUM_EVIDENCE_DIR: artifacts/curriculum-evidence
     steps:
       - uses: actions/checkout@v4
       # Course sample tests compile local Rust examples, even though the site runs in the browser.
@@ -20,42 +21,44 @@ jobs:
           cache: pnpm
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
+      - name: Knowledge inventory and evidence report tests
+        run: python3 scripts/test-curriculum-evidence.py
       - name: Formatting
-        run: pnpm format:check
+        run: python3 scripts/curriculum-evidence.py run format
       - name: Lint and React hooks
-        run: pnpm lint
+        run: python3 scripts/curriculum-evidence.py run lint
       - name: TypeScript
-        run: pnpm typecheck
+        run: python3 scripts/curriculum-evidence.py run typecheck
       - name: Regression tests
-        run: pnpm test
+        run: python3 scripts/curriculum-evidence.py run frontend
       - name: Course sample validation
-        run: pnpm content:check-samples
+        run: python3 scripts/curriculum-evidence.py run samples
       - name: Verified Rust lesson drills and expected compiler errors
-        run: node scripts/verify-lesson-drills.mjs
+        run: python3 scripts/curriculum-evidence.py run drills
       - name: Compile published bilingual Markdown Rust code fences
-        run: node scripts/verify-markdown-rust-fences.mjs
-      - name: Audit remaining 33 bilingual lesson fences and contextual snippets
-        run: python3 scripts/verify-remaining-markdown-fences.py
+        run: python3 scripts/curriculum-evidence.py run direct-fences
+      - name: Audit remaining bilingual lesson fences and contextual snippets
+        run: python3 scripts/curriculum-evidence.py run context-fences
       - name: Released ZIP integrity and staged clean-room repair
-        run: python3 scripts/verify-starter-zips.py
+        run: python3 scripts/curriculum-evidence.py run zip-integrity
       - name: Contract mutation sensitivity (9 modules)
-        run: python3 scripts/verify-lesson-mutations.py
+        run: python3 scripts/curriculum-evidence.py run lesson-mutations
       - name: Original ZIP public-test blind checks
-        run: python3 scripts/verify-original-zip-blind-tests.py
+        run: python3 scripts/curriculum-evidence.py run zip-blind
       - name: Original M07 parser adversarial ZIP acceptance
-        run: python3 scripts/verify-m07-parser-adversarial.py
+        run: python3 scripts/curriculum-evidence.py run m07-labs
       - name: M08 local lab behavior contracts
-        run: node scripts/verify-m08-labs.mjs
+        run: python3 scripts/curriculum-evidence.py run m08-labs
       - name: M09 error modeling lab contracts
-        run: node scripts/verify-m09-labs.mjs
+        run: python3 scripts/curriculum-evidence.py run m09-labs
       - name: M08 and M09 adversarial implementation mutations
-        run: python3 scripts/verify-m08-m09-adversarial-mutations.py
+        run: python3 scripts/curriculum-evidence.py run adversarial
       - name: Review equivalent and non-equivalent mutation candidates
-        run: python3 scripts/verify-equivalent-mutation-triage.py
+        run: python3 scripts/curriculum-evidence.py run triage
       - name: Mutation report negative and tamper-resistance checks
-        run: python3 scripts/test-adversarial-mutation-report.py
+        run: python3 scripts/curriculum-evidence.py run mutation-negative
       - name: Selected mutation sensitivity report
-        run: python3 scripts/report-adversarial-mutation-score.py
+        run: python3 scripts/curriculum-evidence.py run mutation-score
       - name: Upload adversarial mutation evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -64,6 +67,15 @@ jobs:
           path: artifacts/mutation-report/
           if-no-files-found: warn
       - name: Published course manifest validation
-        run: pnpm content:validate-public
+        run: python3 scripts/curriculum-evidence.py run manifest
       - name: Production build
-        run: pnpm build
+        run: python3 scripts/curriculum-evidence.py run build
+      - name: Generate current curriculum coverage and evidence report
+        run: python3 scripts/curriculum-evidence.py report
+      - name: Upload curriculum evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: curriculum-evidence
+          path: artifacts/curriculum-evidence/
+          if-no-files-found: warn
