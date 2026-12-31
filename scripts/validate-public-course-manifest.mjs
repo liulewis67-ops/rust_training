@@ -45,8 +45,10 @@ async function validateReleasedMarkdown(lessonId, path, description) {
     errors.push(`${description}: file does not exist`)
     return
   }
-  if (!new RegExp(`^#\\s+${lessonId}(?:[：:\\s]|$)`, 'm').test(markdown))
-    errors.push(`${description}: missing matching lesson title`)
+  const headingLine = /^#\s+(.+)$/m.exec(markdown)?.[1]?.trim()
+  if (!headingLine) errors.push(`${description}: missing matching lesson title`)
+  if (headingLine && /^M\d{2}-L\d{2}\b/.test(headingLine))
+    errors.push(`${description}: published heading still uses a lesson ID`)
   if (/^#\s+.*(?:草稿|draft)/im.test(markdown))
     errors.push(`${description}: draft title cannot be published`)
   if (
@@ -211,8 +213,7 @@ for (const lessonId of markdownLessons) {
   )
   if (markdown && !/^##\s+来源\s*$/m.test(markdown))
     errors.push(`${lessonId}: missing source section`)
-  const heading =
-    markdown && /^#\s+[^：:]+[：:]\s*(.+)$/m.exec(markdown)?.[1]?.trim()
+  const heading = markdown && /^#\s+(.+)$/m.exec(markdown)?.[1]?.trim()
   if (heading && lessonTitles?.[lessonId] !== heading)
     errors.push(`${lessonId}: manifest title does not match published heading`)
   const exercisePath = resolve(

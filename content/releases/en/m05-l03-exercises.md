@@ -1,26 +1,26 @@
-# M05-L03 Exercises: String, str, slices and UTF-8
+# Practice: String, str, slices and UTF-8
 
 Self-assessment only: the website does not compile your solutions or award a score.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Must len() and chars().count() agree for 你好?
 
 Identify the owner, references, and expected compiler or runtime outcome.
 
-## Exercise 2: Repair
+## Practice 2: Repair
 
 Attempt to slice inside a multibyte UTF-8 character; avoid converting everything to owned String.
 
 Demonstrate the unsafe or rejected boundary in a minimal reproducer, then repair it without deleting requirements.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Extend first_token(&str) checks for ASCII, Chinese, U+3000, leading/trailing whitespace and empty input.
 
 **Acceptance evidence:** Supply exact token and byte-length assertions with an explanation of valid boundaries.
 
-## Exercise 4: Verified boundary challenge — UTF-8 byte boundaries and runtime panic
+## Practice 4: Verified boundary challenge — UTF-8 byte boundaries and runtime panic
 
 Predict first tokens with ASCII and U+3000 separators, run three tests, compare `get(..3)` with `get(..1)` and then deliberately slice directly at byte 1. Explain safe `None` versus panic and why byte offsets are not character positions.
 

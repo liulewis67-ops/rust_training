@@ -1,14 +1,14 @@
-# M07-L08 Exercises: Associated types, constants and generic associated types
+# Practice: Associated types, constants and generic associated types
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Compare implementation relationships for Convert<T> and a trait with associated Output.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Define an associated constant and type; implement a GAT returning a borrowed view.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Omit the required Self: 'a bound or keep the first lend borrow active across a second call.
 

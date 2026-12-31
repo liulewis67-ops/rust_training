@@ -1,20 +1,20 @@
-# M08-L01 Exercises: Vec, HashMap and access strategies
+# Practice: Vec, HashMap and access strategies
 
 These public exercises are for local, self-assessed Rust practice. They do not submit code to a hosted grader.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Can HashMap iteration guarantee stable creation order across repeated runs?
 
 Write down the expected item types or return values before running the code.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Include empty input, duplicate IDs and Unicode keys; do not use arbitrary map iteration for UI ordering.
 
 Reproduce one incorrect behavior or compiler diagnostic and explain why the naive fix fails.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Build an ordered Vec and keyed HashMap, then verify insertion, replacement, missing key and output order.
 

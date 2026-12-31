@@ -1,14 +1,14 @@
-# M05-L08 Exercises: Disjoint borrowing, slice splitting and pattern ownership
+# Practice: Disjoint borrowing, slice splitting and pattern ownership
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Compare borrowing two fields and two indices; explain split_at_mut at 0 and len.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Modify both halves through split_at_mut and extract a String using replace.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Check empty slices, out-of-range checked splitting and field usability after a mixed move/ref pattern.
 

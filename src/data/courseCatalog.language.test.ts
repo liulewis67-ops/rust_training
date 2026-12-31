@@ -9,8 +9,8 @@ import {
 it('loads genuine English content without exercises for M01-L01', async () => {
   const chinese = await loadCourseLesson('M01', 'L01', 'zh')
   const english = await loadCourseLesson('M01', 'L01', 'en')
-  expect(chinese?.content).toMatch(/^# M01-L01：/)
-  expect(english?.content).toMatch(/^# M01-L01: Why Rust/)
+  expect(chinese?.content).toMatch(/^# Rust 解决的问题与路线选择/)
+  expect(english?.content).toMatch(/^# Why Rust\? Choosing with evidence/)
   expect(english?.translationComplete).toBe(true)
   expect(english?.exercises).toEqual([])
   expect(chinese?.exercises).toEqual([])
@@ -20,8 +20,8 @@ it('loads genuine English content without exercises for M01-L01', async () => {
 it('loads translated M09 text and the matching English exercises', async () => {
   const chinese = await loadCourseLesson('M09', 'L01', 'zh')
   const english = await loadCourseLesson('M09', 'L01', 'en')
-  expect(chinese?.content).toMatch(/^# M09-L01：/)
-  expect(english?.content).toMatch(/^# M09-L01: Result/)
+  expect(chinese?.content).toMatch(/^# Result、\? 与错误传播/)
+  expect(english?.content).toMatch(/^# Result, the \? operator, and error propagation/)
   expect(english?.content).not.toBe(chinese?.content)
   expect(english?.exercises[0]).toContain('## Reference answers')
   expect(english?.translationComplete).toBe(true)

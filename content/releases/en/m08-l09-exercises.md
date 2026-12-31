@@ -1,14 +1,14 @@
-# M08-L09 Exercises:Closure Capture Precision, Return Values and Callback Representations
+# Practice: Closure Capture Precision, Return Values and Callback Representations
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 How does move capture of &str differ from String? Are distinct same-signature closures the same type?
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement a noncapturing function pointer, a borrowed returned impl Fn and borrowed dyn Fn callbacks; verify behavior.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Check disjoint field capture, E0373 escaping local borrows and E0308 different anonymous types.
 

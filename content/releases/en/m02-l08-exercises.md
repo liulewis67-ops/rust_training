@@ -1,14 +1,14 @@
-# M02-L08 Exercises: Numeric conversions, casts and text parsing
+# Practice: Numeric conversions, casts and text parsing
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Predict 300u16 as u8, u8::try_from(300u16) and negative conversions.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Write a checked u8-range conversion retaining failures.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Test malformed and out-of-range text, NaN, infinity and f32 precision loss.
 

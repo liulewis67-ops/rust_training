@@ -18,16 +18,15 @@ const english = import.meta.glob<string>(
   { query: '?raw', import: 'default', eager: true },
 )
 
-function checkArticle(
+function checkLabArticle(
   markdown: string,
-  thread: string,
   titles: Set<string>,
   minimum: number,
 ) {
+  expect(markdown).not.toMatch(/^## 工程推进：/m)
+  expect(markdown).not.toMatch(/^## Engineering thread:/m)
   const sections = markdown.split(/^## /m)
-  const index = sections.findIndex((section) => section.startsWith(thread))
-  expect(index).toBeGreaterThan(0)
-  const story = sections[index + 1]
+  const story = sections[1]
   expect(story).toBeDefined()
   const title = story.split('\n')[0]
   expect(title.length).toBeGreaterThan(8)
@@ -36,7 +35,6 @@ function checkArticle(
   const paragraphs = story.split(/\n\s*\n/).slice(1)
   expect(paragraphs.length).toBeGreaterThanOrEqual(2)
   expect(paragraphs.join('').length).toBeGreaterThan(minimum)
-  expect(story).not.toMatch(/^[-*] |^\d+\. /m)
   expect(markdown).not.toMatch(/^## 核心知识点/m)
   expect(markdown).not.toMatch(/^## Core concept/m)
 }
@@ -55,8 +53,8 @@ describe('Published bilingual courses use article-style explanations', () => {
       expect(en).toBeDefined()
       const id = path.split('/').pop()?.replace('.md', '') ?? ''
       if (migratedIds.has(id)) continue
-      checkArticle(zh, '工程推进：', zhTitles, 120)
-      checkArticle(en, 'Engineering thread:', enTitles, 175)
+      checkLabArticle(zh, zhTitles, 120)
+      checkLabArticle(en, enTitles, 175)
     }
     expect(zhTitles.size).toBe(releasedCount - migratedIds.size)
     expect(enTitles.size).toBe(releasedCount - migratedIds.size)

@@ -1,26 +1,26 @@
-# M04-L04 Exercises: Parameters, returns and partial moves
+# Practice: Parameters, returns and partial moves
 
 Complete each exercise locally and review the public explanations only afterward.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 After moving the String body, can a Copy status still be read? Can the entire original ticket be passed again?
 
 Explain the ownership state and which bindings remain valid.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Try to reuse the partially moved whole struct and examine the diagnostic; note extra constraints for types implementing Drop.
 
 Reproduce the compiler diagnostic where relevant. Do not remove a required output or add a blanket clone merely to pass compilation.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Extract body text, inspect untouched fields and construct a new complete ticket.
 
 **Acceptance:** Compile and test the reconstructed fields without cloning the entire ticket.
 
-## Exercise 4: Verified boundary challenge — What survives a partial move
+## Practice 4: Verified boundary challenge — What survives a partial move
 
 Trace ownership of the three fields, predict `split_ticket` and `update_body`, run both tests and reproduce E0382. Reassemble a modified ticket while preserving priority without solving the design by cloning the entire object.
 

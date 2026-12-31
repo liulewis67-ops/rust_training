@@ -1,14 +1,14 @@
-# M08-L07 Exercises: Sequence Collections: Vec Capacity, Ownership and VecDeque
+# Practice: Sequence Collections: Vec Capacity, Ownership and VecDeque
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Why does with_capacity(10) not permit indexing at 0? When can swap_remove replace remove?
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Verify reserve's additional-capacity contract, clear's capacity behavior and logical deque order.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Test empty sequences, capacity overflow, borrowing conflicts even without reallocation, and order preservation during deletion.
 

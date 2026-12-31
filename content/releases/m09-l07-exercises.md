@@ -1,14 +1,14 @@
-# M09-L07 练习：Option 与 Result 组合
+# 动手：Option 与 Result 组合
 
-## 练习一：先预测
+## 动手一：先预测
 
 说明 None、Some(Ok(5))、Some(Err("bad")) 各自 transpose 后的值。
 
-## 练习二：实现
+## 动手二：实现
 
 编写返回 Result<Option<u32>, ParseIntError> 的可选数字解析函数，保留非法输入原因。
 
-## 练习三：边界
+## 动手三：边界
 
 用 Cell 记录默认值构造次数，比较 unwrap_or 和 unwrap_or_else；再用 as_ref 保留 String 的所有权。
 

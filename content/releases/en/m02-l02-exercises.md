@@ -1,26 +1,26 @@
-# M02-L02 Exercises: Expressions, statements, functions and return values
+# Practice: Expressions, statements, functions and return values
 
 Work through these tasks in order. They are self-assessed: the site does not execute or grade your submissions.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Does a trailing semicolon after a u32 calculation return u32?
 
 State your predicted outcome and the Rust rule that applies before running code.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Make one if arm produce () and show why another correct arm does not rescue the type.
 
 Reproduce at least one failure, identify whether it is a compiler rejection or a business assertion, and explain the smallest legitimate repair.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Reproduce the mismatched-return diagnostic, then repair the function using both a tail expression and return.
 
 **Acceptance evidence:** Keep red/green cargo check output and a functional order-total assertion.
 
-## Exercise 4: Verified challenge — tail expressions and E0308
+## Practice 4: Verified challenge — tail expressions and E0308
 
 Predict the passing case, a trailing semicolon, and an `if` arm that yields unit. Run the `m02::` tests, compile the counterexample, and repair a copy using both a tail expression and explicit `return`. Explain each resulting type.
 

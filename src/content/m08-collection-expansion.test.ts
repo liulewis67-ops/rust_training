@@ -48,12 +48,12 @@ describe('M08 collection knowledge expansion', () => {
       expect(overview).toContain('./m08-l08.md')
     }
     for (const sequence of [zhSequence, enSequence]) {
-      expect(sequence).toMatch(/^# M08-L07/)
+      expect(sequence).toMatch(/^# (?!M08-L07)/)
       expect(sequence).toContain('VecDeque')
       expect(sequence).toContain('try_reserve')
     }
     for (const map of [zhMap, enMap]) {
-      expect(map).toMatch(/^# M08-L08/)
+      expect(map).toMatch(/^# (?!M08-L08)/)
       expect(map).toContain('Entry')
       expect(map).toContain('BTreeMap')
     }

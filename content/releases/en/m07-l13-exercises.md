@@ -1,14 +1,14 @@
-# M07-L13 Exercises: Borrowed Conversion Contracts: AsRef, AsMut, Borrow and BorrowMut
+# Practice: Borrowed Conversion Contracts: AsRef, AsMut, Borrow and BorrowMut
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Why does `AsRef<str>` not guarantee `Borrow<str>`? Who owns a String after passing it by value?
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement generic text byte counting and first-byte clearing.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Test empty arrays, Unicode, missing Borrow implementations and escaping local references. Explain why a case-insensitive key cannot use raw str.
 

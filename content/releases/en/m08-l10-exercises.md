@@ -1,14 +1,14 @@
-# M08-L10 Exercises:Iterator Implementations, State Progression and Exhaustion
+# Practice: Iterator Implementations, State Progression and Exhaustion
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Can next return Some after None? How does size_hint differ from len?
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement a countdown from 3 to 1; verify remaining state with next, by_ref, take and collect.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Test zero items, nonfused iteration, alternating ends and E0382 after consumption.
 

@@ -1,14 +1,14 @@
-# M07-L14 Exercises: Deref, DerefMut, Coercion and Method Lookup
+# Practice: Deref, DerefMut, Coercion and Method Lookup
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Derive the types of `let x = &s` and `let x: &str = &s` for a String s; explain selection between same-named wrapper and target methods.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement a wrapper with Target = [u8], first providing Deref and then DerefMut, and test mutation.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Remove DerefMut and record rejection of writing through *; pass a Deref-only wrapper to an AsRef bound.
 

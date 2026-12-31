@@ -1,14 +1,14 @@
-# M07-L13 练习：借用转换契约：AsRef、AsMut、Borrow 与 BorrowMut
+# 动手：借用转换契约：AsRef、AsMut、Borrow 与 BorrowMut
 
-## 练习一：先预测
+## 动手一：先预测
 
 为什么 `AsRef<str>` 不保证 `Borrow<str>`？按值接受 String 后谁拥有它？
 
-## 练习二：实现
+## 动手二：实现
 
 实现泛型文本字节计数与首字节清零。
 
-## 练习三：边界
+## 动手三：边界
 
 测试空数组、Unicode、缺失 Borrow 实现与局部引用逃逸。解释大小写不敏感键不能使用原始 str 的原因。
 

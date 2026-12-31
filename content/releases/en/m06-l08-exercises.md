@@ -1,14 +1,14 @@
-# M06-L08 Exercises: Lifetime subtyping and variance
+# Practice: Lifetime subtyping and variance
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Classify &'a T and &'a mut T by variance in lifetime and T.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Define a shared view and use a longer source for a shorter requirement.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Try storing a local reference in a static slot, record E0597, then use String.
 

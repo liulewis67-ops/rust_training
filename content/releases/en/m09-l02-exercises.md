@@ -1,10 +1,10 @@
-# M09-L02 Exercises: Custom errors and original causes
+# Practice: Custom errors and original causes
 
 > **Exercise path:** Predict → repair → implement. Verify typed causes and stable location messages using local Rust 1.95.0 / Edition 2024.
 
-## Learning goals and order
+## Practice order
 
-Work with the `ConfigError` and `PortProblem` from the lesson. A stable display message serves the user; a wrapped `ParseIntError` serves controlled diagnostics. Keep those responsibilities separate.
+Work with the `ConfigError` and `PortProblem` from this section. A stable display message serves the user; a wrapped `ParseIntError` serves controlled diagnostics. Keep those responsibilities separate.
 
 ## 1. Predict: summary, line, and source
 
@@ -137,7 +137,7 @@ fn main() {
 
 Verify through actual assertions.
 
-## Exercise 4: Verified challenge — error category, location and source chains
+## Practice 4: Verified challenge — error category, location and source chains
 
 Predict the Display, category, and source for `parse_port(12, Some("wide"))` and `parse_port(13, None)`. Run the tests, deliberately make `Error::source` always return None, and identify the failing assertion. Restore the cause chain without changing the stable public message.
 

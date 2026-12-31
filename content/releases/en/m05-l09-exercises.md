@@ -1,14 +1,14 @@
-# M05-L09 Exercises: String and slice APIs, encoding and boundaries
+# Practice: String and slice APIs, encoding and boundaries
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Predict byte length, scalar count and scalar start offsets of "a中é". Compare length and equality of "é" and "e\u{301}".
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement `fn pair(input: &str) -> Option<(&str, &str)>` splitting trimmed text at its first colon. Test "a:b:c", ":", "" and "abc".
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Check get(6..6), get(7..7), get(2..4) and get(4..1) on "a中é". Compare from_utf8, String::from_utf8 and from_utf8_lossy on invalid UTF-8; explain when losing original bytes is acceptable.
 

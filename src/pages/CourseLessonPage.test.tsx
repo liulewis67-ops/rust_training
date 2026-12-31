@@ -29,7 +29,7 @@ it('scrolls to a published lesson section after content renders', async () => {
     await screen.findByRole('heading', {
       name: 'Rust 解决的问题与路线选择',
     })
-    view.rerender(<CourseLessonPage {...props} sectionId="学习目标" />)
+    view.rerender(<CourseLessonPage {...props} sectionId="rust-的语言模型" />)
 
     await waitFor(() =>
       expect(scrollIntoView).toHaveBeenCalledWith({
@@ -37,7 +37,7 @@ it('scrolls to a published lesson section after content renders', async () => {
         block: 'start',
       }),
     )
-    expect(document.getElementById('学习目标')).not.toBeNull()
+    expect(document.getElementById('rust-的语言模型')).not.toBeNull()
   } finally {
     if (original) {
       Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', original)
@@ -128,7 +128,7 @@ it('reads migrated ownership theory as knowledge rather than an engineering jour
       onNavigate={vi.fn()}
     />,
   )
-  await screen.findByText('02 · 知识与原理')
+  await screen.findByText('本页目录')
   expect(screen.queryByLabelText('本模块工程推进路线')).toBeNull()
   expect(
     screen.getByRole('heading', { name: '赋值：从源绑定移到新绑定' }),
@@ -146,7 +146,7 @@ it('exposes semantic prerequisite and practice links in the reader', async () =>
       onNavigate={vi.fn()}
     />,
   )
-  await screen.findByText('知识关联')
+  await screen.findByText('相关章节')
   const navigation = screen.getByLabelText('知识关联导航')
   const links = Array.from(navigation.querySelectorAll('a'))
   expect(links.some((link) => link.hash === '#/courses/m03/l03')).toBe(true)

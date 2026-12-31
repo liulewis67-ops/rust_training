@@ -7,9 +7,14 @@ import type { Route } from '../app/router'
 import type { Progress } from '../features/learning'
 import { useLanguage } from '../features/preferences'
 import { lessonTitle } from '../data/courseText'
+import {
+  bookSectionLabel,
+  bookTitle,
+  publishedBookStats,
+} from '../data/bookCatalog'
 import './learningRecommendations.css'
 
-/** Introduce the learning path and provide a direct route into its course catalog. */
+/** Introduce the published book and provide a direct route into its table of contents. */
 export function HomePage({
   onNavigate,
   progress,
@@ -32,12 +37,13 @@ export function HomePage({
         !progress.completed.includes(`${lesson.moduleId}-${lesson.id}`),
     ) ?? publishedLessons[0]
   const publicLesson = listPublicCourseLessons(language)[0]
-  /** 打开唯一已发布的路线方案页。 */
+  const stats = publishedBookStats()
+  /** Open the published book table of contents. */
   function openTrack(): void {
     onNavigate({ page: 'track', trackSlug: learningTrack.slug })
   }
 
-  /** Open the next published lesson in the main track. */
+  /** Open the next published section in reading order. */
   function openNextLesson(): void {
     if (!nextLesson) return openTrack()
     onNavigate({
@@ -49,7 +55,7 @@ export function HomePage({
 
   return (
     <article className="home-page">
-      <p className="home-eyebrow">RUST BACKEND ENGINEER TRACK</p>
+      <p className="home-eyebrow">RUST LANGUAGE FUNDAMENTALS</p>
       <section className="home-hero">
         <div className="home-hero-copy">
           <p className="home-kicker">
@@ -66,28 +72,28 @@ export function HomePage({
           </h1>
           <p className="home-description">
             {t(
-              '按 8 个阶段、24 个模块系统学习 Rust 工程。在线阅读课程，在本地完成练习与项目。',
-              'Learn Rust engineering through 8 phases and 24 modules. Read lessons online and complete exercises and projects locally.',
+              '先读完已出版的《Rust 语言基础》。正文按篇、章、节连续展开，练习和项目在本地完成。',
+              'Start with the published book, Rust Language Fundamentals. Read parts, chapters, and sections in order, then practice locally.',
             )}
           </p>
           <button className="primary-button home-cta" onClick={openTrack}>
-            {t('浏览课程目录', 'Browse courses')} <ArrowRight size={15} />
+            {t('打开目录', 'Open contents')} <ArrowRight size={15} />
           </button>
         </div>
         <div className="home-route-card">
           <span className="home-card-icon">
             <BookOpen size={17} />
           </span>
-          <p>{t('课程主线', 'Core learning path')}</p>
-          <h2>{t(learningTrack.title, 'Rust Backend Engineer Path')}</h2>
+          <p>{t('已出版', 'Published')}</p>
+          <h2>{t(bookTitle.zh, bookTitle.en)}</h2>
           <span>
             {t(
-              `8 个学习阶段 · 24 个模块 · ${publishedLessons.length} 节已发布课程`,
-              `8 phases · 24 modules · ${publishedLessons.length} published lessons`,
+              `${stats.parts} 篇 · ${stats.chapters} 章 · ${stats.sections} 节`,
+              `${stats.parts} parts · ${stats.chapters} chapters · ${stats.sections} sections`,
             )}
           </span>
           <span className="planned-badge">
-            {t('课程可浏览', 'Browse the curriculum')}
+            {t('可以开始阅读', 'Ready to read')}
           </span>
         </div>
       </section>
@@ -100,40 +106,40 @@ export function HomePage({
           <div>
             <p className="home-kicker">LOCAL STUDY</p>
             <h2 id="home-next-steps-title">
-              {t('从一条清晰的下一步开始', 'Start with a clear next step')}
+              {t('从下一节接着读', 'Continue with the next section')}
             </h2>
           </div>
           <small>
-            {t('主线已自报完成', 'Core lessons marked complete')}{' '}
-            {completedPublished} / {publishedLessons.length}
+            {t('已读完', 'Sections finished')} {completedPublished} /{' '}
+            {publishedLessons.length}
           </small>
         </div>
         <p className="home-next-steps-note">
           {t(
-            '规划阶段不会计作已完成学习；已发布课程可直接阅读，本地记录也不代表平台认证的能力等级。',
-            'Planned phases do not count as completed learning. Published lessons are available to read; local records are not a certification of skill.',
+            '后续卷的规划不会计作已完成阅读；已出版各节可直接打开，本地记录也不代表平台认证的能力等级。',
+            'Planned later volumes do not count as finished reading. Published sections are available now; local records are not a certification of skill.',
           )}
         </p>
         <div className="home-next-step-grid">
           <article className="home-next-step home-next-step-in_progress">
             <span className="home-next-step-status">
-              {t('主线下一课', 'Next core lesson')}
+              {t('下一节', 'Next section')}
             </span>
             <h3>
               {nextLesson
-                ? `${nextLesson.moduleId}-${nextLesson.id} · ${lessonTitle(nextLesson.moduleId, nextLesson.id, language, nextLesson.title)}`
-                : t('已发布课程准备中', 'Published lessons coming soon')}
+                ? `${bookSectionLabel(nextLesson.moduleId, nextLesson.id, language) ?? ''} · ${lessonTitle(nextLesson.moduleId, nextLesson.id, language, nextLesson.title)}`
+                : t('正文准备中', 'The book is still being prepared')}
             </h3>
             <p>
               {t(
-                '按已发布课程的顺序阅读，在自己的电脑上完成练习。',
-                'Read published lessons in order and complete exercises on your computer.',
+                '按目录顺序往下读，并在自己的电脑上完成动手练习。',
+                'Read in contents order and complete the exercises on your computer.',
               )}
             </p>
             <button className="secondary-button" onClick={openNextLesson}>
               {nextLesson
-                ? t('打开课节', 'Open lesson')
-                : t('查看课程目录', 'View catalog')}{' '}
+                ? t('继续阅读', 'Continue reading')
+                : t('查看目录', 'View contents')}{' '}
               <ArrowRight size={13} />
             </button>
           </article>
@@ -158,28 +164,28 @@ export function HomePage({
                   })
                 }
               >
-                {t('打开课节', 'Open lesson')} <ArrowRight size={13} />
+                {t('打开这篇', 'Open this piece')} <ArrowRight size={13} />
               </button>
             </article>
           )}
           <article className="home-next-step home-next-step-no_content">
             <span className="home-next-step-status">
-              {t('路线规划', 'Learning path')}
+              {t('后续卷', 'Later volumes')}
             </span>
             <h3>
               {t(
-                '从 Rust 基础到工程交付',
-                'From Rust basics to engineering delivery',
+                '从语言基础到工程交付',
+                'From language fundamentals to engineering delivery',
               )}
             </h3>
             <p>
               {t(
-                '查看 24 个模块的学习目标，以及尚在准备的课节。',
-                'Explore goals for 24 modules and lessons still in preparation.',
+                '查看尚未写成的后续卷规划。这些内容还不能当作已出版章节。',
+                'See the unpublished later volumes. They are plans, not finished chapters.',
               )}
             </p>
             <button className="secondary-button" onClick={openTrack}>
-              {t('查看路线', 'View path')} <ArrowRight size={13} />
+              {t('查看目录', 'View contents')} <ArrowRight size={13} />
             </button>
           </article>
         </div>
@@ -197,7 +203,7 @@ export function HomePage({
             </h2>
           </div>
           <button className="text-button" onClick={openTrack}>
-            {t('查看阶段', 'View phases')} <ArrowRight size={13} />
+            {t('查看后续卷', 'View later volumes')} <ArrowRight size={13} />
           </button>
         </div>
         <div className="home-pillars">

@@ -164,15 +164,15 @@ function AppContent(): JSX.Element {
   } else {
     page = (
       <section className="utility-page">
-        <h1>{t('未找到课程或页面', 'Page or lesson not found')}</h1>
+        <h1>{t('未找到页面', 'Page not found')}</h1>
         <p>
           {t(
-            '该链接不存在，课程可能尚未发布。',
-            'This link does not exist, or the lesson has not been published.',
+            '该链接不存在，对应章节可能尚未出版。',
+            'This link does not exist, or the section has not been published.',
           )}
         </p>
         <button className="primary-button" onClick={openCourseCatalog}>
-          {t('返回课程目录', 'Back to course catalog')}
+          {t('返回目录', 'Back to contents')}
         </button>
       </section>
     )

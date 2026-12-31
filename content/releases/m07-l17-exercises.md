@@ -1,14 +1,14 @@
-# M07-L17 练习：常用 Trait 契约：Default、Debug、Display 与 ToString
+# 动手：常用 Trait 契约：Default、Debug、Display 与 ToString
 
-## 练习一：先预测
+## 动手一：先预测
 
 判断一个仅允许非零编号的类型是否应有 Default；为什么 Debug 不等于 Display？
 
-## 练习二：实现
+## 动手二：实现
 
 为泛型空槽手写无多余约束的 Default，定义一个具有明确文本契约的 Display。
 
-## 练习三：边界
+## 动手三：边界
 
 测试无 Default 元素、枚举缺省分支、敏感字段脱敏和 Debug-only 类型不能使用 {} 的 E0277。
 

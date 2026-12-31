@@ -46,16 +46,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
     document.title =
       language === 'zh'
-        ? 'rust.path · Rust 工程学习'
-        : 'rust.path · Learn Rust Engineering'
+        ? 'rust.path · Rust 语言基础'
+        : 'rust.path · Rust Language Fundamentals'
     const description = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
     )
     if (description)
       description.content =
         language === 'zh'
-          ? '面向开发者的开源 Rust 工程课程，在浏览器阅读，在本地完成练习。'
-          : 'Open source Rust engineering courses. Read in your browser and practice locally.'
+          ? '面向开发者的开源 Rust 技术书，在浏览器阅读，在本地完成练习。'
+          : 'An open source Rust book. Read in your browser and practice locally.'
   }, [language])
 
   return (

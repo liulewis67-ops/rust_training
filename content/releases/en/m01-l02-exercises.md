@@ -1,26 +1,26 @@
-# M01-L02 Exercises: rustup, Cargo, editions and project layout
+# Practice: rustup, Cargo, editions and project layout
 
-These are self-assessed local exercises. Record your prediction before opening the reference notes. No hosted grader or automatic score is available.
+Write your answers first, then open the reference answers to check for gaps.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Does edition = "2024" prove that this machine is using rustc 1.95.0?
 
 **Acceptance:** Give the expected result, the relevant Rust rule, and one reason an alternative answer would be wrong.
 
-## Exercise 2: Diagnose or repair
+## Practice 2: Diagnose or repair
 
 Contrast a missing toolchain, a wrong working directory and stale dependency resolution.
 
 **Acceptance:** Reproduce the error or counterexample when applicable. Describe the minimal correction, not a workaround that deletes a business requirement.
 
-## Exercise 3: Implement and verify
+## Practice 3: Implement and verify
 
 In a clean folder record rustc --version, cargo --version, rustup show active-toolchain and the Cargo manifest before running cargo check.
 
 **Acceptance:** Actual command outputs and a reproducible cargo check result, not a claim that the environment is correct.
 
-## Exercise 4: Verified transfer — Toolchain, Edition and Cargo metadata have different roles
+## Practice 4: Verified transfer — Toolchain, Edition and Cargo metadata have different roles
 
 Run `rustc +1.95.0 --version` and Cargo metadata for this sample package. Identify the toolchain, package version, and Edition separately; change the package version in a private copy and predict what metadata changes. Document a reproducible environment without deleting the lockfile to hide a problem.
 

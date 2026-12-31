@@ -1,26 +1,26 @@
-# M05-L02 Exercises: Borrow ranges and non-lexical lifetimes
+# Practice: Borrow ranges and non-lexical lifetimes
 
 Self-assessment only: the website does not compile your solutions or award a score.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 If a Vec element is last read before push, must its reference remain active until the end of the block?
 
 Identify the owner, references, and expected compiler or runtime outcome.
 
-## Exercise 2: Repair
+## Practice 2: Repair
 
 Do not treat NLL as permission to ignore still-active aliases.
 
 Demonstrate the unsafe or rejected boundary in a minimal reproducer, then repair it without deleting requirements.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Move only one println call after push, compare compilation with the earlier program and explain the difference.
 
 **Acceptance evidence:** Save before/after diagnostics and identify the exact last read that keeps the shared borrow live.
 
-## Exercise 4: Verified challenge — last borrow use and E0502
+## Practice 4: Verified challenge — last borrow use and E0502
 
 Mark the element borrow's last use. Compare passing `m05::` tests with E0502, then repair by reading first, storing an index for a later fresh lookup, or cloning an owned snapshot. Discuss allocations and when saved indices require revalidation.
 

@@ -1,6 +1,7 @@
 import type { JSX } from 'react'
 import { knowledgeRelations } from '../data/knowledgeRelations'
 import { lessonTitle } from '../data/courseText'
+import { bookSectionLabel } from '../data/bookCatalog'
 import { useLanguage } from '../features/preferences'
 
 /** Keep prerequisite reading, optional previews and practice distinct. */
@@ -15,11 +16,11 @@ export function KnowledgeRelations({
   const relations = knowledgeRelations(moduleId, lessonId)
   const groups = [
     {
-      title: t('先修知识', 'Prerequisite knowledge'),
+      title: t('先读', 'Read first'),
       lessons: relations.prerequisites,
     },
     {
-      title: t('后续知识', 'Dependent knowledge'),
+      title: t('接着读', 'Read next'),
       lessons: relations.followUps,
     },
     {
@@ -27,7 +28,7 @@ export function KnowledgeRelations({
       lessons: relations.laterReading,
     },
     {
-      title: t('综合实践', 'Integrated practice'),
+      title: t('章末实践', 'Chapter practice'),
       lessons: relations.practiceLessons,
     },
   ].filter((group) => group.lessons.length > 0)
@@ -38,11 +39,11 @@ export function KnowledgeRelations({
     <details className="course-reader-support-master">
       <summary>
         <span>
-          <strong>{t('知识关联', 'Knowledge connections')}</strong>
+          <strong>{t('相关章节', 'Related sections')}</strong>
           <small>
             {t(
-              '按需复习先修知识，或继续阅读关联章节，不限制学习顺序。',
-              'Review prerequisites or explore related lessons without locking your learning order.',
+              '可以先读前面的章节，或接着读后面的内容，阅读顺序不被锁住。',
+              'You can reread earlier sections or continue to related ones. Reading order is not locked.',
             )}
           </small>
         </span>
@@ -60,7 +61,9 @@ export function KnowledgeRelations({
                   key={`${lesson.moduleId}-${lesson.id}`}
                   href={`#/courses/${lesson.moduleId.toLowerCase()}/${lesson.id.toLowerCase()}`}
                 >
-                  {lesson.moduleId}-{lesson.id} ·{' '}
+                  {bookSectionLabel(lesson.moduleId, lesson.id, language) ??
+                    `${lesson.moduleId}-${lesson.id}`}{' '}
+                  ·{' '}
                   {lessonTitle(
                     lesson.moduleId,
                     lesson.id,

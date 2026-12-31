@@ -1,14 +1,14 @@
-# M09-L07 Exercises: Option and Result composition
+# Practice: Option and Result composition
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Predict transpose for None, Some(Ok(5)) and Some(Err("bad")).
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Parse optional numeric text into Result<Option<u32>, ParseIntError>, retaining malformed-input causes.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Count fallback construction with Cell, comparing unwrap_or and unwrap_or_else; then preserve String ownership with as_ref.
 

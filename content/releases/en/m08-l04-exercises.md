@@ -1,26 +1,26 @@
-# M08-L04 Exercises: map, filter, fold, collect and laziness
+# Practice: map, filter, fold, collect and laziness
 
 These public exercises are for local, self-assessed Rust practice. They do not submit code to a hosted grader.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Will an unconsumed map closure increment a counter once for each input?
 
 Write down the expected item types or return values before running the code.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Drop an unused map and show zero side effects; use for/for_each when the operation exists only for side effects.
 
 Reproduce one incorrect behavior or compiler diagnostic and explain why the naive fix fails.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Combine filter, map and collect, then write a fold whose empty input result is explicit.
 
 **Acceptance evidence:** Test empty, all-negative and mixed collections and compare closure call counts before/after consumption.
 
-## Exercise 4: Verified challenge — lazy iterators and measured calls
+## Practice 4: Verified challenge — lazy iterators and measured calls
 
 Predict the callback count before consumption, after collect, and on empty input. Run the tests, remove the consumer and observe the violated output contract. Repair with map+collect and with a for loop; compare their intent. Do not treat absence of panic as success.
 

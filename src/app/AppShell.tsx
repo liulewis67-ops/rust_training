@@ -149,7 +149,7 @@ export function AppShell({
         {hasLegacyWorkspace && (
           <button
             className="icon-button mobile-menu"
-            aria-label={t('打开课程目录', 'Open course catalog')}
+            aria-label={t('打开目录', 'Open contents')}
             aria-expanded={drawer}
             aria-controls="course-sidebar"
             onClick={() => {
@@ -204,7 +204,7 @@ export function AppShell({
               return nav({ page: 'track', trackSlug: 'rust-backend' })
             }}
           >
-            {t('课程目录', 'Courses')}
+            {t('目录', 'Contents')}
           </button>
           <button
             className={route.page === 'search' ? 'selected' : ''}
@@ -318,14 +318,14 @@ export function AppShell({
             tabIndex={-1}
             role={drawer ? 'dialog' : undefined}
             aria-modal={drawer || undefined}
-            aria-label={t('课程目录', 'Course catalog')}
+            aria-label={t('目录', 'Contents')}
             className={`sidebar ${drawer ? 'drawer-open' : ''}`}
           >
             <div className="drawer-head">
               <span>{t('学习路线', 'Learning path')}</span>
               <button
                 className="icon-button"
-                aria-label={t('关闭课程目录', 'Close course catalog')}
+                aria-label={t('关闭目录', 'Close contents')}
                 onClick={() => {
                   // 关闭移动端课程目录。
                   return setDrawer(false)
@@ -360,7 +360,7 @@ export function AppShell({
               </div>
             </div>
             <div className="section-label">
-              {t('课程目录', 'Course catalog')}{' '}
+              {t('目录', 'Contents')}{' '}
               <button
                 onClick={() => {
                   // 切换目录展开状态。
@@ -452,7 +452,7 @@ export function AppShell({
         {hasLegacyWorkspace && drawer && (
           <button
             className="drawer-scrim"
-            aria-label={t('关闭课程目录', 'Close course catalog')}
+            aria-label={t('关闭目录', 'Close contents')}
             onClick={() => {
               // 点击遮罩关闭目录。
               return setDrawer(false)

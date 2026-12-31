@@ -1,20 +1,20 @@
-# M07-L01 Exercises: Generics and trait bounds
+# Practice: Generics and trait bounds
 
 These are local practice and self-assessment tasks, not hosted graded exercises.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Does a function declared with <T> automatically support the > operator on T?
 
 List the exact trait or domain constraint involved.
 
-## Exercise 2: Repair
+## Practice 2: Repair
 
 Pass a type lacking the required comparison trait and save the compiler error; avoid unrelated Clone bounds.
 
 Reproduce the failing type/behavior and select the smallest repair preserving the API's purpose.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Extract a shared selection function, add its real comparison bound and test two concrete types.
 

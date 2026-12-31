@@ -1,26 +1,26 @@
-# M04-L01 Exercises: Owner, scope and Drop
+# Practice: Owner, scope and Drop
 
 Complete each exercise locally and review the public explanations only afterward.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 In a nested scope, when do three named resources run their Drop handlers?
 
 Explain the ownership state and which bindings remain valid.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Move one resource to another owner and ensure the old binding is not counted as another drop.
 
 Reproduce the compiler diagnostic where relevant. Do not remove a required output or add a blanket clone merely to pass compilation.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Predict event order by hand and add a third resource to the example before running it.
 
 **Acceptance:** Provide scope diagrams and actual output, distinguishing bindings from resource lifetimes.
 
-## Exercise 4: Verified transfer — Scope exit, destruction order and explicit drop
+## Practice 4: Verified transfer — Scope exit, destruction order and explicit drop
 
 Predict the order of an outer owner and two inner owners, run both tests, and reproduce E0040. Use `std::mem::drop` to release one value early; verify that its cleanup callback is not repeated and explain why a direct trait-method call is prohibited.
 

@@ -1,20 +1,20 @@
-# M06-L01 Exercises: Reference validity and lifetime relationships
+# Practice: Reference validity and lifetime relationships
 
 Complete the exercises locally; these explanations are public self-review material, not a hosted grader.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Can changing the result to &'static str rescue a reference into a local String?
 
 Write the expected borrow/owner relationship before compiling.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Do not use Box::leak to make a normal data-flow design appear valid.
 
 Reproduce the shortest failing case and identify why extending a lifetime annotation alone is not a fix.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Reproduce the compiler error, then return an owned String or a slice of caller-owned input as appropriate.
 

@@ -1,14 +1,14 @@
-# M07-L09 Exercises: Trait implementations, coherence and orphan rules
+# Practice: Trait implementations, coherence and orphan rules
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Classify local trait/foreign type, foreign trait/local type and foreign trait/foreign type relationships.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Define a local trait with Display as supertrait and a default method; implement it for a local wrapper.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Add a blanket impl and overlapping u32 impl; record E0119 and explain uncovered parameters in E0210.
 

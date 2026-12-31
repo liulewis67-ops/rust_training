@@ -1,14 +1,14 @@
-# M07-L10 Exercises: Static dispatch, impl Trait and lifetime capture
+# Practice: Static dispatch, impl Trait and lifetime capture
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Compare fn f(a: impl Display, b: impl Display) with a shared T.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Return impl Display, then use use<> for a usize result independent of input borrowing.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Return two concrete types or drop input captured by default in Edition 2024; observe E0308 and E0597.
 

@@ -1,26 +1,26 @@
-# M06-L02 Exercises: Function lifetime annotations and elision
+# Practice: Function lifetime annotations and elision
 
 Complete the exercises locally; these explanations are public self-review material, not a hosted grader.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Does fn choose(a: &str, b: &str) -> &str automatically use the longer-lived argument?
 
 Write the expected borrow/owner relationship before compiling.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Try using the result after the source value is gone; record the rejection instead of simply changing the lifetime name.
 
 Reproduce the shortest failing case and identify why extending a lifetime annotation alone is not a fix.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Write an explicit named-lifetime signature for the selection policy and test inputs with different scopes.
 
 **Acceptance evidence:** Provide two valid calling patterns and one rejected escaping-borrow case.
 
-## Exercise 4: Verified challenge — borrow provenance and E0106
+## Practice 4: Verified challenge — borrow provenance and E0106
 
 Run the test where the query dies but the source text stays alive. Explain the returned borrow's provenance. Compile the two-input ambiguous signature for E0106; fix once for a left-only return and again for either source. Explain what lifetime names do not change.
 

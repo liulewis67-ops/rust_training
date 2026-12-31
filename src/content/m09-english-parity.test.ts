@@ -71,7 +71,7 @@ describe('M09 English translation and error contracts', () => {
       const source = chinese[`../../content/releases/${id}.md`]
       const translated = english[`../../content/releases/en/${id}.md`]
       expect(source).toBeDefined()
-      expect(translated).toMatch(new RegExp(`^# ${id.toUpperCase()}:`))
+      expect(translated).toMatch(/^# (?!M09-L)/)
       expect(translated).toContain('## Sources')
       expect(translated).toContain('Java / Go comparison')
       if (Number(id.slice(-2)) <= 4 || id === 'm09-l07') {
@@ -105,9 +105,7 @@ describe('M09 English translation and error contracts', () => {
         chineseExercises[`../../content/releases/${id}-exercises.md`]
       const translated =
         englishExercises[`../../content/releases/en/${id}-exercises.md`]
-      expect(translated).toMatch(
-        new RegExp(`^# ${id.toUpperCase()} Exercises:`),
-      )
+      expect(translated).toMatch(/^# Practice:/)
       expect(translated).toContain('## Reference answers')
       expect(translated).toContain('## Self-check list')
       expect(translated).toContain('## Sources')
@@ -151,7 +149,7 @@ describe('M09 English translation and error contracts', () => {
       const en = await loadCourseLesson('M09', lessonId, 'en')
       expect(en?.translationComplete).toBe(true)
       expect(en?.content).not.toBe(zh?.content)
-      expect(en?.content).toMatch(new RegExp(`^# M09-${lessonId}:`))
+      expect(en?.content).toMatch(/^# (?!M09-L)/)
       expect(en?.exercises).toHaveLength(i <= 4 || i === 7 ? 1 : 0)
     }
   })

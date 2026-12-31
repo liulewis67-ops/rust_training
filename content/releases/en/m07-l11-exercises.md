@@ -1,14 +1,14 @@
-# M07-L11 Exercises: Trait objects, dyn compatibility and upcasting
+# Practice: Trait objects, dyn compatibility and upcasting
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Classify generic methods, associated constants, ordinary associated types and GATs.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement a base and subtrait and upcast borrowed and boxed objects.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Remove helper's Self: Sized restriction and record E0038.
 

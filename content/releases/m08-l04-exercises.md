@@ -1,4 +1,4 @@
-# M08-L04 练习：map/filter/fold、collect 与惰性
+# 动手：map/filter/fold、collect 与惰性
 
 ## 1. 修复：map 没有运行
 
@@ -47,7 +47,7 @@ fn main() {
 
 ## 3. 设计评审：副作用还是数据转换
 
-审查课程中的错误方案：map closure 调用 output.push(value * 2)，然后直接检查 output。回答：
+审查下面的错误方案：map closure 调用 output.push(value * 2)，然后直接检查 output。回答：
 
 1. 为什么它编译后仍没有转换任何元素？
 2. 若调用方需要一个新 Vec，应该如何写？如果只需要打印每个值，应该用 map 吗？

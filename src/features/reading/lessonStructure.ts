@@ -43,7 +43,7 @@ export function lessonSupplementKind(
   )
     return 'advanced'
   if (
-    /^(实证化实验验收|独立交付与边界验收|独立毕业验收|分阶段验收|自查清单|自查用例|检验理解|公开检查|公开测试|起始快照中的预期故障|重置与验收边界|重置与发布边界|完成与重置|提交证据|提交时附带说明|实证化|evidence-based acceptance|independent delivery|independent graduation|graduation acceptance|staged acceptance|self-check|self-test|public checks|public test|reset and|completion and reset|submission evidence|evidence to submit|check your understanding)/i.test(
+    /^(实证化实验验收|独立交付与边界验收|独立交付验收|独立毕业验收|分阶段验收|自查清单|自查用例|检验理解|公开检查|公开测试|起始快照中的预期故障|重置与验收边界|重置与发布边界|完成与重置|提交证据|提交时附带说明|实证化|evidence-based acceptance|independent delivery|independent chapter-check|independent graduation|chapter-check acceptance|graduation acceptance|staged acceptance|self-check|self-test|public checks|public test|reset and|completion and reset|submission evidence|evidence to submit|check your understanding)/i.test(
       heading,
     )
   )
@@ -77,7 +77,7 @@ function sectionKind(title: string | null): LessonSectionKind {
     return 'reference'
   }
   if (
-    /^(本地练习|练习|检验理解|检验|实践|实验|检查|自查|分阶段验收|先预测|代码验证|本地操作|公开检查|公开参考|参考实现|起点与观察|完成与重置|提交说明|重置与验收|任务|独立任务|公开行为契约|行为契约|分层提示|提示|复盘|自测|本节小结|任务拆解|分阶段|训练|分层|设计检查|local practice|practice|exercise|lab|check|review|summary|hints|progressive hints|staged acceptance|self-check|work through the lab|predict before implementing|predict unicode|fixed presentation contract|input and output contract|design notes to submit|publication and environment|reset and publication boundary|assessment instructions)/i.test(
+    /^(动手|本地练习|练习|检验理解|检验|实践|实验|检查|自查|分阶段验收|先预测|代码验证|本地操作|公开检查|公开参考|参考实现|起点与观察|完成与重置|提交说明|重置与验收|任务|独立任务|公开行为契约|行为契约|分层提示|提示|复盘|自测|本节小结|任务拆解|分阶段|训练|分层|设计检查|local practice|practice|exercise|lab|check|review|summary|hints|progressive hints|staged acceptance|self-check|work through the lab|predict before implementing|predict unicode|fixed presentation contract|input and output contract|design notes to submit|publication and environment|reset and publication boundary|assessment instructions)/i.test(
       title,
     )
   ) {

@@ -78,8 +78,8 @@ export function ReviewPage({
           <h1>{t('薄弱点复习', 'Review weak areas')}</h1>
           <p>
             {t(
-              '从已完成的互动课程中抽取与你的薄弱知识点相关的练习。',
-              'Practice weak topics from interactive lessons you have completed.',
+              '从已读完的互动内容中抽取与你的薄弱知识点相关的练习。',
+              'Practice weak topics from interactive pages you have finished.',
             )}
           </p>
         </div>
@@ -106,7 +106,7 @@ export function ReviewPage({
         <section className="exercise-card review-exercise">
           <div className="exercise-eyebrow">
             <span className="exercise-dot" />
-            {t('来自第', 'From lesson')}{' '}
+            {t('来自第', 'From section')}{' '}
             {String(entry.lesson.order).padStart(2, '0')} ·{' '}
             {legacyLessonTitle(entry.lesson.id, language, entry.lesson.title)}
           </div>
@@ -153,7 +153,7 @@ export function ReviewPage({
                 return onNavigate(entry.lesson)
               }}
             >
-              {t('查看原课程', 'View original lesson')} <ArrowRight size={13} />
+              {t('回到原文', 'View original section')} <ArrowRight size={13} />
             </button>
           </div>
         </section>
@@ -175,13 +175,12 @@ export function ReviewPage({
           </h2>
           <p>
             {t(
-              'M01 的开放练习和公开答案在对应课节中自查；已有互动练习的错题仍会在这里出现。',
-              'Check M01 open exercises and public answers in their lessons. Missed interactive questions will appear here.',
+              '第 1 章的开放练习和公开答案在对应节中自查；已有互动练习的错题仍会在这里出现。',
+              'Check Chapter 1 open exercises and public answers in their sections. Missed interactive questions will appear here.',
             )}
           </p>
           <button className="primary-button" onClick={onOpenCatalog}>
-            {t('查看已发布课程', 'View published lessons')}{' '}
-            <ArrowRight size={14} />
+            {t('查看目录', 'View contents')} <ArrowRight size={14} />
           </button>
         </div>
       )}

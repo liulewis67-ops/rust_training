@@ -1,15 +1,21 @@
 import type { JSX } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react'
-import { courseModules, coursePhases } from '../data/courseCatalog'
-import { learningTrack } from '../data/learningTrack'
+import { courseModules } from '../data/courseCatalog'
 import { getPublicCourse, listPublicCourseLessons } from '../data/publicCourse'
 import type { Route } from '../app/router'
-import { moduleText, phaseText } from '../data/courseText'
+import { moduleText } from '../data/courseText'
 import { catalogLessonGroups } from '../data/courseCatalogGroups'
+import {
+  bookParts,
+  bookTitle,
+  chapterTitle,
+  isPublishedBookModule,
+  publishedBookStats,
+} from '../data/bookCatalog'
 import { CourseModuleLessons } from './CourseModuleLessons'
 import { useLanguage } from '../features/preferences'
 
-/** Browse every phase, module, and lesson in the authored Rust learning track. */
+/** Browse the published book and the unpublished later volumes. */
 export function TrackPage({
   onNavigate,
 }: {
@@ -20,6 +26,10 @@ export function TrackPage({
   const publishedLessons = listPublicCourseLessons(language)
   const groups = catalogLessonGroups(
     courseModules.flatMap((module) => module.lessons),
+  )
+  const stats = publishedBookStats()
+  const laterModules = courseModules.filter(
+    (module) => !isPublishedBookModule(module.id),
   )
 
   /** Return to the platform home page. */
@@ -33,29 +43,30 @@ export function TrackPage({
         <ArrowLeft size={13} /> {t('首页', 'Home')}
       </button>
       <header className="track-heading">
-        <p className="home-eyebrow">COURSE CATALOG · RUST BACKEND</p>
-        <h1>{t(learningTrack.title, 'Rust Backend Engineer Path')}</h1>
+        <p className="home-eyebrow">CONTENTS · RUST LANGUAGE FUNDAMENTALS</p>
+        <h1>{t(bookTitle.zh, bookTitle.en)}</h1>
         <p>
           {t(
-            '按知识领域浏览已发布理论与综合实践；尚未发布的进阶课节只作为路线规划展示。',
-            'Browse published theory and integrated practice by knowledge area. Unpublished advanced lessons are shown only as roadmap plans.',
+            '按篇、章、节阅读已出版正文。尚未写成的后续卷只作为规划展示。',
+            'Read the published book by part, chapter, and section. Later volumes appear only as plans.',
           )}
         </p>
         <div className="track-meta">
           <span>
-            <BookOpen size={14} /> {t('8 个学习阶段', '8 learning phases')}
+            <BookOpen size={14} />{' '}
+            {t(`${stats.parts} 篇`, `${stats.parts} parts`)}
           </span>
-          <span>{t('24 个模块', '24 modules')}</span>
+          <span>{t(`${stats.chapters} 章`, `${stats.chapters} chapters`)}</span>
           <span>
             {t(
-              `${groups.theory.length} 节理论`,
-              `${groups.theory.length} theory lessons`,
+              `${groups.theory.length} 节正文`,
+              `${groups.theory.length} sections`,
             )}
           </span>
           <span>
             {t(
-              `${groups.practice.length} 节实践`,
-              `${groups.practice.length} practice lessons`,
+              `${groups.practice.length} 节章末实践`,
+              `${groups.practice.length} chapter practices`,
             )}
           </span>
         </div>
@@ -66,14 +77,14 @@ export function TrackPage({
         aria-labelledby="published-course-title"
       >
         <div>
-          <p className="home-eyebrow">PUBLISHED COURSE</p>
+          <p className="home-eyebrow">SUPPLEMENT</p>
           <h2 id="published-course-title">
-            {t('已发布课件', 'Published course pack')}
+            {t('附录练习', 'Supplementary exercises')}
           </h2>
           <p>
             {t(
-              '只有明确列入公开清单的课节会出现在这里。',
-              'Only lessons explicitly listed in the public manifest appear here.',
+              '只有明确列入公开清单的专题会出现在这里。',
+              'Only pieces explicitly listed in the public manifest appear here.',
             )}
           </p>
         </div>
@@ -100,50 +111,53 @@ export function TrackPage({
         ) : (
           <p>
             {t(
-              '首批 Markdown 课程仍在准备中。',
-              'The first Markdown lessons are still in preparation.',
+              '附录练习仍在准备中。',
+              'Supplementary exercises are still in preparation.',
             )}
           </p>
         )}
       </section>
 
       <ol className="track-phase-list course-phase-list">
-        {coursePhases.map((phase, index) => {
-          const modules = courseModules.filter(
-            (module) => module.phaseId === phase.id,
+        {bookParts.map((part) => {
+          const modules = courseModules.filter((module) =>
+            (part.chapters as readonly string[]).includes(module.id),
           )
           return (
-            <li className="track-phase course-phase" key={phase.id}>
+            <li className="track-phase course-phase" key={part.id}>
               <div className="phase-marker" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
+                {String(part.number).padStart(2, '0')}
               </div>
               <section className="phase-content">
                 <div className="phase-title-row">
                   <div>
                     <span className="phase-code">
-                      {phase.id} · {phase.moduleRange}
+                      {t(`第 ${part.number} 篇`, `Part ${part.number}`)}
                     </span>
-                    <h2>
-                      {phaseText(phase.id, language, 'title', phase.title)}
-                    </h2>
+                    <h2>{part.title[language]}</h2>
                   </div>
-                  <span className="phase-duration">
-                    {t(`约 ${phase.hours} 小时`, `About ${phase.hours} hours`)}
-                  </span>
                 </div>
-                <p>{phaseText(phase.id, language, 'outcome', phase.outcome)}</p>
                 <div className="course-module-list">
                   {modules.map((module) => (
-                    <details className="course-module" key={module.id}>
+                    <details className="course-module" key={module.id} open>
                       <summary>
-                        <span className="course-module-id">{module.id}</span>
+                        <span className="course-module-id">
+                          {t(
+                            `第 ${Number(module.id.slice(1))} 章`,
+                            `Ch. ${Number(module.id.slice(1))}`,
+                          )}
+                        </span>
                         <span className="course-module-title">
                           <strong>
-                            {moduleText(
+                            {chapterTitle(
                               module.id,
                               language,
-                              'title',
-                              module.title,
+                              moduleText(
+                                module.id,
+                                language,
+                                'title',
+                                module.title,
+                              ),
                             )}
                           </strong>
                           <small>
@@ -158,7 +172,7 @@ export function TrackPage({
                         <span className="course-module-count">
                           {t(
                             `${module.lessons.length} 节`,
-                            `${module.lessons.length} lessons`,
+                            `${module.lessons.length} sections`,
                           )}
                         </span>
                       </summary>
@@ -174,6 +188,43 @@ export function TrackPage({
           )
         })}
       </ol>
+
+      <section
+        className="published-course-section"
+        aria-labelledby="later-volumes-title"
+      >
+        <div>
+          <p className="home-eyebrow">LATER VOLUMES</p>
+          <h2 id="later-volumes-title">{t('后续卷规划', 'Later volumes')}</h2>
+          <p>
+            {t(
+              '这些主题尚未写成可阅读正文，不能当作已经出版的章节。',
+              'These topics are not yet written as readable chapters.',
+            )}
+          </p>
+        </div>
+        <div className="course-module-list">
+          {laterModules.map((module) => (
+            <details className="course-module" key={module.id}>
+              <summary>
+                <span className="course-module-id">{module.id}</span>
+                <span className="course-module-title">
+                  <strong>
+                    {moduleText(module.id, language, 'title', module.title)}
+                  </strong>
+                  <small>
+                    {moduleText(module.id, language, 'outcome', module.outcome)}
+                  </small>
+                </span>
+                <span className="course-module-count">
+                  {t('尚未出版', 'Unpublished')}
+                </span>
+              </summary>
+              <CourseModuleLessons module={module} onNavigate={onNavigate} />
+            </details>
+          ))}
+        </div>
+      </section>
     </article>
   )
 }
