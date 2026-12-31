@@ -106,7 +106,7 @@ it('响应历史导航及未知页面恢复', async () => {
   })
   expect(screen.getByRole('heading', { name: '未找到页面' })).toBeTruthy()
   await user.click(screen.getByRole('button', { name: '返回目录' }))
-  expect(window.location.hash).toBe('#/tracks/rust-backend')
+  expect(window.location.hash).toBe('#/')
 })
 
 // 移动目录支持键盘关闭，并恢复触发按钮的焦点。
@@ -168,30 +168,23 @@ it('保存深浅主题偏好', async () => {
   expect(localStorage.getItem('rust-path:theme')).toBe('light')
 })
 
-// 新首页只展示方案，不沿用旧版未核验课程的完成进度。
-it('展示规划中的学习路线而不显示旧课程完成数', () => {
+// 打开站点就是本书，不再经过平台首页或后续卷规划。
+it('打开页面就是书籍目录', () => {
   render(<App />)
 
-  expect(
-    screen.getByRole('heading', {
-      name: '从 Rust 基础，走到可交付的后端服务。',
-    }),
-  ).toBeTruthy()
-  expect(screen.getByText(/后续卷的规划不会计作已完成阅读/)).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Rust 语言基础' })).toBeTruthy()
+  expect(screen.getByText('3 篇')).toBeTruthy()
+  expect(screen.queryByText('后续卷规划')).toBeNull()
+  expect(screen.queryByText('LEARN BY BUILDING')).toBeNull()
+  expect(screen.queryByRole('button', { name: '首页' })).toBeNull()
   expect(screen.queryByText(/\/ 36 节课/)).toBeNull()
   expect(screen.queryByRole('navigation', { name: 'Rust 学习路线' })).toBeNull()
 })
 
-it('首页下一课进入已发布的 M01 主线', async () => {
+it('从书籍目录开始阅读进入第一节', async () => {
   const user = userEvent.setup()
   render(<App />)
-  const mainTrackCard = screen.getByText('下一节').closest('article')
-  expect(mainTrackCard).toBeTruthy()
-  await user.click(
-    within(mainTrackCard as HTMLElement).getByRole('button', {
-      name: /继续阅读/,
-    }),
-  )
+  await user.click(screen.getByRole('button', { name: /开始阅读/ }))
   expect(window.location.hash).toBe('#/courses/m01/l01')
   expect(
     await screen.findByRole('heading', { name: 'Rust 解决的问题与路线选择' }),
@@ -206,7 +199,7 @@ it('学习进度只用已发布主线课节作分母', async () => {
   await user.click(screen.getByRole('button', { name: '进度' }))
   expect(screen.getByText('已出版各节')).toBeTruthy()
   expect(screen.getByText('第 1 章 · 起步与开发循环')).toBeTruthy()
-  expect(screen.getByText('公开专题')).toBeTruthy()
+  expect(screen.queryByText('公开专题')).toBeNull()
   expect(
     screen.getByText(`/ ${publicManifest.markdown_lessons.length}`),
   ).toBeTruthy()
@@ -219,7 +212,7 @@ it('空复习页引导到公开课程目录', async () => {
   render(<App />)
   expect(screen.queryByRole('navigation', { name: 'Rust 学习路线' })).toBeNull()
   await user.click(screen.getByRole('button', { name: '查看目录' }))
-  expect(window.location.hash).toBe('#/tracks/rust-backend')
+  expect(window.location.hash).toBe('#/')
 })
 
 // Only the full course reader uses the expanded reading measure.
@@ -240,34 +233,31 @@ it('keeps the regular width for the course catalog', () => {
   expect(main?.classList.contains('main-content-course')).toBe(false)
 })
 
-// 课程目录展示完整路线规划，当前所有课节均有公开内容。
-it('打开课程目录并显示完整公开课程', async () => {
-  const user = userEvent.setup()
+// 旧目录地址仍打开同一本书，且不再展示后续卷规划。
+it('打开旧目录地址仍显示本书', () => {
+  window.history.replaceState({}, '', '/#/tracks/rust-backend')
   render(<App />)
 
-  await user.click(screen.getByRole('button', { name: '打开目录' }))
-
-  expect(window.location.hash).toBe('#/tracks/rust-backend')
   expect(screen.getByRole('heading', { name: 'Rust 语言基础' })).toBeTruthy()
   expect(screen.getByText('3 篇')).toBeTruthy()
-  expect(screen.getAllByText('尚未出版').length).toBeGreaterThan(0)
-  expect(screen.getByText('后续卷规划')).toBeTruthy()
+  expect(screen.queryByText('尚未出版')).toBeNull()
+  expect(screen.queryByText('后续卷规划')).toBeNull()
+  expect(screen.queryByText('附录练习')).toBeNull()
 })
 
-// Explicitly published content is reachable from the catalog without search.
-it('课程目录列出清单中的公开课节', async () => {
+// Published book sections are reachable from the contents without search.
+it('书籍目录列出已出版章节', async () => {
   const user = userEvent.setup()
   render(<App />)
-  await user.click(screen.getByRole('button', { name: '打开目录' }))
   await user.click(
-    screen.getByRole('button', { name: /借用文本并安全返回切片/ }),
+    screen.getByRole('button', {
+      name: /第 1.1 节.*Rust 解决的问题与路线选择/,
+    }),
   )
 
-  expect(window.location.hash).toBe(
-    '#/public-lessons/borrowed-text-first-token',
-  )
+  expect(window.location.hash).toBe('#/courses/m01/l01')
   expect(
-    await screen.findByRole('heading', { name: '返回文本中的第一个单词' }),
+    await screen.findByRole('heading', { name: 'Rust 解决的问题与路线选择' }),
   ).toBeTruthy()
 })
 
@@ -282,11 +272,14 @@ it('搜索中文词与错误码并可恢复空结果', async () => {
   })
   await user.type(input, 'E0382')
 
-  const ownershipResult = await screen.findByRole('link', {
-    name: /所有权 Ownership/,
-  })
-  expect(ownershipResult.getAttribute('href')).toBe('#/lesson/ownership')
-  expect(screen.getByText('E0382：值被移动后再次使用')).toBeTruthy()
+  const ownershipResult = (
+    await screen.findAllByRole('link', {
+      name: /第 4 章/,
+    })
+  )[0]
+  expect(ownershipResult.getAttribute('href')).toMatch(/^#\/courses\/m04\//)
+  expect(screen.queryByText(/M04 ·/)).toBeNull()
+  expect(screen.queryByText('所有权 Ownership')).toBeNull()
 
   await user.clear(input)
   await user.type(input, 'unknown-search-term')
@@ -295,8 +288,8 @@ it('搜索中文词与错误码并可恢复空结果', async () => {
   expect(screen.getByRole('heading', { name: 'Rust 语言基础' })).toBeTruthy()
 })
 
-// A search result for a manifest-published pack opens in the unified hash reader.
-it('从公开课包搜索结果进入课程阅读页', async () => {
+// A search result for a published book section opens in the book reader.
+it('从搜索结果进入书籍章节', async () => {
   const user = userEvent.setup()
   render(<App />)
 
@@ -307,16 +300,13 @@ it('从公开课包搜索结果进入课程阅读页', async () => {
     }),
     '切片',
   )
-  await user.click(
-    await screen.findByRole('link', { name: /返回文本中的第一个单词/ }),
-  )
+  const sliceResult = (
+    await screen.findAllByRole('link', { name: /第 5 章/ })
+  )[0]
+  expect(sliceResult.getAttribute('href')).toMatch(/^#\/courses\/m05\//)
+  await user.click(sliceResult)
 
-  expect(window.location.hash).toBe(
-    '#/public-lessons/borrowed-text-first-token',
-  )
-  expect(
-    await screen.findByRole('heading', { name: '返回文本中的第一个单词' }),
-  ).toBeTruthy()
+  expect(window.location.hash).toMatch(/^#\/courses\/m05\//)
+  expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy()
   expect(screen.getByText(/编程练习在本地电脑完成/)).toBeTruthy()
-  expect(screen.getByRole('heading', { name: '练习材料' })).toBeTruthy()
 })

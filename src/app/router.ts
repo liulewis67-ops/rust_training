@@ -3,7 +3,6 @@ import { lessons } from '../features/catalog'
 import { findCourseLesson } from '../data/courseCatalog'
 import { findPublicCourseLesson } from '../data/publicCourse'
 export type Route =
-  | { page: 'home' }
   | { page: 'search' }
   | { page: 'lesson'; lessonId: string }
   | {
@@ -17,6 +16,8 @@ export type Route =
   | { page: 'review' | 'progress' }
   | { page: 'not-found'; path: string }
 
+const bookContents: Route = { page: 'track', trackSlug: 'rust-backend' }
+
 /** 解析现有路径；未知课程或非法编码明确显示未找到，不偷偷跳到首课。 */
 export function readRoute(pathname: string): Route {
   const queryIndex = pathname.indexOf('?')
@@ -24,7 +25,7 @@ export function readRoute(pathname: string): Route {
   const query = queryIndex < 0 ? '' : pathname.slice(queryIndex + 1)
   const sectionId = new URLSearchParams(query).get('section') || undefined
 
-  if (routePath === '/') return { page: 'home' }
+  if (routePath === '/' || routePath === '') return bookContents
   if (routePath === '/search' || routePath === '/search/')
     return { page: 'search' }
   if (routePath === '/review' || routePath === '/review/')
@@ -76,10 +77,8 @@ export function readRoute(pathname: string): Route {
 
 /** Map a route to the stable hash path used by static hosting. */
 function routePath(route: Route): string {
-  if (route.page === 'home') return '/'
+  if (route.page === 'track') return '/'
   if (route.page === 'search') return '/search'
-  if (route.page === 'track')
-    return `/tracks/${encodeURIComponent(route.trackSlug)}`
   if (route.page === 'lesson')
     return `/lesson/${encodeURIComponent(route.lessonId ?? '')}`
   if (route.page === 'course-lesson') {

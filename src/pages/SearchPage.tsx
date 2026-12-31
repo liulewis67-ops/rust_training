@@ -13,8 +13,8 @@ export function SearchPage({
   const { language, t } = useLanguage()
   const suggestedQueries =
     language === 'zh'
-      ? ['借用', 'E0382', 'State']
-      : ['ownership', 'E0382', 'State']
+      ? ['借用', 'E0382', '生命周期']
+      : ['ownership', 'E0382', 'lifetime']
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<
     Awaited<ReturnType<typeof searchLessons>>
@@ -62,8 +62,8 @@ export function SearchPage({
           type="search"
           value={query}
           placeholder={t(
-            '例如：借用、E0382、State',
-            'For example: ownership, E0382, State',
+            '例如：借用、E0382、生命周期',
+            'For example: ownership, E0382, lifetime',
           )}
           onChange={(event) => {
             // 查询值只保存在当前页面状态，不写入学习记录或草稿。
