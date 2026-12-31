@@ -1,4 +1,4 @@
-# M07-L03 练习：静态分发、dyn 与 dyn compatibility
+# 动手：静态分发、dyn 与 dyn compatibility
 
 ## 1. 预测：选定类型的时机
 

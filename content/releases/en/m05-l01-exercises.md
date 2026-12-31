@@ -1,20 +1,20 @@
-# M05-L01 Exercises: Shared and exclusive borrowing
+# Practice: Shared and exclusive borrowing
 
 Self-assessment only: the website does not compile your solutions or award a score.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 If a shared reference is still used afterward, can &mut String modify that same value now?
 
 Identify the owner, references, and expected compiler or runtime outcome.
 
-## Exercise 2: Repair
+## Practice 2: Repair
 
 Compare explicit scope separation and moving the final read before the write; do not hide the original business output.
 
 Demonstrate the unsafe or rejected boundary in a minimal reproducer, then repair it without deleting requirements.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Reproduce the conflict, then rearrange reads and writes in clear phases without duplicating the entire configuration.
 

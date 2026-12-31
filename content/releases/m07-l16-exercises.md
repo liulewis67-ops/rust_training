@@ -1,14 +1,14 @@
-# M07-L16 练习：拥有型转换：ToOwned、Clone 与 Cow
+# 动手：拥有型转换：ToOwned、Clone 与 Cow
 
-## 练习一：先预测
+## 动手一：先预测
 
 `Clone::clone(&view)` 与 `ToOwned::to_owned(view)` 的 Self 与返回类型有何差异？
 
-## 练习二：实现
+## 动手二：实现
 
 实现只在包含 ASCII 空格时产生 Owned 的函数，测试借用分支及 to_mut/into_owned。
 
-## 练习三：边界
+## 动手三：边界
 
 验证空串、Unicode、局部借用逃逸；说明外层拥有为何不使内部引用变成 'static。
 

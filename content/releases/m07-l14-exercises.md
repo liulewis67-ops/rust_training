@@ -1,14 +1,14 @@
-# M07-L14 练习：Deref、DerefMut、强制转换与方法查找
+# 动手：Deref、DerefMut、强制转换与方法查找
 
-## 练习一：先预测
+## 动手一：先预测
 
 推导 `let x = &s` 与 `let x: &str = &s` 的类型，s 为 String；说明包装和目标同名方法的选择。
 
-## 练习二：实现
+## 动手二：实现
 
 实现 Target = [u8] 的包装，先提供 Deref，再独立加入 DerefMut，测试修改。
 
-## 练习三：边界
+## 动手三：边界
 
 移除 DerefMut，记录经 * 写入被拒绝；尝试把仅实现 Deref 的包装传给 AsRef 约束。
 

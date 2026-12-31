@@ -1,14 +1,14 @@
-# M05-L07 Exercises: Reborrowing, passing references and two-phase borrows
+# Practice: Reborrowing, passing references and two-phase borrows
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Classify increment(parent), identity(parent) and identity(&mut *parent) by reference movement.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Perform consecutive reborrows, then derive shared access and mutate after its last read.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Create overlapping child borrows and a conflicting read after explicit &mut; capture E0499 and E0502.
 

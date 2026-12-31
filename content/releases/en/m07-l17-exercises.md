@@ -1,14 +1,14 @@
-# M07-L17 Exercises: Common Trait Contracts: Default, Debug, Display and ToString
+# Practice: Common Trait Contracts: Default, Debug, Display and ToString
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Decide whether a nonzero identifier should have Default; why does Debug not imply Display?
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement Default for a generic empty slot without unnecessary bounds, and define Display with an explicit text contract.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Test elements without Default, the enum default variant, redaction, and E0277 when a Debug-only type uses {}.
 

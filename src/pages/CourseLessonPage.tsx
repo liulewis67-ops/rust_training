@@ -14,6 +14,12 @@ import {
   organizeLessonMarkdown,
 } from '../features/reading/lessonStructure'
 import { lessonTitle, moduleText } from '../data/courseText'
+import {
+  bookChapterLabel,
+  bookSectionLabel,
+  chapterTitle,
+  isPublishedBookModule,
+} from '../data/bookCatalog'
 import { locateContinuity, continuityLabel } from '../data/learningContinuity'
 import knowledgeMap from '../../content/curriculum/knowledge-map.json'
 import { useLanguage } from '../features/preferences'
@@ -103,14 +109,14 @@ export function CourseLessonPage({
   if (!module || !lessonMetadata?.published) {
     return (
       <article className="course-reader">
-        <h1>{t('课程暂不可用', 'Lesson unavailable')}</h1>
+        <h1>{t('这一节暂不可用', 'Section unavailable')}</h1>
         <button
           className="text-button"
           onClick={() =>
             onNavigate({ page: 'track', trackSlug: 'rust-backend' })
           }
         >
-          <ArrowLeft size={13} /> {t('返回课程目录', 'Back to catalog')}
+          <ArrowLeft size={13} /> {t('返回目录', 'Back to contents')}
         </button>
       </article>
     )
@@ -119,7 +125,7 @@ export function CourseLessonPage({
   if (!lesson) {
     return (
       <article className="course-reader">
-        <p role="status">{t('正在加载课程…', 'Loading lesson…')}</p>
+        <p role="status">{t('正在加载正文…', 'Loading section…')}</p>
       </article>
     )
   }
@@ -154,17 +160,13 @@ export function CourseLessonPage({
   const readingPhases = [
     {
       kind: 'prepare',
-      title: knowledgeFirst
-        ? t('01 · 学习目标', '01 · Learning objectives')
-        : t('01 · 建立上下文', '01 · Establish the context'),
+      title: t('开篇', 'Opening'),
     },
     {
       kind: 'concept',
-      title: knowledgeFirst
-        ? t('02 · 知识与原理', '02 · Concepts and principles')
-        : t('02 · 推导与决策', '02 · Reason and decide'),
+      title: t('正文', 'Text'),
     },
-    { kind: 'apply', title: t('03 · 实践与验收', '03 · Practice and verify') },
+    { kind: 'apply', title: t('动手', 'Practice') },
   ]
 
   return (
@@ -173,12 +175,19 @@ export function CourseLessonPage({
         className="text-button course-reader-back"
         onClick={() => onNavigate({ page: 'track', trackSlug: 'rust-backend' })}
       >
-        <ArrowLeft size={13} /> {module.id} ·{' '}
-        {moduleText(module.id, language, 'title', module.title)}
+        <ArrowLeft size={13} />{' '}
+        {bookChapterLabel(module.id, language) ?? module.id} ·{' '}
+        {chapterTitle(
+          module.id,
+          language,
+          moduleText(module.id, language, 'title', module.title),
+        )}
       </button>
       <header className="course-reader-heading">
         <p className="home-eyebrow">
-          {module.phaseId} · {module.id} · {lesson.id}
+          {bookChapterLabel(module.id, language) ?? module.id}
+          {' · '}
+          {bookSectionLabel(module.id, lesson.id, language) ?? lesson.id}
         </p>
         <h1 id={markdownHeadingSlug(sourceHeading ?? lesson.title)}>
           {lessonTitle(module.id, lesson.id, language, lesson.title)}
@@ -188,8 +197,8 @@ export function CourseLessonPage({
           <span className="course-reader-reading-status">
             <BookOpen size={14} aria-hidden="true" />{' '}
             {t(
-              '课程阅读 · 编程练习在本地电脑完成',
-              'Read the lesson · Complete coding exercises locally',
+              '阅读正文 · 编程练习在本地电脑完成',
+              'Read the section · Complete coding exercises locally',
             )}
           </span>
           <button
@@ -198,8 +207,8 @@ export function CourseLessonPage({
             onClick={onComplete}
           >
             {completed
-              ? t('已自报完成', 'Marked complete')
-              : t('标记本节已完成', 'Mark lesson complete')}{' '}
+              ? t('已读完本节', 'Section finished')
+              : t('读完本节', 'Finish this section')}{' '}
             <Check size={14} aria-hidden="true" />
           </button>
         </div>
@@ -207,10 +216,10 @@ export function CourseLessonPage({
 
       {language === 'en' && !lesson.translationComplete && (
         <p className="translation-note">
-          Some lesson text and exercises are still available only in Chinese.
+          Some section text and exercises are still available only in Chinese.
         </p>
       )}
-      {!knowledgeFirst && progress && (
+      {!knowledgeFirst && !isPublishedBookModule(module.id) && progress && (
         <section
           className="course-module-journey"
           aria-label={t('本模块工程推进路线', 'Module engineering progression')}
@@ -261,21 +270,16 @@ export function CourseLessonPage({
       <KnowledgeRelations moduleId={module.id} lessonId={lesson.id} />
       <div className="course-reading-guide">
         <div className="course-reading-guide-intro">
-          <strong>{t('本节学习路线', 'Learning path')}</strong>
+          <strong>{t('本页目录', 'On this page')}</strong>
           <p>
-            {knowledgeFirst
-              ? t(
-                  '按知识顺序阅读概念、规则与示例，学完正文后再进行独立练习。',
-                  'Read the concepts, rules and examples in order, then complete independent practice.',
-                )
-              : t(
-                  '沿着真实问题阅读推理与代码，完成实践后再按需展开验收、提示和参考实现。',
-                  'Follow the engineering problem, reasoning and code. Open detailed checks, hints and solutions only when needed.',
-                )}
+            {t(
+              '按顺序阅读正文和示例，读完后再动手。提示和参考答案需要时再展开。',
+              'Read the text and examples in order, then practice. Open hints and reference answers only when needed.',
+            )}
           </p>
         </div>
         <nav
-          aria-label={t('本节目录', 'On this page')}
+          aria-label={t('本页目录', 'On this page')}
           className="course-reading-toc course-reading-toc--grouped"
         >
           {readingPhases.map((phase) => {
@@ -283,12 +287,15 @@ export function CourseLessonPage({
               (section) => section.kind === phase.kind,
             )
             if (!items.length && phase.kind !== 'apply') return null
-            const visibleItems = knowledgeFirst ? items : items.slice(0, 5)
+            const visibleItems =
+              isPublishedBookModule(module.id) || knowledgeFirst
+                ? items
+                : items.slice(0, 5)
             return (
               <div className="course-reading-toc-group" key={phase.kind}>
                 <h3>{phase.title}</h3>
                 <div className="course-reading-toc-links">
-                  {visibleItems.map((section) => (
+                  {visibleItems.map((section, index) => (
                     <a
                       key={section.id}
                       href={`#${section.id}`}
@@ -297,9 +304,9 @@ export function CourseLessonPage({
                         revealLessonAnchor(section.id!)
                       }}
                     >
-                      {section.step !== null && (
+                      {phase.kind === 'concept' && (
                         <span aria-hidden="true">
-                          {String(section.step).padStart(2, '0')}
+                          {String(index + 1).padStart(2, '0')}
                         </span>
                       )}
                       {section.title}
@@ -318,7 +325,7 @@ export function CourseLessonPage({
                           })
                       }}
                     >
-                      {t('练习与实验', 'Exercises and labs')}
+                      {t('动手', 'Practice')}
                     </a>
                   )}
                 </div>
@@ -342,7 +349,7 @@ export function CourseLessonPage({
       </div>
       <div
         className="course-reading-sections"
-        aria-label={t('课程正文', 'Lesson content')}
+        aria-label={t('正文', 'Section text')}
       >
         {mainSections.map((section, index) => (
           <section
@@ -432,8 +439,8 @@ export function CourseLessonPage({
 
       <aside className="local-practice-note">
         {t(
-          '代码练习在你的本地电脑上完成。复制示例或下载课件中的模板，再按题面给出的命令运行和检查结果。',
-          'Complete coding exercises on your computer. Copy examples or download templates from the lesson, then run the commands shown in the exercise.',
+          '代码练习在你的本地电脑上完成。复制示例或下载本节模板，再按题面给出的命令运行和检查结果。',
+          'Complete coding exercises on your computer. Copy examples or download templates from this section, then run the commands shown in the exercise.',
         )}
       </aside>
 
@@ -443,7 +450,7 @@ export function CourseLessonPage({
           id="lesson-practice"
           aria-label={t('练习与实验题面', 'Exercises and labs')}
         >
-          <h2>{t('练习与实验', 'Exercises and labs')}</h2>
+          <h2>{t('动手', 'Practice')}</h2>
           {lesson.exercises.map((content, index) => (
             <div
               className="course-reader-exercise"
@@ -457,13 +464,13 @@ export function CourseLessonPage({
 
       <nav
         className="course-reader-navigation"
-        aria-label={t('课程前后导航', 'Previous and next lessons')}
+        aria-label={t('前后节', 'Previous and next sections')}
       >
         {previous ? (
           <button type="button" onClick={() => openLesson(previous)}>
             <ArrowLeft size={14} />
             <span>
-              <small>{t('上一节', 'Previous')}</small>
+              <small>{t('上一节', 'Previous section')}</small>
               <strong>
                 {lessonTitle(
                   previous.module.id,
@@ -480,7 +487,7 @@ export function CourseLessonPage({
         {next ? (
           <button type="button" onClick={() => openLesson(next)}>
             <span>
-              <small>{t('下一节', 'Next')}</small>
+              <small>{t('下一节', 'Next section')}</small>
               <strong>
                 {lessonTitle(
                   next.module.id,

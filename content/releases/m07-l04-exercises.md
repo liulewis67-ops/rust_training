@@ -1,4 +1,4 @@
-# M07-L04 练习：From/TryFrom、newtype 与不变量
+# 动手：From/TryFrom、newtype 与不变量
 
 ## 1. 修复：拒绝静默截断
 

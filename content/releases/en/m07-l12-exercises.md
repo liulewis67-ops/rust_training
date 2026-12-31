@@ -1,14 +1,14 @@
-# M07-L12 Exercises: Object lifetimes and higher-ranked trait bounds
+# Practice: Object lifetimes and higher-ranked trait bounds
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Expand default bounds of &'a dyn Text, Box<dyn Text> and &'a Box<dyn Text>.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Return a boxed borrowed view and use for<'a> to inspect local input.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Omit the object bound or replace HRTB with an ordinary outer lifetime; record diagnostics.
 

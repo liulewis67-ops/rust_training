@@ -1,14 +1,14 @@
-# M06-L07 Exercises: Lifetime bounds, outlives and reborrowing
+# Practice: Lifetime bounds, outlives and reborrowing
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Determine the direction of 'a: 'b and whether it requires a strictly longer lifetime.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement a reference-shortening function and a short exclusive reborrow.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Remove the necessary bound and record the diagnostic; compare T: 'a with actual destruction.
 

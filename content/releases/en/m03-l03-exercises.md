@@ -1,26 +1,26 @@
-# M03-L03 Exercises: Option and missing values
+# Practice: Option and missing values
 
 These are local self-assessment tasks. Predict first, test second, compare with the public reference notes last.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Can a lookup that returns "" for both empty names and missing IDs distinguish those inputs?
 
 Explain the relevant Rust type or ownership rule.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Handle None without unconditional unwrap and keep returned text borrowed from the stored ticket.
 
 Reproduce the failure or boundary condition and explain a minimal fix without changing the original requirement.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Return Option<&str> and test a normal name, an existing empty name and a missing ID.
 
 **Acceptance:** Three result assertions and an explicit caller-side branch for absence.
 
-## Exercise 4: Verified boundary challenge — Distinguish absent data from an empty value
+## Practice 4: Verified boundary challenge — Distinguish absent data from an empty value
 
 Predict the Option variant and display for tickets 10, 20 and 99; change the missing case to `Some("")` and show the behavioral regression. Explain why the wrong implementation compiles and which assertions distinguish missing, blank and present values.
 

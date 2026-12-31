@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import type { CourseModule } from '../data/courseCatalog'
 import { catalogLessonGroups } from '../data/courseCatalogGroups'
 import { lessonTitle } from '../data/courseText'
+import { bookSectionLabel, isPublishedBookModule } from '../data/bookCatalog'
 import type { Route } from '../app/router'
 import { useLanguage } from '../features/preferences'
 
@@ -15,14 +16,15 @@ export function CourseModuleLessons({
 }): JSX.Element {
   const { language, t } = useLanguage()
   const grouped = catalogLessonGroups(module.lessons)
+  const publishedBook = isPublishedBookModule(module.id)
   const groups = [
-    { title: t('知识正文', 'Theory'), lessons: grouped.theory },
-    { title: t('综合实践', 'Integrated practice'), lessons: grouped.practice },
+    { title: t('正文', 'Text'), lessons: grouped.theory },
+    { title: t('章末实践', 'Chapter practice'), lessons: grouped.practice },
     {
-      title: t('其他已发布课程', 'Other published lessons'),
+      title: t('其他已出版内容', 'Other published pages'),
       lessons: grouped.other,
     },
-    { title: t('规划课节', 'Planned lessons'), lessons: grouped.planned },
+    { title: t('尚未出版', 'Unpublished'), lessons: grouped.planned },
   ]
 
   return (
@@ -47,7 +49,10 @@ export function CourseModuleLessons({
                       }
                     >
                       <span>
-                        {module.id}-{lesson.id}
+                        {publishedBook
+                          ? (bookSectionLabel(module.id, lesson.id, language) ??
+                            '')
+                          : t('规划', 'Planned')}
                       </span>
                       <strong>
                         {lessonTitle(
@@ -62,7 +67,10 @@ export function CourseModuleLessons({
                   ) : (
                     <span className="course-lesson-unavailable">
                       <span>
-                        {module.id}-{lesson.id}
+                        {publishedBook
+                          ? (bookSectionLabel(module.id, lesson.id, language) ??
+                            '')
+                          : t('规划', 'Planned')}
                       </span>
                       <strong>
                         {lessonTitle(
@@ -72,7 +80,7 @@ export function CourseModuleLessons({
                           lesson.title,
                         )}
                       </strong>
-                      <small>{t('课程准备中', 'In preparation')}</small>
+                      <small>{t('尚未出版', 'Unpublished')}</small>
                     </span>
                   )}
                 </li>

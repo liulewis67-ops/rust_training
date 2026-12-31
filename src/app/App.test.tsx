@@ -104,8 +104,8 @@ it('响应历史导航及未知页面恢复', async () => {
     window.history.replaceState({}, '', '/#/missing')
     window.dispatchEvent(new HashChangeEvent('hashchange'))
   })
-  expect(screen.getByRole('heading', { name: '未找到课程或页面' })).toBeTruthy()
-  await user.click(screen.getByRole('button', { name: '返回课程目录' }))
+  expect(screen.getByRole('heading', { name: '未找到页面' })).toBeTruthy()
+  await user.click(screen.getByRole('button', { name: '返回目录' }))
   expect(window.location.hash).toBe('#/tracks/rust-backend')
 })
 
@@ -113,10 +113,10 @@ it('响应历史导航及未知页面恢复', async () => {
 it('Escape 关闭抽屉并恢复焦点', async () => {
   const user = userEvent.setup()
   renderLegacyLesson()
-  const menu = screen.getByRole('button', { name: '打开课程目录' })
+  const menu = screen.getByRole('button', { name: '打开目录' })
   await user.click(menu)
   expect(document.activeElement).toBe(
-    screen.getByRole('dialog', { name: '课程目录' }),
+    screen.getByRole('dialog', { name: '目录' }),
   )
   await user.keyboard('{Escape}')
   expect(screen.queryByRole('dialog')).toBeNull()
@@ -149,7 +149,7 @@ it('已发布主线末节会导航到下一个已发布模块', async () => {
   render(<App />)
   expect(
     await screen.findByRole('heading', {
-      name: /综合自测——从空目录交付可测试程序/,
+      name: /本章检查：从空目录交付可测试程序/,
     }),
   ).toBeTruthy()
   expect(
@@ -177,7 +177,7 @@ it('展示规划中的学习路线而不显示旧课程完成数', () => {
       name: '从 Rust 基础，走到可交付的后端服务。',
     }),
   ).toBeTruthy()
-  expect(screen.getByText(/规划阶段不会计作已完成学习/)).toBeTruthy()
+  expect(screen.getByText(/后续卷的规划不会计作已完成阅读/)).toBeTruthy()
   expect(screen.queryByText(/\/ 36 节课/)).toBeNull()
   expect(screen.queryByRole('navigation', { name: 'Rust 学习路线' })).toBeNull()
 })
@@ -185,11 +185,11 @@ it('展示规划中的学习路线而不显示旧课程完成数', () => {
 it('首页下一课进入已发布的 M01 主线', async () => {
   const user = userEvent.setup()
   render(<App />)
-  const mainTrackCard = screen.getByText('主线下一课').closest('article')
+  const mainTrackCard = screen.getByText('下一节').closest('article')
   expect(mainTrackCard).toBeTruthy()
   await user.click(
     within(mainTrackCard as HTMLElement).getByRole('button', {
-      name: /打开课节/,
+      name: /继续阅读/,
     }),
   )
   expect(window.location.hash).toBe('#/courses/m01/l01')
@@ -202,12 +202,10 @@ it('学习进度只用已发布主线课节作分母', async () => {
   const user = userEvent.setup()
   window.history.replaceState({}, '', '/#/courses/m01/l01')
   render(<App />)
-  await user.click(
-    await screen.findByRole('button', { name: '标记本节已完成' }),
-  )
+  await user.click(await screen.findByRole('button', { name: '读完本节' }))
   await user.click(screen.getByRole('button', { name: '进度' }))
-  expect(screen.getByText('主线已发布课节')).toBeTruthy()
-  expect(screen.getByText('M01 · 开发循环与语言入门')).toBeTruthy()
+  expect(screen.getByText('已出版各节')).toBeTruthy()
+  expect(screen.getByText('第 1 章 · 起步与开发循环')).toBeTruthy()
   expect(screen.getByText('公开专题')).toBeTruthy()
   expect(
     screen.getByText(`/ ${publicManifest.markdown_lessons.length}`),
@@ -220,7 +218,7 @@ it('空复习页引导到公开课程目录', async () => {
   window.history.replaceState({}, '', '/#/review')
   render(<App />)
   expect(screen.queryByRole('navigation', { name: 'Rust 学习路线' })).toBeNull()
-  await user.click(screen.getByRole('button', { name: '查看已发布课程' }))
+  await user.click(screen.getByRole('button', { name: '查看目录' }))
   expect(window.location.hash).toBe('#/tracks/rust-backend')
 })
 
@@ -228,7 +226,7 @@ it('空复习页引导到公开课程目录', async () => {
 it('uses full-width reading layout only for published course lessons', async () => {
   window.history.replaceState({}, '', '/#/courses/m04/l01')
   render(<App />)
-  await screen.findByRole('heading', { name: /owner、scope/ })
+  await screen.findByRole('heading', { name: /owner、scope 与/ })
 
   const main = document.querySelector('main.main-content')
   expect(main?.classList.contains('main-content-course')).toBe(true)
@@ -247,22 +245,20 @@ it('打开课程目录并显示完整公开课程', async () => {
   const user = userEvent.setup()
   render(<App />)
 
-  await user.click(screen.getByRole('button', { name: '浏览课程目录' }))
+  await user.click(screen.getByRole('button', { name: '打开目录' }))
 
   expect(window.location.hash).toBe('#/tracks/rust-backend')
-  expect(
-    screen.getByRole('heading', { name: 'Rust 后端工程师路线' }),
-  ).toBeTruthy()
-  expect(screen.getByText('24 个模块')).toBeTruthy()
-  expect(screen.getAllByText('课程准备中').length).toBeGreaterThan(0)
-  expect(screen.getByText('约 10 小时')).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Rust 语言基础' })).toBeTruthy()
+  expect(screen.getByText('3 篇')).toBeTruthy()
+  expect(screen.getAllByText('尚未出版').length).toBeGreaterThan(0)
+  expect(screen.getByText('后续卷规划')).toBeTruthy()
 })
 
 // Explicitly published content is reachable from the catalog without search.
 it('课程目录列出清单中的公开课节', async () => {
   const user = userEvent.setup()
   render(<App />)
-  await user.click(screen.getByRole('button', { name: '浏览课程目录' }))
+  await user.click(screen.getByRole('button', { name: '打开目录' }))
   await user.click(
     screen.getByRole('button', { name: /借用文本并安全返回切片/ }),
   )
@@ -282,7 +278,7 @@ it('搜索中文词与错误码并可恢复空结果', async () => {
 
   await user.click(screen.getByRole('button', { name: /搜索/ }))
   const input = screen.getByRole('searchbox', {
-    name: '搜索课程标题、正文、术语或错误码',
+    name: '搜索章节标题、正文、术语或错误码',
   })
   await user.type(input, 'E0382')
 
@@ -294,11 +290,9 @@ it('搜索中文词与错误码并可恢复空结果', async () => {
 
   await user.clear(input)
   await user.type(input, 'unknown-search-term')
-  expect(screen.getByRole('heading', { name: '没有找到匹配课程' })).toBeTruthy()
-  await user.click(screen.getByRole('button', { name: '查看学习路线' }))
-  expect(
-    screen.getByRole('heading', { name: 'Rust 后端工程师路线' }),
-  ).toBeTruthy()
+  expect(screen.getByRole('heading', { name: '没有找到匹配内容' })).toBeTruthy()
+  await user.click(screen.getByRole('button', { name: '查看目录' }))
+  expect(screen.getByRole('heading', { name: 'Rust 语言基础' })).toBeTruthy()
 })
 
 // A search result for a manifest-published pack opens in the unified hash reader.
@@ -309,7 +303,7 @@ it('从公开课包搜索结果进入课程阅读页', async () => {
   await user.click(screen.getByRole('button', { name: /搜索/ }))
   await user.type(
     screen.getByRole('searchbox', {
-      name: '搜索课程标题、正文、术语或错误码',
+      name: '搜索章节标题、正文、术语或错误码',
     }),
     '切片',
   )

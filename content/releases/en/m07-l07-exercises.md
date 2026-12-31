@@ -1,14 +1,14 @@
-# M07-L07 Exercises: Generic parameters, const generics and Sized
+# Practice: Generic parameters, const generics and Sized
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Determine whether Buffer<u8, 3> and Buffer<u8, 4> are the same type; explain ?Sized.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement a const-length container with conditional copied access; test N=0 and String.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Pass a mismatched array length and try generic N+1; record stable Rust diagnostics.
 

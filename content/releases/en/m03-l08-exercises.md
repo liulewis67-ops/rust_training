@@ -1,14 +1,14 @@
-# M03-L08 Exercises: Pattern matching control flow, guards and exhaustiveness
+# Practice: Pattern matching control flow, guards and exhaustiveness
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Predict a failed guard, broad arm priority and let-chain short circuiting.
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Use if let, let-else and while let chains on Option<i32>; assert zero, positive, negative and None cases.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Omit the unguarded coverage arm to observe E0004, then restore coverage.
 

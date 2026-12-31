@@ -1,26 +1,26 @@
-# M07-L04 Exercises: From, TryFrom, newtype and invariants
+# Practice: From, TryFrom, newtype and invariants
 
 These are local practice and self-assessment tasks, not hosted graded exercises.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Can an account ID be safely used as a byte count just because both are u64?
 
 List the exact trait or domain constraint involved.
 
-## Exercise 2: Repair
+## Practice 2: Repair
 
 Test zero, upper bounds and invalid inputs; never silently default failed conversions.
 
 Reproduce the failing type/behavior and select the smallest repair preserving the API's purpose.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Create distinct newtypes, with From where guaranteed and TryFrom for bounded or validated values.
 
 **Acceptance evidence:** Show compile-time non-interchangeability and a typed error assertion for invalid values.
 
-## Exercise 4: Verified boundary challenge — Validate before narrowing in TryFrom
+## Practice 4: Verified boundary challenge — Validate before narrowing in TryFrom
 
 Predict conversion of 0, 1, 65535 and 65536. Run two tests; deliberately narrow before validation to observe corruption. Compile the mixed-newtype failure and explain why domain-type mismatch and numeric range rejection are distinct errors.
 
@@ -45,7 +45,7 @@ Check the explanations against actual compiler output and behavior assertions.
 - [The Rust Book: Traits](https://doc.rust-lang.org/book/ch10-02-traits.html)
 
 
-## Exercise 5: Parsing and blanket-implementation boundaries
+## Practice 5: Parsing and blanket-implementation boundaries
 
 Predict the diagnostic when a type with `From<u32>` also implements TryFrom in the same direction; explain Infallible. Implement FromStr for ServicePort, separating numeric parse errors from domain range errors; test "443", "65535", "0", "65536", "bad" and " 443". Implement `TryFrom<&'a str> for NonEmptyView<'a>` retaining the input borrow and rejecting blank input. Explain why FromStr cannot express that same input-borrow relationship.
 

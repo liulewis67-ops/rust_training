@@ -1,26 +1,26 @@
-# M07-L03 Exercises: Static dispatch, dyn and object safety
+# Practice: Static dispatch, dyn and object safety
 
 These are local practice and self-assessment tasks, not hosted graded exercises.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Can Vec<T> contain two distinct concrete strategies when T is one fixed type?
 
 List the exact trait or domain constraint involved.
 
-## Exercise 2: Repair
+## Practice 2: Repair
 
 Add a generic method to the trait and inspect why it prevents dyn use; redesign only the necessary boundary.
 
 Reproduce the failing type/behavior and select the smallest repair preserving the API's purpose.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Implement one generic strategy processor and one Vec<Box<dyn Trait>> processor.
 
 **Acceptance evidence:** Test two formatter outputs and document the static/dynamic choice and error.
 
-## Exercise 4: Verified transfer — Generic dispatch, heterogeneous trait objects and dyn compatibility
+## Practice 4: Verified transfer — Generic dispatch, heterogeneous trait objects and dyn compatibility
 
 Predict whether static or dynamic dispatch changes the returned label, then run three tests. Reproduce E0038; change the generic method into a fixed `&dyn Display` parameter and verify object calls. Compare this with `where Self: Sized`, which leaves the method available only for sized implementors.
 

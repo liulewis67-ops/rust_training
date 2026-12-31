@@ -1,26 +1,26 @@
-# M05-L04 Exercises: Mutable borrow conflicts and API design
+# Practice: Mutable borrow conflicts and API design
 
 Self-assessment only: the website does not compile your solutions or award a score.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Can an API safely accept both &mut Vec<String> and &String referring into that same Vec?
 
 Identify the owner, references, and expected compiler or runtime outcome.
 
-## Exercise 2: Repair
+## Practice 2: Repair
 
 Reproduce E0502 for the original overlapping call; distinguish modifying one element from changing Vec length.
 
 Demonstrate the unsafe or rejected boundary in a minimal reproducer, then repair it without deleting requirements.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Implement either read-before-push or copy-summary-before-push and test both.
 
 **Acceptance evidence:** Show tests for the alternatives and why they avoid cloning the whole collection.
 
-## Exercise 4: Verified transfer — End a shared read before mutating a collection
+## Practice 4: Verified transfer — End a shared read before mutating a collection
 
 Predict nonempty and empty outcomes, run the three tests, and reproduce E0502. Repair with a pre-mutation summary and a post-mutation fresh lookup. Explain when the old borrow ends and when indices must be revalidated; ensure empty input stays unchanged.
 

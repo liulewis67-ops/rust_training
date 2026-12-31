@@ -5,7 +5,6 @@ import {
   locateContinuity,
   adjacentContinuity,
 } from '../data/learningContinuity'
-import { organizeLessonMarkdown } from '../features/reading/lessonStructure'
 
 const pilotChinese = import.meta.glob<string>(
   '../../content/releases/m01-l0?.md',
@@ -54,40 +53,19 @@ describe('Coherent, bilingual engineering lesson dependencies', () => {
   })
 
   it.each(['m01-l05', 'm01-l06'])(
-    '%s retains bilingual engineering bridges for practice',
+    '%s keeps chapter practice contracts without classroom bridges',
     (id) => {
       const zh = pilotChinese[`../../content/releases/${id}.md`]
       const en = pilotEnglish[`../../content/releases/en/${id}.md`]
-      const step = locateContinuity('M01', id.slice(-3))?.step
-      expect(step).toBeDefined()
-      expect(zh).toContain(`## 工程推进：${step?.label.zh}`)
-      expect(en).toContain(`## Engineering thread: ${step?.label.en}`)
-      for (const marker of [
-        '**从哪里来：**',
-        '**当前问题：**',
-        '**本节决策：**',
-        '**完成产物：**',
-        '**验证证据：**',
-        '**为什么下一节需要它：**',
-      ]) {
-        expect(zh).toContain(marker)
-      }
-      for (const marker of [
-        '**Carry forward:**',
-        '**Current obstacle:**',
-        '**Decision to make:**',
-        '**Deliverable:**',
-        '**Evidence:**',
-        '**Why it leads forward:**',
-      ]) {
-        expect(en).toContain(marker)
-      }
-      const body = zh.replace(/^# [^\n]+\n/, '')
-      const section = organizeLessonMarkdown(body).find((s) =>
-        s.title?.startsWith('工程推进：'),
-      )
-      expect(section?.kind).toBe('prepare')
-      expect(section?.step).toBeNull()
+      expect(zh).toMatch(/^# 本章(实践|检查)：/)
+      expect(en).toMatch(/^# Chapter (practice|check):/i)
+      expect(zh).not.toMatch(/^## 工程推进：/m)
+      expect(en).not.toMatch(/^## Engineering thread:/m)
+      expect(zh).toMatch(/\.zip|content\/samples\//)
+      expect(en).toMatch(/\.zip|content\/samples\//)
+      expect(zh).toMatch(/^## (?:公开)?参考实现$/m)
+      expect(en).toMatch(/^## Reference implementation$/m)
+      expect(zh).toMatch(/^## 自查清单$/m)
     },
   )
 })

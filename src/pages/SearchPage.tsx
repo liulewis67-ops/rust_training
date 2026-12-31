@@ -41,20 +41,20 @@ export function SearchPage({
 
   return (
     <article className="search-page">
-      <p className="search-eyebrow">COURSE SEARCH</p>
-      <h1>{t('搜索课程', 'Search courses')}</h1>
+      <p className="search-eyebrow">SEARCH</p>
+      <h1>{t('搜索正文', 'Search the book')}</h1>
       <p className="search-intro">
         {t(
-          '搜索课程标题、正文、练习题面、Rust 术语和编译错误码。',
-          'Search lesson titles, content, exercises, Rust terms, and compiler error codes.',
+          '搜索章节标题、正文、练习题面、Rust 术语和编译错误码。',
+          'Search section titles, text, exercises, Rust terms, and compiler error codes.',
         )}
       </p>
       <form className="search-form" role="search" onSubmit={handleSubmit}>
         <Search size={17} aria-hidden="true" />
         <label className="sr-only" htmlFor="course-search-input">
           {t(
-            '搜索课程标题、正文、术语或错误码',
-            'Search lesson titles, content, terms, or error codes',
+            '搜索章节标题、正文、术语或错误码',
+            'Search section titles, text, terms, or error codes',
           )}
         </label>
         <input
@@ -109,12 +109,7 @@ export function SearchPage({
         </section>
       ) : results.length > 0 ? (
         <section className="search-results" aria-live="polite">
-          <h2>
-            {t(
-              `${results.length} 个课程结果`,
-              `${results.length} course results`,
-            )}
-          </h2>
+          <h2>{t(`${results.length} 个结果`, `${results.length} results`)}</h2>
           <ul>
             {results.map((result) => {
               // 每个结果直接链接到所在课程页；课程页负责显示完整上下文。
@@ -125,7 +120,7 @@ export function SearchPage({
                     <h3>{result.title}</h3>
                     <p>{result.excerpt}</p>
                     <small>
-                      {t('查看课程章节', 'View lesson section')}{' '}
+                      {t('查看这一节', 'View this section')}{' '}
                       <ArrowRight size={12} />
                     </small>
                   </a>
@@ -136,7 +131,7 @@ export function SearchPage({
         </section>
       ) : (
         <section className="search-empty" role="status">
-          <h2>{t('没有找到匹配课程', 'No matching lessons')}</h2>
+          <h2>{t('没有找到匹配内容', 'No matching sections')}</h2>
           <p>
             {t(
               '换一个 Rust 术语、错误码或中文关键词试试。',
@@ -154,7 +149,7 @@ export function SearchPage({
               onNavigate({ page: 'track', trackSlug: 'rust-backend' })
             }}
           >
-            {t('查看学习路线', 'View learning path')} <ArrowRight size={13} />
+            {t('查看目录', 'View contents')} <ArrowRight size={13} />
           </button>
         </section>
       )}

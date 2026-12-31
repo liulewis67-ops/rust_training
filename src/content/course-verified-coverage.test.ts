@@ -108,7 +108,7 @@ describe('all published Rust lessons have bilingual executable evidence', () => 
       expect(lab).toContain('## 实证化实验验收')
       expect(check).toContain('## 独立交付与边界验收')
       expect(labEn).toContain('## Evidence-based lab acceptance')
-      expect(checkEn).toContain('## Independent graduation acceptance')
+      expect(checkEn).toContain('## Independent chapter-check acceptance')
       for (const text of [lab, labEn]) {
         expect(text).toContain(`m${id}_capstone::tests::l05_`)
       }

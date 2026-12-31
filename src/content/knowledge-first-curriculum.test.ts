@@ -108,33 +108,17 @@ describe('Knowledge-first curriculum', () => {
       expect(en).not.toMatch(/^### Example \d+/m)
       expect(zh).toMatch(/^## 来源$/m)
       expect(en).toMatch(/^## Sources$/m)
-      expect(zh).toMatch(/^## 本节小结$/m)
-      expect(en).toMatch(/^## Summary$/m)
+      expect(zh).not.toMatch(/^## 本节小结$/m)
+      expect(en).not.toMatch(/^## Summary$/m)
       expect(zh).toContain('verified-lesson-drills/src/')
       expect(en).toContain('verified-lesson-drills/src/')
       if (id === 'm01-l01') {
-        expect(zh).not.toMatch(/^## 实践迁移：/m)
-        expect(en).not.toMatch(/^## Practice transfer:/m)
+        expect(zh).not.toMatch(/^## 动手：/m)
+        expect(en).not.toMatch(/^## Practice: /m)
         continue
       }
-      expect(zh).toMatch(/^## 实践迁移：/m)
-      expect(en).toMatch(/^## Practice transfer:/m)
-      for (const marker of [
-        '**先预测：**',
-        '**动手改造：**',
-        '**反例与边界：**',
-        '**验收证据：**',
-      ]) {
-        expect(zh).toContain(marker)
-      }
-      for (const marker of [
-        '**Predict:**',
-        '**Implement:**',
-        '**Counterexample and boundaries:**',
-        '**Acceptance evidence:**',
-      ]) {
-        expect(en).toContain(marker)
-      }
+      expect(zh).toMatch(/^## 动手：/m)
+      expect(en).toMatch(/^## Practice: /m)
     }
   })
 })

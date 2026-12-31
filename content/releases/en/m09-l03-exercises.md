@@ -1,14 +1,14 @@
-# M09-L03 Exercises: Library-to-CLI and HTTP error mapping
+# Practice: Library-to-CLI and HTTP error mapping
 
 > **Exercise path:** Predict → repair → write tests. Keep business errors independent of transport and verify all public boundaries.
 
-## Learning goals and order
+## Practice order
 
 The domain library reports `CoreError`; the CLI and HTTP application layers independently present it. First predict the mapping, then repair an intentionally incorrect adapter, and finally lock down both contracts with assertions.
 
 ## 1. Predict: one CoreError, two presentations
 
-Use the lesson's `CoreError`, `map_cli`, and `map_api` to predict the results for `InvalidPort`, `ProfileNotFound`, and `Storage`.
+Use this section's `CoreError`, `map_cli`, and `map_api` to predict the results for `InvalidPort`, `ProfileNotFound`, and `Storage`.
 
 | Domain error | CLI exit | HTTP status | Public API code |
 | --- | ---: | ---: | --- |
@@ -18,7 +18,7 @@ Use the lesson's `CoreError`, `map_cli`, and `map_api` to predict the results fo
 
 **Predict:** Does `Storage::source()` still expose `io::Error` internally? Does the remote response contain the simulated permission-denied private path?
 
-**Acceptance:** The cause remains inspectable within the domain error, while the API exposes only a stable sanitized message. This source lesson deliberately allows a more detailed local CLI diagnostic; production operators still require access control.
+**Acceptance:** The cause remains inspectable within the domain error, while the API exposes only a stable sanitized message. This source section deliberately allows a more detailed local CLI diagnostic; production operators still require access control.
 
 ## 2. Repair: every error became HTTP 500
 
@@ -88,7 +88,7 @@ fn library_errors_map_to_cli_and_api_contracts() {
 
 Use observable behavior tests, not compilation alone.
 
-## Exercise 4: Verified transfer — CLI/API mapping contracts and sensitive-error leakage
+## Practice 4: Verified transfer — CLI/API mapping contracts and sensitive-error leakage
 
 Predict the CLI/API outcomes of InvalidPort, ProfileNotFound and Storage, then run the two tests. Temporarily map every case to HTTP 500 and identify the failed assertion. Next expose the source message in the public response and observe the privacy assertion; restore the correct boundary.
 

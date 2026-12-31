@@ -1,20 +1,20 @@
-# M04-L02 Exercises: Where a move occurs
+# Practice: Where a move occurs
 
 Complete each exercise locally and review the public explanations only afterward.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Can a caller still use message after render(message: String) consumes it?
 
 Explain the ownership state and which bindings remain valid.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Demonstrate one E0382 failure instead of adding clone everywhere.
 
 Reproduce the compiler diagnostic where relevant. Do not remove a required output or add a blanket clone merely to pass compilation.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Draw the owner arrows at each parameter and return boundary, then implement a borrowing alternative when a copy is unnecessary.
 

@@ -1,26 +1,26 @@
-# M01-L04 Exercises: Git, formatting, Clippy and minimal tests
+# Practice: Git, formatting, Clippy and minimal tests
 
-These are self-assessed local exercises. Record your prediction before opening the reference notes. No hosted grader or automatic score is available.
+Write your answers first, then open the reference answers to check for gaps.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Will git add . include unrelated work already in the tree?
 
 **Acceptance:** Give the expected result, the relevant Rust rule, and one reason an alternative answer would be wrong.
 
-## Exercise 2: Diagnose or repair
+## Practice 2: Diagnose or repair
 
 Intentionally return a constant discount once to prove your test catches an incorrect result.
 
 **Acceptance:** Reproduce the error or counterexample when applicable. Describe the minimal correction, not a workaround that deletes a business requirement.
 
-## Exercise 3: Implement and verify
+## Practice 3: Implement and verify
 
 Add a discount boundary assertion, run all four checks and stage only the relevant source and test files.
 
 **Acceptance:** Show the red/green assertion result, staged diff and a one-sentence scope explanation.
 
-## Exercise 4: Verified challenge — real assertions versus vacuous checks
+## Practice 4: Verified challenge — real assertions versus vacuous checks
 
 Predict which assertions fail when `normalize_name` always returns `"rust"`. Run the three tests, inject the incorrect implementation, and restore the original. Provide the passing, failing, and restored outputs plus a statement of what each assertion proves.
 

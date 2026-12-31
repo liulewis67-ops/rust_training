@@ -30,7 +30,7 @@ export function PublicCourseLessonPage({
   if (!lesson) {
     return (
       <article className="course-reader">
-        <h1>{t('课程暂不可用', 'Lesson unavailable')}</h1>
+        <h1>{t('这一篇暂不可用', 'This piece is unavailable')}</h1>
         <button
           className="text-button"
           onClick={() => onNavigate({ page: 'search' })}
@@ -47,18 +47,18 @@ export function PublicCourseLessonPage({
         className="text-button course-reader-back"
         onClick={() => onNavigate({ page: 'search' })}
       >
-        <ArrowLeft size={13} /> {t('课程搜索', 'Course search')}
+        <ArrowLeft size={13} /> {t('返回搜索', 'Back to search')}
       </button>
       <header className="course-reader-heading">
         <p className="home-eyebrow">
-          {t('公开课包', 'Public course pack')} · {course.course_id}
+          {t('公开专题', 'Public topics')} · {course.course_id}
         </p>
         <h1>{lesson.title}</h1>
         <p>{lesson.objectives.join(language === 'en' ? '; ' : '；')}</p>
         <span>
           {t(
-            '课程阅读 · 编程练习在本地电脑完成',
-            'Read the lesson · Complete coding exercises locally',
+            '阅读正文 · 编程练习在本地电脑完成',
+            'Read the text · Complete coding exercises locally',
           )}
         </span>
         <button
@@ -68,7 +68,7 @@ export function PublicCourseLessonPage({
         >
           {completed
             ? t('已自报完成', 'Marked complete')
-            : t('标记本节已完成', 'Mark lesson complete')}{' '}
+            : t('读完本节', 'Finish this section')}{' '}
           <Check size={14} />
         </button>
       </header>
@@ -93,7 +93,7 @@ export function PublicCourseLessonPage({
       {lesson.blocks.map((block, index) => (
         <section
           className="course-reader-section"
-          aria-label={t(`课程正文 ${index + 1}`, `Lesson content ${index + 1}`)}
+          aria-label={t(`正文 ${index + 1}`, `Section text ${index + 1}`)}
           key={index}
         >
           <SafeMarkdown content={block.text} language={language} />

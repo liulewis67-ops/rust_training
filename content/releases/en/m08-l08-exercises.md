@@ -1,14 +1,14 @@
-# M08-L08 Exercises: Maps and Sets: Borrowed Lookup, Entry and Ordered Access
+# Practice: Maps and Sets: Borrowed Lookup, Entry and Ordered Access
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Compare ownership in get, insert and remove_entry; why are or_insert and or_insert_with not equivalent?
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement borrowed lookup and Entry initialization, testing duplicate/missing keys and delayed initialization. Then perform a closed-range BTreeMap query.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Check conflict between a live get borrow and insert, duplicate set members, empty sets and ordered intersection; never depend on HashMap iteration order.
 

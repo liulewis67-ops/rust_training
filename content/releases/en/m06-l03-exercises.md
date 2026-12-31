@@ -1,26 +1,26 @@
-# M06-L03 Exercises: Borrowed structs versus owned return values
+# Practice: Borrowed structs versus owned return values
 
 Complete the exercises locally; these explanations are public self-review material, not a hosted grader.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Can a view borrowing request text be stored after that request text is dropped?
 
 Write the expected borrow/owner relationship before compiling.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Try keeping the borrowed view after input cleanup; do not weaken the contract using unspecified global storage.
 
 Reproduce the shortest failing case and identify why extending a lifetime annotation alone is not a fix.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Implement an immediate borrowed configuration view and a separate owned queue-ready result.
 
 **Acceptance evidence:** Show both API signatures and why only the queue result requires owned fields.
 
-## Exercise 4: Verified transfer — Short-lived views versus independently owned results
+## Practice 4: Verified transfer — Short-lived views versus independently owned results
 
 Predict whether a borrowed view and an owned alert survive the input scope. Run three tests, reproduce E0515, and design distinct queue-ready and immediate-view APIs. Test `"R20|text"`, `"|"`, and a missing separator without inventing static lifetime annotations.
 

@@ -1,20 +1,20 @@
-# M02-L01 Exercises: Variables, mutability, primitive types and inference
+# Practice: Variables, mutability, primitive types and inference
 
 Work through these tasks in order. They are self-assessed: the site does not execute or grade your submissions.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Can u8 and u32 be added directly without conversion?
 
 State your predicted outcome and the Rust rule that applies before running code.
 
-## Exercise 2: Diagnose
+## Practice 2: Diagnose
 
 Test zero and u8::MAX and inspect the compiler error after removing the conversion.
 
 Reproduce at least one failure, identify whether it is a compiler rejection or a business assertion, and explain the smallest legitimate repair.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Build a counter with a mutable total and an explicit, lossless conversion of the incoming u8 value.
 

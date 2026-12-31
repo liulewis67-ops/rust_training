@@ -7,6 +7,7 @@ import { summarizeProgress } from '../features/learning'
 import type { Progress } from '../features/learning'
 import { useLanguage } from '../features/preferences'
 import { legacyLessonTitle, moduleText } from '../data/courseText'
+import { chapterTitle, isPublishedBookModule } from '../data/bookCatalog'
 
 /** Show learner-reported browser progress without presenting it as certification. */
 export function ProgressPage({
@@ -24,7 +25,7 @@ export function ProgressPage({
     .map((module) => {
       const released = module.lessons.filter((lesson) => lesson.published)
       return {
-        label: `${module.id} · ${moduleText(module.id, language, 'title', module.title)}`,
+        label: `${isPublishedBookModule(module.id) ? (language === 'zh' ? `第 ${Number(module.id.slice(1))} 章` : `Chapter ${Number(module.id.slice(1))}`) : module.id} · ${isPublishedBookModule(module.id) ? chapterTitle(module.id, language, module.title) : moduleText(module.id, language, 'title', module.title)}`,
         complete: released.filter((lesson) =>
           progress.completed.includes(`${module.id}-${lesson.id}`),
         ).length,
@@ -36,7 +37,7 @@ export function ProgressPage({
   const publishedStats = [
     ...publishedModules,
     {
-      label: t('公开专题', 'Public course pack'),
+      label: t('公开专题', 'Public topics'),
       complete: publicLessons.filter((lesson) =>
         progress.completed.includes(`public:${lesson.id}`),
       ).length,
@@ -93,7 +94,7 @@ export function ProgressPage({
       </div>
       <div className="progress-summary">
         <div>
-          <small>{t('主线已发布课节', 'Published core lessons')}</small>
+          <small>{t('已出版各节', 'Published sections')}</small>
           <strong>
             {mainCompleted}
             <em> / {mainTotal}</em>
@@ -112,8 +113,8 @@ export function ProgressPage({
         <h2>{t('已发布内容', 'Published content')}</h2>
         <p>
           {t(
-            '这里只统计可阅读的课节与专题；完成状态来自本地自报，不代表能力认证。',
-            'Only readable lessons and course packs are counted. Completion is self reported locally and does not certify skill.',
+            '这里只统计可阅读的章节与专题；完成状态来自本地自报，不代表能力认证。',
+            'Only readable sections and supplements are counted. Completion is self reported locally and does not certify skill.',
           )}
         </p>
         {publishedStats.map((item) => (
@@ -183,8 +184,8 @@ export function ProgressPage({
         <h2>{t('本地记录', 'Local records')}</h2>
         <p>
           {t(
-            '记录可能因清理浏览器数据、更换设备或浏览器限制而丢失。课程无需记录即可使用。',
-            'Records may be lost if you clear browser data, change devices, or browser storage is restricted. Lessons work without records.',
+            '记录可能因清理浏览器数据、更换设备或浏览器限制而丢失。不保存记录也可以阅读。',
+            'Records may be lost if you clear browser data, change devices, or browser storage is restricted. Reading works without records.',
           )}
         </p>
         <button

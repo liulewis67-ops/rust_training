@@ -1,14 +1,14 @@
-# M07-L15 Exercises: Comparison and Hashing Contracts: PartialEq, Eq, PartialOrd, Ord, Hash
+# Practice: Comparison and Hashing Contracts: PartialEq, Eq, PartialOrd, Ord, Hash
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 Why does f64 not satisfy Ord? Why is a hash collision not an error?
 
-## Exercise 2: Implement
+## Practice 2: Implement
 
 Implement id-only identity and test equality, ordering and hashing. Contrast derived field-order sorting.
 
-## Exercise 3: Boundaries
+## Practice 3: Boundaries
 
 Change only cmp's identity projection and detect the violated law; cover NaN, signed zeros and absent keys.
 

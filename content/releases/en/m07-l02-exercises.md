@@ -1,26 +1,26 @@
-# M07-L02 Exercises: Traits, impl and associated types
+# Practice: Traits, impl and associated types
 
 These are local practice and self-assessment tasks, not hosted graded exercises.
 
-## Exercise 1: Predict
+## Practice 1: Predict
 
 If two types define summary() as inherent methods, do they implement a trait named Summary?
 
 List the exact trait or domain constraint involved.
 
-## Exercise 2: Repair
+## Practice 2: Repair
 
 Remove a required method or mismatch its associated type to observe a compile-time implementation error.
 
 Reproduce the failing type/behavior and select the smallest repair preserving the API's purpose.
 
-## Exercise 3: Implement
+## Practice 3: Implement
 
 Implement a shared trait on two business models and call it from a generic function.
 
 **Acceptance evidence:** List concrete implementations and output assertions, plus the initial diagnostic.
 
-## Exercise 4: Verified challenge — associated types and E0053
+## Practice 4: Verified challenge — associated types and E0053
 
 Predict both associated output types and rendered values. Run the passing test, reproduce E0053, and repair the inconsistent impl. Implement a third Summary type without modifying the generic renderer. Explain why associated output types are not dynamically selected at each call.
 

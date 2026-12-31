@@ -1,8 +1,8 @@
-# M09-L04 Exercises: Panic, normal errors, and redacted messages
+# Practice: Panic, normal errors, and redacted messages
 
 > **Exercise path:** Predict → repair → implement → design review. Do not use a panic catcher as a substitute for routine Result-based control flow.
 
-## Learning goals and order
+## Practice order
 
 Record your expected error result and recovery boundary first, then run the examples using Rust 1.95.0 / Edition 2024. Treat ordinary malformed input and violated invariants as different kinds of failure.
 

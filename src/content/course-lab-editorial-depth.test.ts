@@ -26,7 +26,10 @@ function checkLabArticle(
   expect(heading.length).toBeGreaterThan(10)
   expect(titles.has(heading)).toBe(false)
   titles.add(heading)
-  const text = body.join('\n').trim()
+  const text = body
+    .join('\n')
+    .replace(/\n+(下一节将讨论[^\n]+|The next section turns to[^\n]+)\s*$/u, '')
+    .trim()
   expect(text.length).toBeGreaterThan(minimum)
   const paragraphs = text.split(/\n\s*\n/)
   expect(paragraphs).toHaveLength(4)

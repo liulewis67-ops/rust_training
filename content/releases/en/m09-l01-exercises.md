@@ -1,8 +1,8 @@
-# M09-L01 Exercises: Result and error propagation
+# Practice: Result and error propagation
 
 > **Exercise path:** Predict → diagnose → implement. Make an explicit prediction about the compiler, result value, and error source before running local Rust 1.95.0 / Edition 2024 checks.
 
-## Learning goals and order
+## Practice order
 
 Complete these three tasks without erasing a parse error. `?` short-circuits **the containing function**, and the calling function can still examine its `Result`. Record real output or compiler diagnostics for each step.
 
@@ -85,7 +85,7 @@ fn main() {
 
 Use real tests and diagnostics, not only a zero process exit code.
 
-## Exercise 4: Verified boundary challenge — Error compatibility of the question-mark operator
+## Practice 4: Verified boundary challenge — Error compatibility of the question-mark operator
 
 Predict results for `"0"`, `"61"`, and `"nan"`, run tests, then reproduce the incompatible-`?` error. Repair a copy once by changing the return error type and once by explicit `map_err`; explain why `unwrap()` is not a valid substitute for error propagation.
 

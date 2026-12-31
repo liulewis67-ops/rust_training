@@ -29,22 +29,20 @@ it('shows English for an unsupported browser locale and switches the catalog to 
   await user.click(
     within(
       screen.getByRole('navigation', { name: 'Main navigation' }),
-    ).getByRole('button', { name: 'Courses' }),
+    ).getByRole('button', { name: 'Contents' }),
   )
   expect(
-    screen.getByRole('heading', { name: 'Rust Backend Engineer Path' }),
+    screen.getByRole('heading', { name: 'Rust Language Fundamentals' }),
   ).toBeTruthy()
   expect(
-    screen.getAllByText('Development Loop and Language Basics').length,
+    screen.getAllByText('Getting started and the development loop').length,
   ).toBeGreaterThan(0)
 
   await user.selectOptions(
     screen.getByRole('combobox', { name: 'Language' }),
     'zh',
   )
-  expect(
-    screen.getByRole('heading', { name: 'Rust 后端工程师路线' }),
-  ).toBeTruthy()
-  expect(screen.getAllByText('开发循环与语言入门').length).toBeGreaterThan(0)
+  expect(screen.getByRole('heading', { name: 'Rust 语言基础' })).toBeTruthy()
+  expect(screen.getAllByText('起步与开发循环').length).toBeGreaterThan(0)
   expect(localStorage.getItem('rust-path:language')).toBe('zh')
 })

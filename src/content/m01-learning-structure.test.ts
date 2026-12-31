@@ -8,46 +8,23 @@ import l06 from '../../content/releases/m01-l06.md?raw'
 
 const lessons = [l01, l02, l03, l04, l05, l06]
 
-/** Guard the educational structure of the released M01 module, not its exact prose. */
-describe('M01 guided lessons', () => {
-  it('keeps the six lesson IDs, goals and references', () => {
-    lessons.forEach((lesson, index) => {
-      const id = `M01-L${String(index + 1).padStart(2, '0')}`
-      expect(lesson).toMatch(new RegExp(`^# ${id}：`))
-      expect(lesson).toMatch(/^## 学习目标(?:与先修)?$/m)
+describe('Chapter 1 book sections', () => {
+  it('keeps sources and closed fences', () => {
+    lessons.forEach((lesson) => {
+      expect(lesson).toMatch(/^# (?!M01-L)/)
       expect(lesson).toMatch(/^## 来源$/m)
-      if (index > 0) expect(lesson).toMatch(/验收|自查|检验理解/)
+      expect((lesson.match(/^```/gm) ?? []).length % 2).toBe(0)
     })
   })
 
-  it('teaches language and toolchain foundations before independent practice', () => {
-    lessons.slice(0, 4).forEach((lesson, index) => {
-      expect(lesson).not.toMatch(/^## (工程推进|场景)：/m)
-      expect(lesson).toMatch(/^## 本节小结$/m)
-      if (index === 0) {
-        expect(lesson).not.toMatch(/^## (?:检验理解|本地练习|实践迁移|练习)/m)
-      } else {
-        expect(lesson).toMatch(/^## (?:检验理解|本地练习)/m)
-      }
-      expect(lesson).toMatch(/Java\s*\/\s*Go|Java[^\n]*Go/)
-      expect(lesson).toContain('--- |')
-    })
-  })
-
-  it('keeps lab hints and solutions behind disclosures', () => {
-    lessons.slice(4).forEach((lesson) => {
+  it('keeps chapter practice hints and solutions behind disclosures', () => {
+    ;[l05, l06].forEach((lesson) => {
       const hints = lesson.indexOf('\n## 分层提示\n')
       const answers = lesson.indexOf('\n## 参考实现\n')
       expect(hints).toBeGreaterThan(0)
       expect(answers).toBeGreaterThan(hints)
       expect(lesson).toMatch(/^## 自查清单$/m)
-    })
-  })
-
-  it('does not leave Rust code fences unclosed', () => {
-    lessons.forEach((lesson) => {
-      const fences = lesson.match(/^```/gm) ?? []
-      expect(fences.length % 2).toBe(0)
+      expect(lesson).toMatch(/^# 本章(实践|检查)：/)
     })
   })
 })
