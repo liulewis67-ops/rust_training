@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "topics": [
+    {
+      "id": "absence-vs-failure",
+      "lessonId": "M09-L07",
+      "headings": {
+        "zh": "缺失与失败是不同的状态",
+        "en": "Absence and failure are distinct states"
+      },
+      "depth": "mechanism"
+    },
+    {
+      "id": "map-and-recovery",
+      "lessonId": "M09-L07",
+      "headings": {
+        "zh": "map、and_then 与恢复分支",
+        "en": "map, and_then and recovery branches"
+      },
+      "depth": "mechanism"
+    },
+    {
+      "id": "borrow-and-collect",
+      "lessonId": "M09-L07",
+      "headings": {
+        "zh": "借用视图与短路收集",
+        "en": "Borrowed views and short-circuit collection"
+      },
+      "depth": "boundary"
+    },
+    {
+      "id": "question-mark",
+      "lessonId": "M09-L01",
+      "headings": {
+        "zh": "`?`：按当前函数的返回契约提前退出",
+        "en": "The question mark: early return under the current contract"
+      },
+      "depth": "mechanism"
+    },
+    {
+      "id": "error-conversion",
+      "lessonId": "M09-L01",
+      "headings": {
+        "zh": "From 与错误类型的转换",
+        "en": "From and error conversion"
+      },
+      "depth": "mechanism"
+    },
+    {
+      "id": "return-residual",
+      "lessonId": "M09-L01",
+      "headings": {
+        "zh": "从返回边界理解残差与提前返回",
+        "en": "Residuals and early return at a return boundary"
+      },
+      "depth": "boundary"
+    },
+    {
+      "id": "error-contract",
+      "lessonId": "M09-L02",
+      "headings": {
+        "zh": "Display、Debug 与 Error 的契约",
+        "en": "Display, Debug and Error contracts"
+      },
+      "depth": "mechanism"
+    },
+    {
+      "id": "error-source-chain",
+      "lessonId": "M09-L02",
+      "headings": {
+        "zh": "来源链与上下文的层次",
+        "en": "Source chains and context layers"
+      },
+      "depth": "mechanism"
+    },
+    {
+      "id": "error-type-erasure",
+      "lessonId": "M09-L02",
+      "headings": {
+        "zh": "多层来源链、对象生命周期与错误类型擦除",
+        "en": "Multi-layer sources, object lifetimes and error type erasure"
+      },
+      "depth": "boundary"
+    },
+    {
+      "id": "library-app-error",
+      "lessonId": "M09-L03",
+      "headings": {
+        "zh": "库错误与应用错误的职责",
+        "en": "Responsibilities of library and application errors"
+      },
+      "depth": "mechanism"
+    },
+    {
+      "id": "safe-error-mapping",
+      "lessonId": "M09-L03",
+      "headings": {
+        "zh": "映射边界的安全与可观测性",
+        "en": "Safe mapping and observability"
+      },
+      "depth": "boundary"
+    },
+    {
+      "id": "public-error-evolution",
+      "lessonId": "M09-L03",
+      "headings": {
+        "zh": "公开错误 API 的演进与重试判定",
+        "en": "Evolving a public error API and deciding retries"
+      },
+      "depth": "boundary"
+    },
+    {
+      "id": "panic-runtime",
+      "lessonId": "M09-L04",
+      "headings": {
+        "zh": "panic 的语义与运行时策略",
+        "en": "Panic semantics and runtime strategies"
+      },
+      "depth": "mechanism"
+    },
+    {
+      "id": "catch-unwind",
+      "lessonId": "M09-L04",
+      "headings": {
+        "zh": "catch_unwind 是隔离边界，不是通用异常机制",
+        "en": "Catch_unwind is an isolation boundary, not a general exception mechanism"
+      },
+      "depth": "boundary"
+    },
+    {
+      "id": "panic-strategies",
+      "lessonId": "M09-L04",
+      "headings": {
+        "zh": "真实进程中的 unwind 与 abort",
+        "en": "Unwind and abort in real processes"
+      },
+      "depth": "boundary"
+    }
+  ]
+}

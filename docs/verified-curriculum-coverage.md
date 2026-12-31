@@ -1,5 +1,7 @@
 # Rust M01–M09: Verifiable Course Coverage and Graduation Evidence
 
+> Historical snapshot: counts and scope below describe earlier audit batches, not current totals. See [curriculum governance](./curriculum-governance.md) and the Quality curriculum-coverage-evidence artifact for current results.
+
 此报告记录全部已发布 **54 节课（中英文共 108 份课程正文）**与配套 Rust 可运行证据的对应关系。L01–L04 为概念课的正例、反例和迁移测试；L05 与 L06 虽同在一个 capstone 测试模块中，却使用**不同的公共函数、输入输出契约与测试函数**，不能拿 L05 的修复实现冒充 L06 的独立完成。
 
 ## 覆盖矩阵
