@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 
@@ -21,16 +21,6 @@ it('shows English for an unsupported browser locale and switches the catalog to 
   const user = userEvent.setup()
   render(<App />)
 
-  expect(
-    screen.getByRole('heading', {
-      name: 'From Rust fundamentals to production ready backend services.',
-    }),
-  ).toBeTruthy()
-  await user.click(
-    within(
-      screen.getByRole('navigation', { name: 'Main navigation' }),
-    ).getByRole('button', { name: 'Contents' }),
-  )
   expect(
     screen.getByRole('heading', { name: 'Rust Language Fundamentals' }),
   ).toBeTruthy()

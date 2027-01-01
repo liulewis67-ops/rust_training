@@ -1,7 +1,6 @@
 import type { JSX } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react'
+import { ArrowRight, BookOpen } from 'lucide-react'
 import { courseModules } from '../data/courseCatalog'
-import { getPublicCourse, listPublicCourseLessons } from '../data/publicCourse'
 import type { Route } from '../app/router'
 import { moduleText } from '../data/courseText'
 import { catalogLessonGroups } from '../data/courseCatalogGroups'
@@ -9,46 +8,56 @@ import {
   bookParts,
   bookTitle,
   chapterTitle,
-  isPublishedBookModule,
   publishedBookStats,
 } from '../data/bookCatalog'
+import type { Progress } from '../features/learning'
 import { CourseModuleLessons } from './CourseModuleLessons'
 import { useLanguage } from '../features/preferences'
 
-/** Browse the published book and the unpublished later volumes. */
+/** Open the published book as the site itself: title, contents, and reading order. */
 export function TrackPage({
   onNavigate,
+  progress,
 }: {
   onNavigate: (route: Route) => void
+  progress: Progress
 }): JSX.Element {
   const { language, t } = useLanguage()
-  const publishedCourse = getPublicCourse(language)
-  const publishedLessons = listPublicCourseLessons(language)
-  const groups = catalogLessonGroups(
-    courseModules.flatMap((module) => module.lessons),
+  const publishedLessons = courseModules.flatMap((module) =>
+    module.lessons
+      .filter((lesson) => lesson.published)
+      .map((lesson) => ({ ...lesson })),
   )
+  const groups = catalogLessonGroups(publishedLessons)
   const stats = publishedBookStats()
-  const laterModules = courseModules.filter(
-    (module) => !isPublishedBookModule(module.id),
+  const nextLesson =
+    publishedLessons.find(
+      (lesson) =>
+        !progress.completed.includes(`${lesson.moduleId}-${lesson.id}`),
+    ) ?? publishedLessons[0]
+  const hasStarted = publishedLessons.some((lesson) =>
+    progress.completed.includes(`${lesson.moduleId}-${lesson.id}`),
   )
 
-  /** Return to the platform home page. */
-  function goHome(): void {
-    onNavigate({ page: 'home' })
+  /** Open the next unread section, or the first section when the book is new. */
+  function openNextLesson(): void {
+    if (!nextLesson) return
+    onNavigate({
+      page: 'course-lesson',
+      moduleId: nextLesson.moduleId,
+      lessonId: nextLesson.id,
+    })
   }
 
   return (
     <article className="track-page course-catalog-page">
-      <button className="text-button track-back" onClick={goHome}>
-        <ArrowLeft size={13} /> {t('首页', 'Home')}
-      </button>
       <header className="track-heading">
         <p className="home-eyebrow">CONTENTS · RUST LANGUAGE FUNDAMENTALS</p>
         <h1>{t(bookTitle.zh, bookTitle.en)}</h1>
         <p>
           {t(
-            '按篇、章、节阅读已出版正文。尚未写成的后续卷只作为规划展示。',
-            'Read the published book by part, chapter, and section. Later volumes appear only as plans.',
+            '按篇、章、节阅读。练习和章末实践在各节末尾，代码在本地完成。',
+            'Read by part, chapter, and section. Exercises and chapter practice sit at the end of each section; code runs locally.',
           )}
         </p>
         <div className="track-meta">
@@ -70,53 +79,15 @@ export function TrackPage({
             )}
           </span>
         </div>
-      </header>
-
-      <section
-        className="published-course-section"
-        aria-labelledby="published-course-title"
-      >
-        <div>
-          <p className="home-eyebrow">SUPPLEMENT</p>
-          <h2 id="published-course-title">
-            {t('附录练习', 'Supplementary exercises')}
-          </h2>
-          <p>
-            {t(
-              '只有明确列入公开清单的专题会出现在这里。',
-              'Only pieces explicitly listed in the public manifest appear here.',
-            )}
-          </p>
-        </div>
-        {publishedLessons.length > 0 ? (
-          <ol>
-            {publishedLessons.map((lesson) => (
-              <li key={lesson.id}>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onNavigate({
-                      page: 'public-course-lesson',
-                      lessonId: lesson.id,
-                    })
-                  }
-                >
-                  <span>{publishedCourse.title}</span>
-                  <strong>{lesson.title}</strong>
-                  <ArrowRight size={13} aria-hidden="true" />
-                </button>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p>
-            {t(
-              '附录练习仍在准备中。',
-              'Supplementary exercises are still in preparation.',
-            )}
-          </p>
+        {nextLesson && (
+          <button className="primary-button home-cta" onClick={openNextLesson}>
+            {hasStarted
+              ? t('继续阅读', 'Continue reading')
+              : t('开始阅读', 'Start reading')}{' '}
+            <ArrowRight size={15} />
+          </button>
         )}
-      </section>
+      </header>
 
       <ol className="track-phase-list course-phase-list">
         {bookParts.map((part) => {
@@ -188,43 +159,6 @@ export function TrackPage({
           )
         })}
       </ol>
-
-      <section
-        className="published-course-section"
-        aria-labelledby="later-volumes-title"
-      >
-        <div>
-          <p className="home-eyebrow">LATER VOLUMES</p>
-          <h2 id="later-volumes-title">{t('后续卷规划', 'Later volumes')}</h2>
-          <p>
-            {t(
-              '这些主题尚未写成可阅读正文，不能当作已经出版的章节。',
-              'These topics are not yet written as readable chapters.',
-            )}
-          </p>
-        </div>
-        <div className="course-module-list">
-          {laterModules.map((module) => (
-            <details className="course-module" key={module.id}>
-              <summary>
-                <span className="course-module-id">{module.id}</span>
-                <span className="course-module-title">
-                  <strong>
-                    {moduleText(module.id, language, 'title', module.title)}
-                  </strong>
-                  <small>
-                    {moduleText(module.id, language, 'outcome', module.outcome)}
-                  </small>
-                </span>
-                <span className="course-module-count">
-                  {t('尚未出版', 'Unpublished')}
-                </span>
-              </summary>
-              <CourseModuleLessons module={module} onNavigate={onNavigate} />
-            </details>
-          ))}
-        </div>
-      </section>
     </article>
   )
 }

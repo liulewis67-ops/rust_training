@@ -1,16 +1,22 @@
 import { expect, it } from 'vitest'
 import { searchLessons } from './searchIndex'
 
-// The public index should find Chinese text, Rust error codes, and Rust API terms at their lessons.
-it('finds public course sections for Chinese, E0382, and State queries', async () => {
+// The public index should find Chinese text, Rust error codes, and published book sections.
+it('finds published book sections for Chinese, E0382, and ownership queries', async () => {
   expect(
-    (await searchLessons('借用')).some((result) => result.id === 'borrowing'),
+    (await searchLessons('借用')).some((result) =>
+      result.href.startsWith('#/courses/'),
+    ),
   ).toBe(true)
   expect(
-    (await searchLessons('E0382')).some((result) => result.id === 'ownership'),
+    (await searchLessons('E0382')).some((result) =>
+      result.id.startsWith('M04-'),
+    ),
   ).toBe(true)
   expect(
-    (await searchLessons('State')).some((result) => result.id === 'app-state'),
+    (await searchLessons('所有权')).some((result) =>
+      result.href.startsWith('#/courses/m04/'),
+    ),
   ).toBe(true)
 })
 
@@ -33,6 +39,8 @@ it('indexes newly released M04 ownership lessons after lazy loading', async () =
   )
 
   expect(result?.href).toBe('#/courses/m04/l01')
+  expect(result?.section).toMatch(/第 4 章/)
+  expect(result?.section).not.toMatch(/M04/)
 })
 
 it('indexes newly released M05 borrowing lessons after lazy loading', async () => {
@@ -76,21 +84,25 @@ it('indexes M08–M09 practice while hiding later modules', async () => {
 
 // Ranking prefers exact lesson titles and result fields never expose answer payloads.
 it('ranks the matching title and returns only navigation-safe result data', async () => {
-  const results = await searchLessons('AppState')
+  const results = await searchLessons('ResourceLease')
 
-  expect(results[0]?.id).toBe('app-state')
-  expect(results[0]?.href).toBe('#/lesson/app-state')
+  expect(results[0]?.id).toBe('M04-L01')
+  expect(results[0]?.href).toBe('#/courses/m04/l01')
   expect(JSON.stringify(results)).not.toContain('referenceAnswer')
   expect(JSON.stringify(results)).not.toContain('correctAnswer')
 })
 
-// Only the approved course manifest contributes static lesson pages; private assessment IDs remain absent.
-it('indexes explicitly published static pages without private assessment identifiers', async () => {
+// Search stays inside the published book and does not revive prototype or pack pages.
+it('indexes published book pages without prototype or private identifiers', async () => {
   const results = await searchLessons('切片')
-  const staticLesson = results.find(
-    (result) => result.id === 'borrowed-text-first-token',
+  expect(results.some((result) => result.href.startsWith('#/courses/'))).toBe(
+    true,
   )
-
-  expect(staticLesson?.href).toBe('#/public-lessons/borrowed-text-first-token')
+  expect(results.some((result) => result.href.startsWith('#/lesson/'))).toBe(
+    false,
+  )
+  expect(
+    results.some((result) => result.id === 'borrowed-text-first-token'),
+  ).toBe(false)
   expect(await searchLessons('borrowed-text-hidden-check')).toEqual([])
 })

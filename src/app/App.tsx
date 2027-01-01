@@ -10,7 +10,6 @@ import {
 import { LessonPage } from '../pages/LessonPage'
 import { ReviewPage } from '../pages/ReviewPage'
 import { ProgressPage } from '../pages/ProgressPage'
-import { HomePage } from '../pages/HomePage'
 import { TrackPage } from '../pages/TrackPage'
 import { SearchPage } from '../pages/SearchPage'
 import { CourseLessonPage } from '../pages/CourseLessonPage'
@@ -96,10 +95,8 @@ function AppContent(): JSX.Element {
   }
 
   let page: JSX.Element
-  if (route.page === 'home') {
-    page = <HomePage onNavigate={navigate} progress={progress} />
-  } else if (route.page === 'track') {
-    page = <TrackPage onNavigate={navigate} />
+  if (route.page === 'track') {
+    page = <TrackPage onNavigate={navigate} progress={progress} />
   } else if (route.page === 'search') {
     page = <SearchPage onNavigate={navigate} />
   } else if (route.page === 'lesson') {

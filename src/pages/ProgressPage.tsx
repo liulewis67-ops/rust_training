@@ -2,11 +2,10 @@ import type { JSX } from 'react'
 import { Check, ChevronRight, Flame, Trash2, X } from 'lucide-react'
 import { getLessons } from '../data/localizedLessons'
 import { courseModules } from '../data/courseCatalog'
-import { listPublicCourseLessons } from '../data/publicCourse'
 import { summarizeProgress } from '../features/learning'
 import type { Progress } from '../features/learning'
 import { useLanguage } from '../features/preferences'
-import { legacyLessonTitle, moduleText } from '../data/courseText'
+import { legacyLessonTitle } from '../data/courseText'
 import { chapterTitle, isPublishedBookModule } from '../data/bookCatalog'
 
 /** Show learner-reported browser progress without presenting it as certification. */
@@ -22,10 +21,11 @@ export function ProgressPage({
   const { language, t } = useLanguage()
   const lessons = getLessons(language)
   const publishedModules = courseModules
+    .filter((module) => isPublishedBookModule(module.id))
     .map((module) => {
       const released = module.lessons.filter((lesson) => lesson.published)
       return {
-        label: `${isPublishedBookModule(module.id) ? (language === 'zh' ? `第 ${Number(module.id.slice(1))} 章` : `Chapter ${Number(module.id.slice(1))}`) : module.id} · ${isPublishedBookModule(module.id) ? chapterTitle(module.id, language, module.title) : moduleText(module.id, language, 'title', module.title)}`,
+        label: `${language === 'zh' ? `第 ${Number(module.id.slice(1))} 章` : `Chapter ${Number(module.id.slice(1))}`} · ${chapterTitle(module.id, language, module.title)}`,
         complete: released.filter((lesson) =>
           progress.completed.includes(`${module.id}-${lesson.id}`),
         ).length,
@@ -33,17 +33,7 @@ export function ProgressPage({
       }
     })
     .filter((module) => module.total > 0)
-  const publicLessons = listPublicCourseLessons()
-  const publishedStats = [
-    ...publishedModules,
-    {
-      label: t('公开专题', 'Public topics'),
-      complete: publicLessons.filter((lesson) =>
-        progress.completed.includes(`public:${lesson.id}`),
-      ).length,
-      total: publicLessons.length,
-    },
-  ].filter((item) => item.total > 0)
+  const publishedStats = publishedModules
   const mainCompleted = publishedModules.reduce(
     (total, module) => total + module.complete,
     0,

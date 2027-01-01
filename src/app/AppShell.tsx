@@ -163,8 +163,8 @@ export function AppShell({
         <button
           className="brand"
           onClick={() => {
-            // 品牌入口返回平台首页，不改写学习进度。
-            return nav({ page: 'home' })
+            // 品牌入口回到本书目录，不改写阅读进度。
+            return nav({ page: 'track', trackSlug: 'rust-backend' })
           }}
         >
           <span className="brand-mark">R</span>
@@ -175,32 +175,18 @@ export function AppShell({
         <div className="topbar-divider" />
         <nav className="top-nav" aria-label={t('主导航', 'Main navigation')}>
           <button
-            className={route.page === 'home' ? 'selected' : ''}
-            aria-current={route.page === 'home' ? 'page' : undefined}
-            onClick={() => {
-              // 从顶栏进入平台首页。
-              return nav({ page: 'home' })
-            }}
-          >
-            {t('首页', 'Home')}
-          </button>
-          <button
             className={
-              route.page === 'track' ||
-              route.page === 'course-lesson' ||
-              route.page === 'public-course-lesson'
+              route.page === 'track' || route.page === 'course-lesson'
                 ? 'selected'
                 : ''
             }
             aria-current={
-              route.page === 'track' ||
-              route.page === 'course-lesson' ||
-              route.page === 'public-course-lesson'
+              route.page === 'track' || route.page === 'course-lesson'
                 ? 'page'
                 : undefined
             }
             onClick={() => {
-              // Open the full course catalog from the main navigation.
+              // Open the book contents from the main navigation.
               return nav({ page: 'track', trackSlug: 'rust-backend' })
             }}
           >
@@ -215,13 +201,6 @@ export function AppShell({
             }}
           >
             <Search size={13} /> {t('搜索', 'Search')}
-          </button>
-          <button
-            className={route.page === 'review' ? 'selected' : ''}
-            aria-current={route.page === 'review' ? 'page' : undefined}
-            onClick={() => nav({ page: 'review' })}
-          >
-            <RotateCcw size={13} /> {t('复习', 'Review')}
           </button>
           <button
             className={route.page === 'progress' ? 'selected' : ''}
